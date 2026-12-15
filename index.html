@@ -4,316 +4,283 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0c0d">
-<title>Sharan Ragesh | Making images. Engineering the pipeline behind them.</title>
-<meta name="description" content="Sharan Ragesh: photographer and Technical Specialist, Capture and Volume Operations. Photography, capture systems, media workflows, Virtual Production and AI-integrated R&D.">
+<meta name="theme-color" content="#0c0d0e">
+<title>Sharan Ragesh, photographer and capture technical specialist</title>
+<meta name="description" content="Sharan Ragesh is a photographer and Technical Specialist in Capture and Volume Operations, working across photography, capture systems, media workflows, Virtual Production and AI-assisted research.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b0c0d;--ink2:#131618;--ink3:#191d20;--paper:#efece5;--paper2:#e2ded4;--amber:#f0a030;--amber-d:#a8681a;--white:#f4f1ea;--muted:#a7a59f;--line:#ffffff24;--dline:#00000022;--display:"Space Grotesk",sans-serif;--body:"DM Sans",sans-serif;--mono:"DM Mono",monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:68px}body{margin:0;background:var(--ink);color:var(--white);font:15px/1.6 var(--body)}a{color:inherit;text-decoration:none}button{font:inherit}img{max-width:100%}
+:root{--ink:#0c0d0e;--ink2:#141618;--light:#f4f4f4;--text-d:#16181a;--amber:#f0a030;--amber-d:#9a5f12;--white:#f2f2f0;--muted:#9a9c9e;--muted-d:#5d6064;--line:#ffffff22;--dline:#16181a22;--display:"Space Grotesk",sans-serif;--body:"DM Sans",sans-serif;--mono:"DM Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:68px}body{margin:0;background:var(--ink);color:var(--white);font:15px/1.65 var(--body)}a{color:inherit;text-decoration:none}button{font:inherit}img{max-width:100%}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .wrap{width:min(1240px,100% - 48px);margin:auto}
-.mono{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.amber{color:var(--amber)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:#111;padding:8px 12px;z-index:20}.skip:focus{left:8px}
 
 /* header */
-header.top{position:sticky;top:0;z-index:10;background:#0b0c0dd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:10;background:var(--ink);border-bottom:1px solid var(--line)}
 .top .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{font:600 14px var(--display);letter-spacing:.14em}.brand b{color:var(--amber)}
-nav{display:flex;gap:26px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}nav a{opacity:.8}nav a:hover{opacity:1;color:var(--amber)}
+.brand{font:600 14px var(--display);letter-spacing:.14em}
+nav{display:flex;gap:26px;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase}nav a{color:#c9cacb}nav a:hover{color:var(--amber)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:110px 0 120px;background:radial-gradient(ellipse at 75% 45%,#f0a03022,transparent 40%),linear-gradient(110deg,var(--ink),var(--ink3))}
-.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000 70%)}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.eyebrow{display:flex;align-items:center;gap:12px;color:var(--amber)}.eyebrow:before{content:"";width:30px;height:1px;background:var(--amber)}
-h1{font:500 clamp(46px,6.4vw,88px)/.96 var(--display);letter-spacing:-.06em;margin:26px 0}h1 em{font-style:normal;color:var(--amber)}
-.lede{max-width:500px;color:#c4c2bb;font-size:15px;line-height:1.75}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-block;padding:14px 18px;background:var(--amber);color:#16130d;font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--amber)}
-.btn.ghost{background:transparent;color:var(--white);border-color:var(--line)}.btn.ghost:hover{border-color:var(--amber);color:var(--amber)}
-.btn.dark{background:#151515;color:var(--white);border-color:#151515}
+.hero{padding:110px 0 120px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+h1{font:500 clamp(44px,5.8vw,80px)/1 var(--display);letter-spacing:-.05em;margin:0 0 28px}
+.lede{max-width:520px;color:#c4c5c6;font-size:16px;margin:0}
+.role{margin:22px 0 0;color:var(--muted);font-size:14px;max-width:520px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;padding:14px 20px;background:var(--amber);color:#16130d;font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--amber)}
+.btn.ghost{background:transparent;color:var(--white);border-color:#ffffff40}.btn.ghost:hover{border-color:var(--amber);color:var(--amber)}
+.btn.dark{background:var(--text-d);color:var(--white);border-color:var(--text-d)}
+.btn.outline-d{background:transparent;color:var(--text-d);border-color:#16181a50}
 
-/* hero geometry: camera -> frustum -> pipeline nodes (abstract, CSS only) */
-.geo{position:relative;height:440px;border:1px solid var(--line);background:linear-gradient(140deg,#1a1e21,#0e1011)}
-.geo .cam{position:absolute;left:7%;top:42%;width:92px;height:58px;border:1px solid #8a8f8e;border-radius:5px;background:linear-gradient(140deg,#454b4d,#16191b);box-shadow:12px 16px 30px #000}
-.geo .cam:before{content:"";position:absolute;right:-22px;top:12px;width:30px;height:34px;border:1px solid #8a8f8e;border-left:0;background:#202426;clip-path:polygon(0 25%,100% 0,100% 100%,0 75%)}
-.geo .frustum{position:absolute;left:calc(7% + 118px);top:16%;width:42%;height:68%;background:linear-gradient(90deg,#f0a03040,#f0a03008);clip-path:polygon(0 44%,100% 0,100% 100%,0 56%);border-right:1px solid var(--amber)}
-.geo .plane{position:absolute;left:calc(7% + 118px + 42% - 1px);top:16%;width:1px;height:68%;box-shadow:0 0 24px var(--amber)}
-.geo .nodes{position:absolute;right:6%;top:12%;bottom:12%;display:flex;flex-direction:column;justify-content:space-between}
-.geo .node{display:flex;align-items:center;gap:10px;font:9px var(--mono);letter-spacing:.1em;color:#cdbb9c;text-transform:uppercase}
-.geo .node i{width:9px;height:9px;border:1px solid var(--amber);border-radius:50%;flex:none}.geo .node.on i{background:var(--amber);box-shadow:0 0 12px var(--amber)}
-.geo .nodes:before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--amber),#f0a03030)}.geo .node{position:relative}.geo .node i{background:#15181a}
-.geo .lab{position:absolute;font:9px/1.7 var(--mono);letter-spacing:.1em;color:#a99b85}
-.hero-foot{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:space-between}
+/* hero drawing: camera, frustum, projection plane (flat line work) */
+.geo{position:relative;height:400px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.geo .cam{position:absolute;left:4%;top:calc(50% - 29px);width:92px;height:58px;border:1px solid #8a8d8f;border-radius:4px;background:#1b1d1f}
+.geo .cam:before{content:"";position:absolute;right:-22px;top:12px;width:22px;height:34px;border:1px solid #8a8d8f;border-left:0;background:#1b1d1f;clip-path:polygon(0 25%,100% 0,100% 100%,0 75%)}
+.geo svg{position:absolute;left:calc(4% + 114px);top:0;width:calc(96% - 114px);height:100%}
+.geo svg path{vector-effect:non-scaling-stroke}
 
 /* sections */
 .section{padding:100px 0}
-.light{background:var(--paper);color:#17191b}.light .mono{color:#6f6b63}
-.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
-.head h2{font:500 clamp(36px,4.8vw,60px)/1 var(--display);letter-spacing:-.05em;margin:12px 0 0}
-.head p{max-width:380px;color:#8d8a83;font-size:14px;margin:0}.light .head p{color:#6c6860}
+.light{background:var(--light);color:var(--text-d)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+h2{font:500 clamp(34px,4.4vw,56px)/1.04 var(--display);letter-spacing:-.045em;margin:0}
+.head p{color:var(--muted);font-size:15px;margin:0;max-width:440px}.light .head p{color:var(--muted-d)}
 
 /* pipeline */
-.pipeline{background:var(--ink2)}
-.stages{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
-.stage{padding:26px 20px 30px 0;border-right:1px solid var(--line);position:relative}.stage+.stage{padding-left:20px}.stage:last-child{border-right:0}
-.stage:before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--ink2);border:1px solid var(--amber)}.stage+.stage:before{left:20px}
-.stage.now:before{background:var(--amber);box-shadow:0 0 14px var(--amber)}
-.stage .mono{color:var(--amber)}.stage h3{font:500 19px/1.15 var(--display);letter-spacing:-.02em;margin:12px 0 10px}.stage p{font-size:12.5px;color:#a9a7a0;margin:0}
-.now-tag{display:inline-block;margin-top:12px;font:9px var(--mono);letter-spacing:.1em;color:#16130d;background:var(--amber);padding:3px 7px}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.stage{border-top:1px solid var(--line);padding:22px 0 34px}
+.stage h3{font:500 21px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 10px}.stage p{font-size:14px;color:#a8aaac;margin:0}
+.stage .focus{display:block;margin-top:12px;font-size:13px;color:var(--amber)}
 
-/* two entry points */
-.entries{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.entry{min-height:480px;position:relative;overflow:hidden;color:#fff;background:#202426;display:block}
-.entry img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.66;transition:transform .7s}.entry:hover img{transform:scale(1.04)}
-.entry:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070808ee,transparent 72%)}
-.entry.tech{background:radial-gradient(circle at 70% 35%,#f0a03030,transparent 40%),linear-gradient(140deg,#2a3033,#0f1112)}
-.entry.tech:before{content:"";position:absolute;inset:12% 10% 38% 18%;border:1px solid #f0a03099;transform:perspective(700px) rotateY(-24deg);clip-path:polygon(16% 0,100% 12%,100% 100%,0 86%);background:repeating-linear-gradient(90deg,#f0a03014 0 1px,transparent 1px 34px),repeating-linear-gradient(0deg,#f0a03014 0 1px,transparent 1px 34px)}
-.entry-copy{position:absolute;z-index:1;left:32px;right:32px;bottom:30px}
-.entry-copy .mono{color:#e8c898}.entry h3{font:500 clamp(30px,3.4vw,44px)/1 var(--display);letter-spacing:-.04em;margin:12px 0}.entry p{color:#ddd;font-size:13.5px;max-width:430px}
-.link{display:inline-block;margin-top:8px;color:var(--amber);font:10px var(--mono);letter-spacing:.1em;border-bottom:1px solid var(--amber);padding-bottom:7px;text-transform:uppercase}
+/* entry points */
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.entry{display:block;color:var(--text-d)}
+.entry .pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:#d9d9d9}
+.entry .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.entry:hover .pic img{transform:scale(1.03)}
+.entry .pic.tech{background:var(--ink2)}
+.entry .pic.tech svg{position:absolute;inset:0;width:100%;height:100%}
+.entry h3{font:500 28px/1.1 var(--display);letter-spacing:-.03em;margin:22px 0 8px}.entry p{color:var(--muted-d);margin:0 0 14px;max-width:480px}
+.textlink{color:var(--amber-d);border-bottom:1px solid currentColor;padding-bottom:3px;font-size:14px}
+.contact .textlink{color:inherit}
 
-/* photography work */
-.filters{display:flex;gap:24px;flex-wrap:wrap;margin:-10px 0 28px}
-.filters button{border:0;background:none;padding:8px 0;color:#6a665e;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent}
-.filters button[aria-pressed="true"]{color:#111;border-color:var(--amber)}
-.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.work-card{background:#fff;display:block;min-width:0}.work-card[hidden]{display:none}
-.work-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper2);transition:filter .3s}.work-card:hover img{filter:brightness(.88)}
-.work-meta{padding:18px 20px 22px}.work-meta small{font:9px var(--mono);letter-spacing:.12em;color:var(--amber-d)}
-.work-meta h3{font:500 21px var(--display);letter-spacing:-.03em;margin:8px 0 4px}.work-meta p{margin:0;color:#6a665e;font-size:12.5px}
+/* photography grid */
+.filters{display:flex;gap:24px;flex-wrap:wrap;margin:-16px 0 30px}
+.filters button{border:0;background:none;padding:6px 0;color:var(--muted-d);font:12px var(--mono);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent}
+.filters button[aria-pressed="true"]{color:var(--text-d);border-color:var(--text-d)}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 22px}
+.work-card{display:block;min-width:0}.work-card[hidden]{display:none}
+.work-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd;transition:opacity .3s}.work-card:hover img{opacity:.85}
+.work-card h3{font:500 19px var(--display);letter-spacing:-.02em;margin:14px 0 2px}.work-card p{margin:0;color:var(--muted-d);font-size:13.5px}
 
-/* VP / technical */
-.vp{background:var(--ink3)}
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.feature-visual{position:relative;height:440px;border:1px solid var(--line);background:radial-gradient(circle at 65% 40%,#f0a0302a,transparent 38%),linear-gradient(140deg,#262c2f,#0f1112);overflow:hidden}
-.feature-visual .rig{position:absolute;left:12%;right:12%;top:46%;height:2px;background:#6c7272}
-.feature-visual .rig i{position:absolute;top:-16px;width:34px;height:22px;border:1px solid #8a8f8e;border-radius:3px;background:#1c2022}
-.feature-visual .rig i:after{content:"";position:absolute;left:50%;top:50%;width:130px;height:1px;background:linear-gradient(90deg,#f0a030aa,transparent);transform-origin:0 0}
-.feature-visual .lab{position:absolute;font:9px/1.7 var(--mono);letter-spacing:.1em;color:#a99b85}
-.feature h3{font:500 clamp(38px,4.6vw,58px)/1 var(--display);letter-spacing:-.05em;margin:12px 0 18px}
-.feature p{color:#c1beb6;max-width:540px}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.facts small{display:block;font:9px var(--mono);letter-spacing:.13em;color:var(--amber);margin-bottom:6px}.facts b{font-weight:500;font-size:13px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}.cols h4{font:10px var(--mono);letter-spacing:.14em;color:var(--amber);margin:0 0 8px}.cols p{font-size:13px;margin:0}
-.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:48px}
-.case{border:1px solid var(--line);padding:24px;min-height:170px}
-.case small{font:9px var(--mono);letter-spacing:.12em;color:var(--amber)}.case h4{font:500 19px var(--display);margin:14px 0 6px}.case p{color:#a9a49a;font-size:12.5px;margin:0}
-.status{float:right;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:2px 7px;color:#cfc9bd}
-.light .case{border-color:var(--dline)}.light .case p{color:#625e57}.light .case small{color:var(--amber-d)}.light .status{border-color:var(--dline);color:#4c4943}
+/* VP */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.feature-visual{position:relative;aspect-ratio:1/1;max-height:480px;border:1px solid var(--line)}
+.feature-visual svg{position:absolute;inset:0;width:100%;height:100%}
+.feature h3{font:500 clamp(34px,4vw,50px)/1.05 var(--display);letter-spacing:-.04em;margin:0 0 18px}
+.feature p{color:#c1c2c3;max-width:540px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:28px 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px}
+.facts dt{color:var(--muted)}.facts dd{margin:0}
+.rows{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:1fr 2fr 120px;gap:28px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rows h4{font:500 18px var(--display);margin:0}.rows p{margin:0;color:#a8aaac;font-size:14px}.rows .st{font-size:13px;color:var(--muted);text-align:right}
+.light .rows,.light .rows li{border-color:var(--dline)}.light .rows p,.light .rows .st{color:var(--muted-d)}
 
-/* AI layer */
-.ai{background:var(--ink)}
-.ai-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
-.ai blockquote{margin:0;font:500 clamp(26px,3vw,38px)/1.2 var(--display);letter-spacing:-.03em}
-.ai blockquote em{font-style:normal;color:var(--amber)}
-.ai-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ai-flow li{border:1px solid var(--line);padding:16px 18px;font-size:13px;color:#c9c6be}.ai-flow li b{display:block;font:9px var(--mono);letter-spacing:.12em;color:var(--amber);margin-bottom:6px;font-weight:400}
-.ai-flow li.human{border-color:var(--amber)}
+/* AI */
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.ai-grid > div > p{color:#c1c2c3;max-width:520px;margin:22px 0 0}
+.ai-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ai-list li{padding:16px 0;border-bottom:1px solid var(--line);color:#c9cacb;font-size:14.5px}.ai-list b{font-weight:500;color:var(--white)}
 
 /* about */
-.about-grid{display:grid;grid-template-columns:.55fr 1.45fr;gap:60px}
-.monogram{font:500 120px/1 var(--display);letter-spacing:-.08em;color:#cfcabe;margin-top:18px}
-.about h2{font:500 clamp(32px,4vw,52px)/1.06 var(--display);letter-spacing:-.045em;margin:0 0 22px}
-.about p{color:#4f4c46;max-width:680px}
-.timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 26px;margin-top:34px}
-.timeline div{border-top:1px solid #c9c5bc;padding-top:12px}.timeline div.now{border-top-color:var(--amber)}
-.timeline b{display:block;font:10px var(--mono);letter-spacing:.08em;margin-bottom:6px}.timeline span{font-size:13px;color:#5f5c55}
-.caps{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}.caps span{border:1px solid #c9c5bc;padding:8px 12px;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#3d3b37}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.about p{color:#3e4145;max-width:600px}
+.timeline{width:100%;border-collapse:collapse;font-size:14px}
+.timeline td{padding:13px 0;border-top:1px solid var(--dline);vertical-align:top}.timeline td:last-child{text-align:right;color:var(--muted-d);white-space:nowrap;padding-left:20px}
+.timeline .org{color:var(--muted-d)}
+.about p.skills{color:var(--muted-d);font-size:14px;margin-top:26px}
 
 /* contact */
-.contact{background:var(--amber);color:#151515}.contact .mono{color:#5a3c10}
-.contact h2{font:500 clamp(46px,7vw,86px)/.95 var(--display);letter-spacing:-.06em;margin:16px 0 40px}
-.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.routes article{border-top:1px solid #17171770;padding-top:16px}.routes h3{font:500 20px var(--display);margin:0 0 8px}.routes p{font-size:13px;color:#573b13;margin:0 0 18px}
-.routes a{font:10px var(--mono);letter-spacing:.08em;border-bottom:1px solid #111;padding-bottom:6px;text-transform:uppercase}
-.elsewhere{display:flex;gap:22px;margin-top:46px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.elsewhere a{border-bottom:1px solid #111;padding-bottom:5px}
-footer{background:#08090a;color:#85888a;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.contact{background:var(--amber);color:var(--text-d)}
+.contact h2{margin-bottom:44px}
+.routes{list-style:none;margin:0;padding:0;border-top:1px solid #16181a40}
+.routes li{display:grid;grid-template-columns:1fr 2fr 200px;gap:28px;padding:22px 0;border-bottom:1px solid #16181a40;align-items:baseline}
+.routes h3{font:500 20px var(--display);margin:0}.routes p{margin:0;color:#4a3410;font-size:14.5px}
+.elsewhere{display:flex;gap:26px;margin-top:40px;font-size:14px}.elsewhere a{border-bottom:1px solid currentColor;padding-bottom:2px}
+footer{background:#08090a;color:#85888a;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;padding:24px 0}
 
-@media(max-width:1000px){.stages{grid-template-columns:repeat(3,1fr)}.stage:nth-child(3){border-right:0}.stage:nth-child(n+4){border-top:1px solid var(--line)}.stage:nth-child(4){padding-left:0}.stage:nth-child(4):before{left:0}.cases{grid-template-columns:1fr 1fr}.work-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.wrap{width:min(100% - 36px,640px)}nav{gap:12px;font-size:8px}nav a.hide-sm{display:none}
-.hero{padding:70px 0 100px}.hero-grid,.entries,.feature,.ai-grid,.about-grid,.routes{grid-template-columns:1fr}.geo{height:300px;order:-1}
-.section{padding:70px 0}.head{display:block}.head p{margin-top:16px}
-.stages{grid-template-columns:1fr 1fr}.stage{padding:22px 14px 24px 0!important;border-right:0}.stage:nth-child(even){padding-left:14px!important;border-left:1px solid var(--line)}.stage:nth-child(n+3){border-top:1px solid var(--line)}.stage:before{left:0!important}.stage:nth-child(even):before{left:14px!important}
-.entry{min-height:400px}.entry-copy{left:22px;right:22px;bottom:22px}.feature-visual{height:300px}
-.cases,.ai-flow{grid-template-columns:1fr}.monogram{font-size:72px}footer .wrap{flex-direction:column}}
-@media(max-width:480px){.work-grid{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}.brand{font-size:11px}}
+@media(max-width:900px){.work-grid{grid-template-columns:1fr 1fr}.stages{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.wrap{width:min(100% - 36px,640px)}nav{gap:14px;font-size:10px}nav .hide-sm{display:none}
+.hero{padding:56px 0 80px}.hero-grid,.head,.entries,.feature,.ai-grid,.about-grid{grid-template-columns:1fr}.head{gap:16px}.geo{height:260px}
+.section{padding:72px 0}.stages{grid-template-columns:1fr}
+.rows li,.routes li{grid-template-columns:1fr;gap:6px}.rows .st{text-align:left}
+footer .wrap{flex-direction:column}}
+@media(max-width:480px){.work-grid{grid-template-columns:1fr}.brand{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="brand" href="#top">SHARAN RAGESH<b>.</b></a>
-<nav aria-label="Primary"><a href="#pipeline" class="hide-sm">Pipeline</a><a href="#photography">Photography</a><a href="#virtual-production">Virtual Production</a><a href="#research" class="hide-sm">R&amp;D</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#top">SHARAN RAGESH</a>
+<nav aria-label="Primary"><a href="#pipeline" class="hide-sm">Pipeline</a><a href="#photography">Photography</a><a href="#virtual-production">Virtual Production</a><a href="#research" class="hide-sm">Research</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
 
 <main id="main">
-<!-- HERO -->
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <div class="mono eyebrow">Photographer · Capture Systems · Virtual Production · AI-integrated workflows</div>
-      <h1>Making images.<br><em>Engineering the pipeline</em><br>behind them.</h1>
-      <p class="lede">From visual storytelling and multi-camera acquisition to media workflows, technical imaging and Virtual Production, I work where creative intent meets the systems that carry an image forward.</p>
-      <div class="actions"><a class="btn" href="#pipeline">Explore the pipeline ↓</a><a class="btn ghost" href="#photography">Photography ↗</a><a class="btn ghost" href="#virtual-production">Virtual Production ↗</a></div>
+      <h1>I make images, and I engineer the pipeline behind them.</h1>
+      <p class="lede">My work runs from photography and multi-camera capture through media workflows and technical imaging to Virtual Production. I work where creative intent meets the systems that carry an image forward.</p>
+      <p class="role">Photographer, and Technical Specialist in Capture and Volume Operations at Qube Cinema, based in Chennai.</p>
+      <div class="actions"><a class="btn" href="#pipeline">See how the work connects</a><a class="btn ghost" href="#photography">Photography</a><a class="btn ghost" href="#virtual-production">Virtual Production</a></div>
     </div>
     <div class="geo" aria-hidden="true">
-      <span class="lab" style="left:5%;top:5%">CAMERA FRUSTUM<br>FOV 46.2° · NEAR 0.30 · FAR 100.0</span>
-      <div class="cam"></div><div class="frustum"></div><div class="plane"></div>
-      <div class="nodes"><span class="node"><i></i>01 Image</span><span class="node"><i></i>02 Capture</span><span class="node"><i></i>03 Media</span><span class="node"><i></i>04 Spatial</span><span class="node on"><i></i>05 Volume</span><span class="node"><i></i>06 Review</span></div>
-      <span class="lab" style="left:5%;bottom:5%">CHENNAI, INDIA · 13.08°N 80.27°E</span>
+      <div class="cam"></div>
+      <svg viewBox="0 0 400 400" preserveAspectRatio="none" fill="none" stroke-width="1">
+        <path d="M0 186 L330 40 L330 360 L0 214 Z" stroke="#f0a030" stroke-opacity=".7"/>
+        <path d="M0 200 L330 200" stroke="#ffffff" stroke-opacity=".15" stroke-dasharray="4 6"/>
+        <path d="M330 40 L330 360" stroke="#f0a030"/>
+        <path d="M110 151 L110 249 M220 102 L220 298" stroke="#f0a030" stroke-opacity=".3"/>
+      </svg>
     </div>
   </div>
-  <div class="wrap hero-foot mono"><span>Photographer · Technical Specialist, Capture &amp; Volume Operations</span><span>Scroll ↓</span></div>
 </section>
 
-<!-- PIPELINE -->
-<section class="section pipeline" id="pipeline">
+<section class="section" id="pipeline">
   <div class="wrap">
-    <div class="head"><div><div class="mono">The complete practice</div><h2>The image is only the<br>visible part of the work.</h2></div><p>One connected practice across six stages, from the photograph itself to the systems that make images usable, searchable and production-ready.</p></div>
+    <div class="head"><h2>The photograph is only the part you see.</h2><p>Each stage of my work feeds the next, from the image itself to the systems that make footage usable, searchable and ready for production.</p></div>
     <div class="stages">
-      <article class="stage"><div class="mono">01</div><h3>Photography &amp; visual storytelling</h3><p>Commercial, editorial, documentary and personal image-making.</p></article>
-      <article class="stage"><div class="mono">02</div><h3>Capture &amp; camera systems</h3><p>Multi-camera requirements, timecode-aware acquisition and practical capture planning.</p></article>
-      <article class="stage"><div class="mono">03</div><h3>Media integrity &amp; preparation</h3><p>Source preservation, metadata, multicam preparation, QC, previews and handoffs.</p></article>
-      <article class="stage"><div class="mono">04</div><h3>Technical imaging &amp; spatial data</h3><p>Photogrammetry, Gaussian-splatting exploration, image interpretation and post workflows.</p></article>
-      <article class="stage now"><div class="mono">05</div><h3>Virtual Production &amp; Volume Operations</h3><p>Connecting physical capture with real-time production.</p><span class="now-tag">CURRENT FOCUS</span></article>
-      <article class="stage"><div class="mono">06</div><h3>AI-integrated workflow R&amp;D</h3><p>AI assists discovery, review, prototyping and documentation, under human direction.</p></article>
+      <article class="stage"><h3>Photography and visual storytelling</h3><p>Commercial, editorial, documentary and personal image-making.</p></article>
+      <article class="stage"><h3>Capture and camera systems</h3><p>Multi-camera requirements, timecode-aware acquisition and practical capture planning.</p></article>
+      <article class="stage"><h3>Media integrity and preparation</h3><p>Source preservation, metadata, multicam preparation, QC, previews and handoffs.</p></article>
+      <article class="stage"><h3>Technical imaging and spatial data</h3><p>Photogrammetry, Gaussian splatting tests, image interpretation and post workflows.</p></article>
+      <article class="stage"><h3>Virtual Production and volume operations</h3><p>Connecting physical capture with in-engine production on LED stages.</p><span class="focus">My current focus</span></article>
+      <article class="stage"><h3>AI-assisted workflow research</h3><p>AI helps with discovery, review, prototyping and documentation, with a person making each call.</p></article>
     </div>
   </div>
 </section>
 
-<!-- TWO ENTRY POINTS -->
 <section class="section light">
   <div class="wrap">
-    <div class="head"><div><div class="mono">Two active entry points</div><h2>The image,<br>from both sides.</h2></div><p>Photography is an active service. Virtual Production and capture systems are my current professional focus. Each is strengthened by the other.</p></div>
+    <div class="head"><h2>I work on both sides of the image.</h2><p>Photography is a service I offer to clients. Virtual Production and capture systems are my day job, and each one makes me better at the other.</p></div>
     <div class="entries">
-      <a class="entry" href="#photography"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/90ac3c152194965.6319d9a6ba819.jpg" alt="Food photography for FIKA by Sharan Ragesh" loading="lazy"><div class="entry-copy"><div class="mono">01 / Active photography services</div><h3>Photography &amp;<br>visual storytelling</h3><p>Food, product, lifestyle, portraits, spaces and stories. Commercial imagery shaped by light, composition and detail.</p><span class="link">See photography ↓</span></div></a>
-      <a class="entry tech" href="#virtual-production"><div class="entry-copy"><div class="mono">02 / Current professional focus</div><h3>Virtual Production<br>&amp; capture systems</h3><p>Capture systems, multi-camera plates, DIT and media workflows, Unreal Engine and LED volume operations.</p><span class="link">See technical work ↓</span></div></a>
+      <a class="entry" href="#photography"><div class="pic"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/90ac3c152194965.6319d9a6ba819.jpg" alt="Food photography for FIKA by Sharan Ragesh" loading="lazy"></div><h3>Photography</h3><p>Food, product, lifestyle, portraits, spaces and events, shaped by light, composition and detail. Available for commissions.</p><span class="textlink">See photography</span></a>
+      <a class="entry" href="#virtual-production"><div class="pic tech" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke-width="1"><path d="M60 70 L340 40 L340 250 L60 230 Z" stroke="#f0a030" stroke-opacity=".8"/><path d="M60 110 L340 87 M60 150 L340 135 M60 190 L340 182 M130 63 L130 236 M200 55 L200 242 M270 48 L270 246" stroke="#f0a030" stroke-opacity=".25"/></svg></div><h3>Virtual Production and capture</h3><p>Capture systems, multi-camera plates, DIT and media workflows, Unreal Engine and LED volume operations.</p><span class="textlink">See technical work</span></a>
     </div>
   </div>
 </section>
 
-<!-- PHOTOGRAPHY WORK -->
 <section class="section light" id="photography" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><div><div class="mono">Selected work / Photography</div><h2>Frames, forms<br>and stories.</h2></div><p>Selected projects from my Behance portfolio. Each card opens the full project.</p></div>
+    <div class="head"><h2>Selected photography</h2><p>Projects from my Behance portfolio. Each one opens the full set on Behance.</p></div>
     <div class="filters" role="group" aria-label="Filter photography">
       <button type="button" aria-pressed="true" data-filter="all">All</button><button type="button" aria-pressed="false" data-filter="food">Food</button><button type="button" aria-pressed="false" data-filter="product">Product</button><button type="button" aria-pressed="false" data-filter="lifestyle">Lifestyle</button><button type="button" aria-pressed="false" data-filter="events">Events</button>
     </div>
     <div class="work-grid">
-      <a class="work-card" data-cat="food" href="https://www.behance.net/gallery/175495181/BUNS-Food-Photography" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/9556f9175495181.Y3JvcCwyMjUwLDE3NTksMCww.jpg" alt="BUNS food photography"><div class="work-meta"><small>FOOD PHOTOGRAPHY</small><h3>BUNS</h3><p>Food photography ↗</p></div></a>
-      <a class="work-card" data-cat="product" href="https://www.behance.net/gallery/158869227/Chekko-Oil-Product-Photography-Styling" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/93ba62158869227.Y3JvcCwxNDAwLDEwOTUsMCw1MjM.jpg" alt="Chekko Oil product photography"><div class="work-meta"><small>PRODUCT PHOTOGRAPHY</small><h3>Chekko Oil</h3><p>Product photography &amp; styling ↗</p></div></a>
-      <a class="work-card" data-cat="food" href="https://www.behance.net/gallery/152485087/Amaravathi-Andhra-Home-Foods-Festive-Edit" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/9e1ff0152485087.6384b63e62f1c.jpg" alt="Amaravathi festive food photography"><div class="work-meta"><small>FOOD / CAMPAIGN</small><h3>Amaravathi</h3><p>Andhra Home Foods · Festive Edit ↗</p></div></a>
-      <a class="work-card" data-cat="lifestyle" href="https://www.behance.net/gallery/156502569/DIA-Lifestyle" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/f78dab156502569.636d1740007c1.jpg" alt="DIA Lifestyle catalogue"><div class="work-meta"><small>LIFESTYLE / CATALOGUE</small><h3>DIA Lifestyle</h3><p>Apparel and lifestyle imagery ↗</p></div></a>
-      <a class="work-card" data-cat="events" href="https://www.behance.net/gallery/156191417/Covelong-Classic-2022" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/a4673e156191417.Y3JvcCw0NDA4LDM0NDgsNzUyLDA.jpg" alt="Covelong Classic 2022 surf event"><div class="work-meta"><small>EVENT / DOCUMENTARY</small><h3>Covelong Classic 2022</h3><p>Surf, people and place ↗</p></div></a>
-      <a class="work-card" data-cat="food" href="https://www.behance.net/gallery/152194965/Food-Photography-X-FIKA" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/90ac3c152194965.6319d9a6ba819.jpg" alt="FIKA food photography"><div class="work-meta"><small>FOOD PHOTOGRAPHY</small><h3>Food Photography × FIKA</h3><p>Food and hospitality imagery ↗</p></div></a>
-      <a class="work-card" data-cat="lifestyle" href="https://www.behance.net/gallery/147446693/Catalogue-Shoot-DIA-Lifestyle" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/3b6040147446693.62c3e0482890f.jpg" alt="DIA catalogue shoot"><div class="work-meta"><small>CATALOGUE</small><h3>DIA Catalogue Shoot</h3><p>Apparel catalogue photography ↗</p></div></a>
-      <a class="work-card" data-cat="lifestyle" href="https://www.behance.net/gallery/128978821/Sthenos-X-Anusha" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/bf1da0128978821.Y3JvcCwxMDAxLDc4MiwwLDMwMg.jpg" alt="Sthenos × Anusha fitness photography"><div class="work-meta"><small>LIFESTYLE / FITNESS</small><h3>Sthenos × Anusha</h3><p>Fitness and lifestyle imagery ↗</p></div></a>
-      <a class="work-card" data-cat="product" href="https://www.behance.net/gallery/128973233/Civi-Chem-Applications-Website-and-Social-media" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/44ec19128973233.Y3JvcCw2NzgxLDUzMDQsNTg3LDA.jpg" alt="Civi Chem visual content"><div class="work-meta"><small>COMMERCIAL / VISUAL CONTENT</small><h3>Civi Chem &amp; Applications</h3><p>Website and social media imagery ↗</p></div></a>
+      <a class="work-card" data-cat="food" href="https://www.behance.net/gallery/175495181/BUNS-Food-Photography" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/9556f9175495181.Y3JvcCwyMjUwLDE3NTksMCww.jpg" alt="BUNS food photography"><h3>BUNS</h3><p>Food photography</p></a>
+      <a class="work-card" data-cat="product" href="https://www.behance.net/gallery/158869227/Chekko-Oil-Product-Photography-Styling" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/93ba62158869227.Y3JvcCwxNDAwLDEwOTUsMCw1MjM.jpg" alt="Chekko Oil product photography"><h3>Chekko Oil</h3><p>Product photography and styling</p></a>
+      <a class="work-card" data-cat="food" href="https://www.behance.net/gallery/152485087/Amaravathi-Andhra-Home-Foods-Festive-Edit" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/9e1ff0152485087.6384b63e62f1c.jpg" alt="Amaravathi festive food photography"><h3>Amaravathi</h3><p>Festive campaign for Andhra Home Foods</p></a>
+      <a class="work-card" data-cat="lifestyle" href="https://www.behance.net/gallery/156502569/DIA-Lifestyle" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/f78dab156502569.636d1740007c1.jpg" alt="DIA Lifestyle catalogue"><h3>DIA Lifestyle</h3><p>Apparel and lifestyle catalogue</p></a>
+      <a class="work-card" data-cat="events" href="https://www.behance.net/gallery/156191417/Covelong-Classic-2022" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/a4673e156191417.Y3JvcCw0NDA4LDM0NDgsNzUyLDA.jpg" alt="Covelong Classic 2022 surf event"><h3>Covelong Classic 2022</h3><p>Surf event documentary</p></a>
+      <a class="work-card" data-cat="food" href="https://www.behance.net/gallery/152194965/Food-Photography-X-FIKA" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/90ac3c152194965.6319d9a6ba819.jpg" alt="FIKA food photography"><h3>FIKA</h3><p>Food and hospitality photography</p></a>
+      <a class="work-card" data-cat="lifestyle" href="https://www.behance.net/gallery/147446693/Catalogue-Shoot-DIA-Lifestyle" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/3b6040147446693.62c3e0482890f.jpg" alt="DIA catalogue shoot"><h3>DIA catalogue shoot</h3><p>Apparel catalogue photography</p></a>
+      <a class="work-card" data-cat="lifestyle" href="https://www.behance.net/gallery/128978821/Sthenos-X-Anusha" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/bf1da0128978821.Y3JvcCwxMDAxLDc4MiwwLDMwMg.jpg" alt="Sthenos and Anusha fitness photography"><h3>Sthenos with Anusha</h3><p>Fitness and lifestyle photography</p></a>
+      <a class="work-card" data-cat="product" href="https://www.behance.net/gallery/128973233/Civi-Chem-Applications-Website-and-Social-media" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/44ec19128973233.Y3JvcCw2NzgxLDUzMDQsNTg3LDA.jpg" alt="Civi Chem visual content"><h3>Civi Chem and Applications</h3><p>Imagery for website and social media</p></a>
     </div>
-    <div class="actions"><a class="btn dark" href="mailto:sharan@raje.sh?subject=Photography%20Enquiry">Book a photography assignment ↗</a><a class="btn ghost" style="color:#151515;border-color:#00000033" href="https://www.behance.net/sharan_ragesh" target="_blank" rel="noopener">Full portfolio on Behance ↗</a></div>
+    <div class="actions"><a class="btn dark" href="mailto:sharan@raje.sh?subject=Photography%20Enquiry">Book a photography assignment</a><a class="btn outline-d" href="https://www.behance.net/sharan_ragesh" target="_blank" rel="noopener">Full portfolio on Behance</a></div>
   </div>
 </section>
 
-<!-- VIRTUAL PRODUCTION -->
-<section class="section vp" id="virtual-production">
+<section class="section" id="virtual-production">
   <div class="wrap">
-    <div class="head"><div><div class="mono">Selected work / Virtual Production</div><h2>From the sensor<br>to the volume.</h2></div><p>Capture systems and Virtual Production work across on-set acquisition, media workflows, real-time environments and LED volume operations.</p></div>
+    <div class="head"><h2>Virtual Production and capture work</h2><p>On-set acquisition, media workflows, Unreal Engine environments and LED volume operations at Qube Cinema.</p></div>
     <div class="feature">
       <div class="feature-visual" aria-hidden="true">
-        <span class="lab" style="left:5%;top:5%">MULTI-CAMERA ARRAY · SYNCED TC</span>
-        <div class="rig"><i style="left:0"></i><i style="left:22%"></i><i style="left:44%"></i><i style="left:66%"></i><i style="right:0"></i></div>
-        <span class="lab" style="right:5%;bottom:5%">CAPTURE → QC → STITCH-READY</span>
+        <svg viewBox="0 0 400 400" fill="none" stroke-width="1">
+          <path d="M60 230 L340 230" stroke="#8a8d8f"/>
+          <g stroke="#8a8d8f" fill="#1b1d1f"><rect x="52" y="214" width="30" height="20" rx="2"/><rect x="122" y="214" width="30" height="20" rx="2"/><rect x="192" y="214" width="30" height="20" rx="2"/><rect x="262" y="214" width="30" height="20" rx="2"/><rect x="318" y="214" width="30" height="20" rx="2"/></g>
+          <path d="M67 214 L20 90 M137 214 L110 70 M207 214 L207 60 M277 214 L300 70 M333 214 L380 90" stroke="#f0a030" stroke-opacity=".45"/>
+        </svg>
       </div>
       <div>
-        <div class="mono amber">01 / Capture systems</div>
-        <h3>Driving Plates</h3>
-        <p>Multi-camera driving-plate capture for Virtual Production. I worked across the capture side of the process, from rig preparation and on-set operation to synchronisation, media QC and a stitch-ready handover. Stitching itself was handled downstream.</p>
-        <div class="facts"><div><small>ROLE</small><b>Capture / workflow</b></div><div><small>FOCUS</small><b>Camera systems &amp; delivery</b></div><div><small>TOOLS</small><b>RED Komodo · Tentacle Sync</b></div><div><small>HANDOFF</small><b>Stitch-ready media</b></div></div>
-        <div class="cols"><div><h4>THE CHALLENGE</h4><p>Run a synchronised multi-camera capture, keep media integrity intact, and hand over organised footage ready for stitching and VP use.</p></div><div><h4>THE APPROACH</h4><p>Rig preparation, capture planning, camera operation, timecode sync, DIT, media QC and a structured post handover.</p></div></div>
+        <h3>Driving plates</h3>
+        <p>Multi-camera driving-plate capture for Virtual Production. I worked on the capture side, from rig preparation and on-set camera operation to timecode sync, media QC and a stitch-ready handover. Stitching itself was done further down the line.</p>
+        <dl class="facts"><dt>Role</dt><dd>Capture and workflow</dd><dt>Cameras and sync</dt><dd>RED Komodo, Tentacle Sync</dd><dt>Handoff</dt><dd>Stitch-ready, organised media</dd></dl>
+        <p>The job was to run a synchronised multi-camera capture, keep every file intact and verified, and deliver footage that the stitching team could pick up without chasing anything.</p>
       </div>
     </div>
-    <div class="cases">
-      <article class="case"><span class="status">Production</span><small>02 / VIRTUAL PRODUCTION</small><h4>L3 · Hospital environments</h4><p>Unreal Engine lighting for MRI, emergency room, restroom and corridor environments, iterated with VAD feedback.</p></article>
-      <article class="case"><span class="status">Production</span><small>03 / VOLUME OPERATIONS</small><h4>ANR LED Volume</h4><p>Stage operations and technical support across tracking, render workflows, wall configuration and on-set troubleshooting.</p></article>
-      <article class="case"><span class="status">Production</span><small>04 / DIT</small><h4>On-set data management</h4><p>Media offload, checksum verification, backups, dailies preparation and post-production handovers.</p></article>
-      <article class="case"><span class="status">R&amp;D</span><small>05 / HARDWARE × UNREAL</small><h4>NODO integration</h4><p>Connecting a physical NODO control interface to Unreal Engine for previs and real-time interaction.</p></article>
-      <article class="case"><span class="status">Research</span><small>06 / SPATIAL CAPTURE</small><h4>Gaussian splatting</h4><p>Multi-camera capture and virtual walkthrough exploration, including work around the Mahabalipuram Panch Rathas.</p></article>
-      <article class="case"><span class="status">Production</span><small>07 / IMAGING</small><h4>Qube Studios visuals</h4><p>Rendering and compositing for the website landing sequence, alongside website maintenance.</p></article>
-    </div>
-    <div class="actions"><a class="btn" href="mailto:sharan@raje.sh?subject=Virtual%20Production%20Enquiry">Discuss a Virtual Production project ↗</a></div>
+    <ul class="rows">
+      <li><h4>L3 hospital environments</h4><p>Unreal Engine lighting for MRI, emergency room, restroom and corridor sets, iterated with feedback from the virtual art department.</p><span class="st">Production</span></li>
+      <li><h4>ANR LED volume</h4><p>Stage operations and technical support across tracking, render workflows, wall configuration and on-set troubleshooting.</p><span class="st">Production</span></li>
+      <li><h4>On-set data management</h4><p>Media offload, checksum verification, backups, dailies preparation and handovers to post.</p><span class="st">Production</span></li>
+      <li><h4>NODO integration</h4><p>Connecting a physical NODO control surface to Unreal Engine for previs and live interaction.</p><span class="st">Research</span></li>
+      <li><h4>Gaussian splatting</h4><p>Multi-camera capture and virtual walkthrough tests, including work around the Panch Rathas at Mahabalipuram.</p><span class="st">Research</span></li>
+      <li><h4>Qube Studios website visuals</h4><p>Rendering and compositing for the landing sequence, plus ongoing site maintenance.</p><span class="st">Production</span></li>
+    </ul>
+    <div class="actions"><a class="btn" href="mailto:sharan@raje.sh?subject=Virtual%20Production%20Enquiry">Discuss a Virtual Production project</a></div>
   </div>
 </section>
 
-<!-- AI LAYER -->
-<section class="section ai">
+<section class="section" style="background:var(--ink2)">
   <div class="wrap ai-grid">
-    <div><div class="mono">AI at the handoffs</div><blockquote style="margin-top:18px">AI works alongside the process, <em>not in place of creative judgment,</em> practical review or responsibility for the image.</blockquote></div>
-    <ul class="ai-flow">
-      <li><b>01 / RESEARCH</b>Discovery and evidence gathering across references, locations and media.</li>
-      <li><b>02 / REVIEW</b>OCR and visual evidence review, with uncertainty tracked rather than hidden.</li>
-      <li><b>03 / INDEX</b>Media indexing and search, so footage becomes findable.</li>
-      <li><b>04 / PROTOTYPE</b>Workflow prototyping, documentation and local image/video experiments.</li>
-      <li class="human" style="grid-column:1/-1"><b>05 / HUMAN DECISION</b>Every output is validated by a person before it moves to the next stage.</li>
+    <div><h2>How I use AI</h2><p>AI works alongside the process. It does not replace creative judgment, practical review or responsibility for the image, and nothing it produces moves forward until a person has checked it.</p></div>
+    <ul class="ai-list">
+      <li><b>Research:</b> gathering references, locations and evidence from large amounts of media.</li>
+      <li><b>Review:</b> OCR and visual checks, with uncertain results flagged rather than hidden.</li>
+      <li><b>Indexing:</b> making footage searchable so it can be found again.</li>
+      <li><b>Prototyping:</b> small workflow tools, documentation and local image and video tests.</li>
     </ul>
   </div>
 </section>
 
-<!-- R&D -->
 <section class="section light" id="research">
   <div class="wrap">
-    <div class="head"><div><div class="mono">Research &amp; development</div><h2>Explorations, prototypes<br>and new workflows.</h2></div><p>A working space for experiments that inform production workflows. Every item carries its real status.</p></div>
-    <div class="cases" style="margin-top:0">
-      <article class="case"><span class="status">Research</span><small>AI-ASSISTED REVIEW</small><h4>Location discovery</h4><p>Evidence-aware visual research to suggest candidate routes from footage. Candidates, not GPS claims.</p></article>
-      <article class="case"><span class="status">Pilot</span><small>LOCAL AI</small><h4>OCR &amp; vision-model verification</h4><p>Dense OCR and local vision-language models assisting human review of uncertain evidence.</p></article>
-      <article class="case"><span class="status">Prototype</span><small>ON-SET TOOLS</small><h4>Camera / wall / talent planner</h4><p>Translating production decisions into an on-set planning prototype.</p></article>
-      <article class="case"><span class="status">Research</span><small>AI VIDEO</small><h4>AI video experiments</h4><p>ComfyUI workflows, model evaluation and temporal consistency studies.</p></article>
-      <article class="case"><span class="status">Research</span><small>MOTION CAPTURE</small><h4>Mocap tests</h4><p>Move.ai, Sony mocopi and video-based AI motion capture.</p></article>
-      <article class="case"><span class="status">In progress</span><small>POST / COLOUR</small><h4>Resolve lighting &amp; depth</h4><p>Relighting, depth-map and colour experiments in DaVinci Resolve.</p></article>
-    </div>
+    <div class="head"><h2>Research and prototypes</h2><p>Experiments that feed back into production work. Each one is labelled with where it actually stands.</p></div>
+    <ul class="rows" style="margin-top:0">
+      <li><h4>Location discovery</h4><p>Visual research that suggests likely routes from footage. The output is a set of candidates to check, not GPS data.</p><span class="st">Research</span></li>
+      <li><h4>OCR and vision-model checks</h4><p>Dense OCR and local vision-language models helping a person review uncertain evidence.</p><span class="st">Pilot</span></li>
+      <li><h4>Camera, wall and talent planner</h4><p>An on-set planning tool that turns production decisions into a layout the crew can use.</p><span class="st">Prototype</span></li>
+      <li><h4>AI video tests</h4><p>ComfyUI workflows, model comparisons and temporal consistency studies.</p><span class="st">Research</span></li>
+      <li><h4>Motion capture tests</h4><p>Move.ai, Sony mocopi and video-based AI motion capture compared side by side.</p><span class="st">Research</span></li>
+      <li><h4>Relighting and depth in Resolve</h4><p>Relighting, depth-map and colour experiments in DaVinci Resolve.</p><span class="st">In progress</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- ABOUT -->
 <section class="section light about" id="about" style="padding-top:0">
   <div class="wrap about-grid">
-    <div><div class="mono">About</div><div class="monogram" aria-hidden="true">SR.</div></div>
     <div>
-      <h2>A photographer’s eye.<br>A systems thinker’s mind.</h2>
-      <p>I began with the image itself. My work now reaches across the systems that let images move from the real world into an editable, searchable and production-ready form.</p>
-      <p>At Qube Cinema, my work has grown from Capture Artist to Technical Specialist, Capture and Volume Operations. Alongside it, I keep a photography practice and take on selected commissions.</p>
-      <div class="timeline">
-        <div class="now"><b>QUBE CINEMA · APR 2026 — PRESENT</b><span>Technical Specialist, Capture and Volume Operations</span></div>
-        <div><b>QUBE CINEMA · DEC 2022 — JUN 2026</b><span>Capture Artist, Virtual Production</span></div>
-        <div><b>GAYATRI NAIR PHOTOGRAPHY · 2020 — 2023</b><span>Photographer and Technical Associate</span></div>
-        <div><b>CHENNAI PHOTO BIENNALE · 2019 — 2023</b><span>Photography Educator</span></div>
-        <div><b>FREELANCE · 2017 — 2023</b><span>Photographer</span></div>
-        <div><b>LIGHT &amp; LIFE ACADEMY · 2019 — 2021</b><span>Professional Photography</span></div>
-      </div>
-      <div class="caps"><span>Photography</span><span>Capture systems</span><span>Multi-camera workflows</span><span>DIT &amp; media integrity</span><span>Photogrammetry</span><span>Unreal Engine</span><span>Volume operations</span><span>AI-integrated R&amp;D</span></div>
+      <h2>About</h2>
+      <p style="margin-top:24px">I started with the image itself. My work now covers the systems that move images from the physical world into a form that can be edited, searched and used in production.</p>
+      <p>At Qube Cinema I moved from Capture Artist to Technical Specialist in Capture and Volume Operations. Alongside that I keep a photography practice and take on selected commissions.</p>
+      <p class="skills">Photography, capture systems, multi-camera workflows, DIT and media integrity, photogrammetry, Unreal Engine, volume operations and AI-assisted research.</p>
     </div>
+    <table class="timeline">
+      <tr><td>Technical Specialist, Capture and Volume Operations<br><span class="org">Qube Cinema</span></td><td>2026 to now</td></tr>
+      <tr><td>Capture Artist, Virtual Production<br><span class="org">Qube Cinema</span></td><td>2022 to 2026</td></tr>
+      <tr><td>Photographer and Technical Associate<br><span class="org">Gayatri Nair Photography</span></td><td>2020 to 2023</td></tr>
+      <tr><td>Photography Educator<br><span class="org">Chennai Photo Biennale</span></td><td>2019 to 2023</td></tr>
+      <tr><td>Freelance photographer</td><td>2017 to 2023</td></tr>
+      <tr><td>Professional Photography<br><span class="org">Light and Life Academy</span></td><td>2019 to 2021</td></tr>
+    </table>
   </div>
 </section>
 
-<!-- CONTACT -->
 <section class="section contact" id="contact">
   <div class="wrap">
-    <div class="mono">Contact · Chennai, India</div>
-    <h2>Have a project<br>in mind?</h2>
-    <div class="routes">
-      <article><h3>Photography</h3><p>Commission, campaign, portrait, product or editorial assignment.</p><a href="mailto:sharan@raje.sh?subject=Photography%20Enquiry">Book a photography assignment ↗</a></article>
-      <article><h3>Virtual Production</h3><p>Capture, plate workflows, volume operations or production collaboration.</p><a href="mailto:sharan@raje.sh?subject=Virtual%20Production%20Enquiry">Discuss a VP project ↗</a></article>
-      <article><h3>R&amp;D / workflow</h3><p>Imaging, research, a technical prototype or a review-system conversation.</p><a href="mailto:sharan@raje.sh?subject=R%26D%20%2F%20Workflow%20Enquiry">Start a conversation ↗</a></article>
-    </div>
-    <div class="elsewhere"><a href="https://www.linkedin.com/in/sharanragesh" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/sharan_ragesh" target="_blank" rel="noopener">Behance ↗</a></div>
+    <h2>Have a project in mind?</h2>
+    <ul class="routes">
+      <li><h3>Photography</h3><p>A commission, campaign, portrait, product shoot or editorial assignment.</p><a class="textlink" href="mailto:sharan@raje.sh?subject=Photography%20Enquiry">Email about photography</a></li>
+      <li><h3>Virtual Production</h3><p>Capture, plate workflows, volume operations or a production collaboration.</p><a class="textlink" href="mailto:sharan@raje.sh?subject=Virtual%20Production%20Enquiry">Email about a VP project</a></li>
+      <li><h3>Research and workflow</h3><p>Imaging research, a technical prototype or a review system you want to talk through.</p><a class="textlink" href="mailto:sharan@raje.sh?subject=Research%20and%20Workflow%20Enquiry">Start a conversation</a></li>
+    </ul>
+    <div class="elsewhere"><a href="https://www.linkedin.com/in/sharanragesh" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/sharan_ragesh" target="_blank" rel="noopener">Behance</a></div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Sharan Ragesh · Chennai, India</span><span>Making images. Engineering the pipeline behind them.</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Sharan Ragesh, Chennai, India</span><a href="#top">Back to top</a></div></footer>
 
 <script>
 const btns=document.querySelectorAll('.filters button');
