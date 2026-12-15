@@ -1,0 +1,10 @@
+# Source material, dossier, raw media and zips: kept locally, never committed.
+# Contains personal details, internal Qube material and files that are not cleared for publication.
+private/
+*.zip
+.DS_Store
+.env*
+node_modules/
+
+# Planning docs (spec, handoff, architecture): kept local, the repo is public.
+docs/
