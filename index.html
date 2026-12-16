@@ -134,9 +134,33 @@ h2{font:500 clamp(32px,4.2vw,54px)/1.04 var(--display);letter-spacing:-.045em;ma
 .ai-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .ai-list li{padding:16px 0;border-bottom:1px solid var(--line);color:#c9cacb;font-size:14.5px}.ai-list b{font-weight:500;color:var(--white)}
 
+/* VP section */
+.vp-intro{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.vp-intro p{color:#c9cacb;font-size:17px;max-width:440px;margin:24px 0 0}
+.vp-lead{margin:0}
+.vp-lead img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 75%}
+.vp-lead figcaption,.vp-cap,.grid-fig figcaption{font-size:13.5px;color:var(--muted);padding-top:10px;margin:0}
+.vp-sub{margin:88px 0 28px;padding-top:28px;border-top:1px solid var(--line)}
+.vp-projects{display:grid;grid-template-columns:1fr 1fr;gap:48px 40px;align-items:start}
+.vp-proj{min-width:0}
+.vp-img{display:block}
+.vp-img img{display:block;width:100%;height:auto;aspect-ratio:1920/1012;object-fit:cover}
+.vp-img img.beach{object-position:50% 85%}
+a.vp-img:hover img{opacity:.86}
+.vp-proj h4{font:500 26px/1.15 var(--display);letter-spacing:-.03em;margin:18px 0 10px}
+.vp-proj > p:not(.vp-cap){color:#c9cacb;margin:0 0 18px;max-width:520px}
+.vp-proj .facts{margin:0 0 16px;padding:12px 0;font-size:14px}
+.vlink{display:inline-flex;flex-direction:column;gap:2px;padding:12px 18px;min-height:56px;border:1px solid var(--amber);color:var(--white);max-width:100%}
+.vlink:hover{background:#eab0611a}
+.vl-t{font:500 15px var(--body)}
+.vl-d{font-size:13px;color:var(--muted)}
+.case-media .vlink{margin-top:20px}
+.grid-fig{margin:0}
+.grid-fig img{display:block;width:100%;height:auto}
+
 /* case study */
 .case{padding:36px 0 96px;min-height:80vh}
-.case-top{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start;margin-bottom:72px}
+.case-top{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start;margin-bottom:72px}
 .case-top p{color:#c9cacb;font-size:17px;max-width:600px}
 .case-top .facts{margin-top:8px}
 .tablist{display:flex;gap:40px;border-bottom:1px solid var(--line);margin-bottom:40px}
@@ -179,7 +203,11 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 #site-nav a{padding:14px 0;font-size:18px;border-bottom:1px solid var(--line)}
 #site-nav a[aria-current]{color:var(--amber);border-color:var(--line)}
 .hero{padding:0 0 64px}
-.hero-grid,.head,.feature,.ai-grid,.about-grid,.case-top,.panel,.seq{grid-template-columns:1fr}
+.hero-grid,.head,.feature,.ai-grid,.about-grid,.case-top,.panel,.seq,.vp-intro,.vp-projects{grid-template-columns:1fr}
+.vp-intro,.case-top{gap:28px}.case-top{margin-bottom:56px}
+.vp-lead{margin:0 -18px}.vp-lead img{aspect-ratio:4/3;object-position:58% 70%}.vp-lead figcaption{padding:10px 18px 0}
+.vp-sub{margin-top:56px}
+.vlink{display:flex;width:100%}
 .hero-grid{gap:28px}
 .hero-fig{order:-1;margin:0 -18px}
 .hero-fig img{aspect-ratio:4/3}
@@ -250,34 +278,36 @@ footer.site .wrap{flex-direction:column}}
 
 <section class="section" id="virtual-production">
   <div class="wrap">
-    <div class="head"><h2>Virtual Production and capture work</h2><p>On-set acquisition, media workflows, Unreal Engine environments and LED volume operations at Qube Cinema.</p></div>
-    <div class="feature">
-      <figure class="diagram">
-        <svg viewBox="0 0 480 320" fill="none" stroke-width="1" role="img" aria-labelledby="dp-diag">
-          <title id="dp-diag">Capture diagram: a row of cameras on one rig, all fed the same timecode, sending their media to QC.</title>
-          <path d="M60 128 L420 128" stroke="#8a8d8f"/>
-          <g stroke="#8a8d8f" fill="#2a2a2d"><rect x="52" y="112" width="40" height="24" rx="2"/><rect x="142" y="112" width="40" height="24" rx="2"/><rect x="232" y="112" width="40" height="24" rx="2"/><rect x="322" y="112" width="40" height="24" rx="2"/><rect x="398" y="112" width="40" height="24" rx="2"/></g>
-          <path d="M72 112 L30 40 M162 112 L140 32 M252 112 L252 28 M342 112 L366 32 M418 112 L458 40" stroke="#eab061" stroke-opacity=".5"/>
-          <path d="M72 136 V200 M162 136 V200 M252 136 V200 M342 136 V200 M418 136 V200 M72 200 H418" stroke="#eab061" stroke-dasharray="4 4"/>
-          <rect x="182" y="232" width="140" height="36" stroke="#eab061"/>
-          <path d="M252 200 V232" stroke="#eab061"/>
-          <text x="20" y="20">Camera array</text>
-          <text x="252" y="255" text-anchor="middle" class="hi">Shared timecode</text>
-          <text x="20" y="300">Each camera's media then goes to QC</text>
-        </svg>
-        <figcaption>Annotated schematic of the capture setup. It shows the idea, not the exact rig.</figcaption>
-      </figure>
+    <div class="vp-intro">
       <div>
-        <h3>Driving Plates</h3>
-        <p class="roleline">I handled capture and workflow on a multi-camera driving-plate shoot for Virtual Production.</p>
-        <dl class="facts"><dt>Role</dt><dd>Capture and workflow</dd><dt>Cameras and sync</dt><dd>RED Komodo, Tentacle Sync</dd><dt>Delivered</dt><dd>Stitch-ready source media for the stitching team</dd></dl>
-        <p>The job was to run a synchronised multi-camera capture, keep every file intact and verified, and deliver footage that the stitching team could pick up without chasing anything.</p>
-        <div class="actions"><a class="btn" href="#/virtual-production/driving-plates">Read the Driving Plates case study</a></div>
+        <h2>Virtual Production</h2>
+        <p>At Qube Cinema I work across multi-camera capture, media workflows, Unreal Engine environments and LED volume operations.</p>
       </div>
+      <figure class="vp-lead">
+        <img loading="lazy" src="assets/vp/stage-blue-1600.jpg" srcset="assets/vp/stage-blue-900.jpg 900w, assets/vp/stage-blue-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1016" alt="A blue-lit forest night scene on the LED wall, with a wooden jetty set, crew and a camera crane on the stage floor">
+        <figcaption>Night exterior on the ANR LED volume. Source image from Qube Studios.</figcaption>
+      </figure>
+    </div>
+    <h3 class="sub vp-sub">Virtual Production projects</h3>
+    <div class="vp-projects">
+      <article class="vp-proj">
+        <a class="vp-img" href="#/virtual-production/driving-plates" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/vp/chennai-grid-960.jpg" srcset="assets/vp/chennai-grid-960.jpg 960w, assets/vp/chennai-grid-1920.jpg 1920w" sizes="(max-width:760px) 100vw, 46vw" width="1920" height="1012" alt=""></a>
+        <p class="vp-cap">Chennai driving plates, 3×3 preview</p>
+        <h4>Driving Plates</h4>
+        <dl class="facts"><dt>Role</dt><dd>Capture and workflow</dd><dt>Delivered</dt><dd>Stitch-ready source media for the stitching team</dd></dl>
+        <p>A synchronised multi-camera capture on the streets of Chennai, with every file verified before handoff.</p>
+        <a class="textlink" href="#/virtual-production/driving-plates">Read the Driving Plates case study</a>
+      </article>
+      <article class="vp-proj">
+        <div class="vp-img"><img loading="lazy" class="beach" src="assets/vp/stage-beach-900.jpg" srcset="assets/vp/stage-beach-900.jpg 900w, assets/vp/stage-beach-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 46vw" width="1600" height="1066" alt="A curved LED wall showing a sea at sunrise behind a rowing boat set on sand, with a camera crane at left"></div>
+        <p class="vp-cap">Beach setup on the LED stage. Source image from Qube Studios.</p>
+        <h4>ANR LED volume</h4>
+        <p>Stage operations and technical support across tracking, render workflows, wall configuration and on-set troubleshooting.</p>
+        <a class="vlink" href="https://www.youtube.com/watch?v=i880pAIGRcs"><span class="vl-t">Watch the ANR stage video</span><span class="vl-d">Stage overview on YouTube, by Qube Studios and Annapurna Studios</span></a>
+      </article>
     </div>
     <ul class="rows">
       <li><h4>L3 hospital environments</h4><p>Unreal Engine lighting for MRI, emergency room, restroom and corridor sets, iterated with feedback from the virtual art department.</p><span class="st">Production</span></li>
-      <li><h4>ANR LED volume</h4><p>Stage operations and technical support across tracking, render workflows, wall configuration and on-set troubleshooting.</p><span class="st">Production</span></li>
       <li><h4>On-set data management</h4><p>Media offload, checksum verification, backups, dailies preparation and handovers to post.</p><span class="st">Production</span></li>
       <li><h4>Qube Studios website visuals</h4><p>Rendering and compositing for the landing sequence, plus ongoing site maintenance.</p><span class="st">Production</span></li>
     </ul>
@@ -406,9 +436,16 @@ footer.site .wrap{flex-direction:column}}
     <div class="case-top">
       <div>
         <p>Multi-camera driving-plate capture for Virtual Production. I worked on the capture side, from rig preparation and on-set camera operation to timecode sync, media QC and a stitch-ready handoff. The stitching itself was done further down the line by the stitching team.</p>
+        <dl class="facts"><dt>Role</dt><dd>Capture and workflow</dd><dt>Cameras and sync</dt><dd>RED Komodo, Tentacle Sync</dd><dt>Delivered</dt><dd>Stitch-ready source media</dd><dt>Received by</dt><dd>The stitching team, who handled the stitch</dd></dl>
         <p>The steps below show how that work was done. The diagrams explain the workflow and are not drawings of the actual rig.</p>
       </div>
-      <dl class="facts"><dt>Role</dt><dd>Capture and workflow</dd><dt>Cameras and sync</dt><dd>RED Komodo, Tentacle Sync</dd><dt>Delivered</dt><dd>Stitch-ready source media</dd><dt>Received by</dt><dd>The stitching team, who handled the stitch</dd></dl>
+      <div class="case-media">
+        <figure class="grid-fig">
+          <img src="assets/vp/chennai-grid-1920.jpg" srcset="assets/vp/chennai-grid-960.jpg 960w, assets/vp/chennai-grid-1920.jpg 1920w" sizes="(max-width:760px) 100vw, 50vw" width="1920" height="1012" alt="Nine synchronised camera views of one Chennai road in a 3 by 3 grid, around a centre slate that reads PL84401-0103, Chennai, September 2023">
+          <figcaption>Chennai driving plates, 3×3 preview</figcaption>
+        </figure>
+        <a class="vlink" href="https://library.drivingplates.in/clipset/PL84401-0103"><span class="vl-t">Watch the camera angles</span><span class="vl-d">Clipset PL84401-0103 preview on Driving Plates IN</span></a>
+      </div>
     </div>
     <h2 class="sub" id="steps-title">How the work was done</h2>
     <div class="steps" id="steps">
