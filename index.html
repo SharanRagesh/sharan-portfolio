@@ -48,6 +48,15 @@ h1{font:500 clamp(40px,5vw,70px)/1.02 var(--display);letter-spacing:-.045em;marg
 .hero-fig{margin:0}
 .hero-fig img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:54% 42%}
 .hero-fig figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:12px;font-size:14px;color:#c4c5c6}
+.hero-controls{display:flex;align-items:center;gap:6px}
+.hero-controls button{min-width:44px;min-height:44px;background:none;border:1px solid var(--line);color:var(--white);cursor:pointer}
+.hero-controls button:hover{border-color:var(--amber);color:var(--amber)}
+.hero-count{font:12px var(--mono);white-space:nowrap;margin:0 4px}
+@media(prefers-reduced-motion:no-preference){
+  .hero-grid>div,.hero-fig{animation:hero-arrive .55s ease-out both}
+  .hero-fig{animation-delay:.08s}
+  @keyframes hero-arrive{from{opacity:0;transform:translateY(12px)}}
+}
 
 /* sections */
 .section{padding:96px 0}
@@ -62,6 +71,8 @@ h2{font:500 clamp(32px,4.2vw,54px)/1.04 var(--display);letter-spacing:-.045em;ma
 .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 22px}
 .work-card{display:block;min-width:0;color:inherit}
 .work-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd;transition:opacity .3s}.work-card:hover img{opacity:.86}
+.work-card h3{transition:color .2s}
+.work-card:is(:hover,:focus-visible) h3{color:var(--amber-d)}
 .work-card .cat{font:11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted-d);margin:14px 0 4px}
 .work-card h3{font:500 20px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 2px}
 .work-card p{margin:0;color:var(--muted-d);font-size:14px}
@@ -194,6 +205,29 @@ a.vp-img:hover img{opacity:.86}
 footer.site{background:#0e0e0f;color:#8a8c8f;font-size:13px}
 footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24px 0}
 
+/* Scan Library */
+.scan-feature{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;margin-top:64px;border:1px solid var(--line);background:var(--char2)}
+.scan-feature img{display:block;width:100%;height:100%;min-height:260px;max-height:380px;object-fit:cover}
+.scan-feature-copy{padding:clamp(24px,5vw,64px)}
+.scan-feature-copy h2,.scan-feature-copy h3{font:500 clamp(30px,4vw,48px)/1.05 var(--display);letter-spacing:-.045em;margin:0}
+.scan-credit{color:var(--amber);font:12px var(--mono);margin:0 0 12px}
+.scan-feature-copy .scan-description{color:#c9cacb;margin:16px 0 22px}
+.scan-page h1{margin-bottom:12px}
+.scan-page .scan-feature{margin:32px 0 44px}
+.scan-page .filters button,.scan-page .count{color:var(--muted)}
+.scan-page .filters button:hover,.scan-page .filters button[aria-pressed="true"]{color:var(--white)}
+.scan-page .filters button[aria-pressed="true"]{border-color:var(--amber)}
+.scan-card{display:block;width:100%;text-align:left;background:var(--char2);color:var(--white);border:1px solid var(--line);padding:0;cursor:pointer;transition:border-color .2s}
+.scan-card:is(:hover,:focus-visible){border-color:var(--amber)}
+.scan-card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--char2)}
+.scan-card-copy{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 18px;font:500 19px var(--display)}
+.scan-card-copy small{display:block;color:var(--muted);font:14px var(--body);margin-top:3px}
+.scan-card-copy [aria-hidden]{color:var(--amber)}
+.scan-viewer[open]{grid-template-rows:auto minmax(0,1fr)}
+.scan-viewer .v-head{flex-wrap:wrap;gap:8px 16px}
+.scan-viewer .v-head h2{flex:1 1 14rem;white-space:normal}
+.scan-viewer iframe{display:block;border:0;width:100%;height:100%}
+
 @media(max-width:900px){.card-grid{grid-template-columns:1fr 1fr}.stages{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
 .wrap{width:min(100% - 36px,640px)}
@@ -211,7 +245,9 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 .hero-grid{gap:28px}
 .hero-fig{order:-1;margin:0 -18px}
 .hero-fig img{aspect-ratio:4/3}
-.hero-fig figcaption{padding:10px 18px 0}
+.hero-fig figcaption{padding:10px 18px 0;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.scan-feature{grid-template-columns:1fr;margin-top:48px}
+.scan-feature img{aspect-ratio:16/10;min-height:0;height:auto}
 h1{font-size:clamp(36px,10vw,46px)}
 .head{gap:16px}
 .section{padding:72px 0}
@@ -244,7 +280,7 @@ footer.site .wrap{flex-direction:column}}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="#/">SHARAN RAGESH</a>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
-<nav id="site-nav" aria-label="Primary"><a href="#/photography" data-nav="photography">Photography</a><a href="#virtual-production" data-nav="virtual-production">Virtual Production</a><a href="#pipeline" data-nav="pipeline">Pipeline</a><a href="#about" data-nav="about">About</a><a href="#contact" data-nav="contact">Contact</a></nav></div></header>
+<nav id="site-nav" aria-label="Primary"><a href="#/photography" data-nav="photography">Photography</a><a href="#virtual-production" data-nav="virtual-production">Virtual Production</a><a href="#/scan-library" data-nav="scans">3D Scans</a><a href="#pipeline" data-nav="pipeline">Pipeline</a><a href="#about" data-nav="about">About</a><a href="#contact" data-nav="contact">Contact</a></nav></div></header>
 
 <main id="main" tabindex="-1">
 
@@ -258,17 +294,25 @@ footer.site .wrap{flex-direction:column}}
       <div class="actions pair"><a class="btn" href="#/photography">Photography</a><a class="btn" href="#virtual-production">Virtual Production</a></div>
     </div>
     <figure class="hero-fig">
-      <img src="assets/photography/covelong/01.jpg" alt="A surfer in a red vest turns on a breaking wave at Covelong" fetchpriority="high">
-      <figcaption><span>Covelong Classic 2022</span><a class="textlink" href="#/photography/covelong">View series</a></figcaption>
+      <img id="hero-photo" src="assets/photography/covelong/01.jpg" alt="A surfer in a red vest turns on a breaking wave at Covelong" fetchpriority="high">
+      <figcaption>
+        <span id="hero-project" aria-live="polite">Covelong Classic 2022</span>
+        <a class="textlink" id="hero-series" href="#/photography/covelong">View series</a>
+        <span class="hero-controls" role="group" aria-label="Featured photography" hidden>
+          <button type="button" data-hero-step="-1" aria-label="Previous featured photo">←</button>
+          <span class="hero-count" id="hero-count">1 / 3</span>
+          <button type="button" data-hero-step="1" aria-label="Next featured photo">→</button>
+        </span>
+      </figcaption>
     </figure>
   </div>
 </section>
 
 <section class="section light" id="selected-photography">
   <div class="wrap">
-    <div class="head"><h2>Selected photography</h2><p>Portrait, product and interiors work. The surf series opens the page above.</p></div>
+    <div class="head"><h2>Selected photography</h2><p>Portrait, product and interiors work.</p></div>
     <div class="card-grid">
-      <a class="work-card" href="#/photography/goethe-portraits"><img loading="lazy" src="assets/photography/goethe-portraits/cover.jpg" style="object-position:50% 30%" alt="Portrait of a smiling woman in a green sari on the beach"><p class="cat">Portraits</p><h3>Goethe-Institut Chennai</h3><p>Outdoor portrait series, Chennai, 2023</p></a>
+      <a class="work-card" href="#/photography/film"><img loading="lazy" src="assets/photography/film/cover.jpg" style="object-position:50% 30%" alt="Black and white portrait of a woman holding a pole"><p class="cat">Portraits</p><h3>Portraits on film</h3><p>Black and white film photography</p></a>
       <a class="work-card" href="#/photography/eebees"><img loading="lazy" src="assets/photography/eebees/cover.jpg" alt="Slice of red velvet cake on a white plate"><p class="cat">Food and product</p><h3>Eeebees</h3><p>Product photography for a bakery range</p></a>
       <a class="work-card" href="#/photography/surya-kutir"><img loading="lazy" src="assets/photography/surya-kutir/card.jpg" alt="Living room with a low daybed, striped cushions and a rug"><p class="cat">Interiors</p><h3>Surya Kutir</h3><p>Interiors and architecture, 2025</p></a>
     </div>
@@ -306,6 +350,15 @@ footer.site .wrap{flex-direction:column}}
         <a class="vlink" href="https://www.youtube.com/watch?v=i880pAIGRcs"><span class="vl-t">Watch the ANR stage video</span><span class="vl-d">Stage overview on YouTube, by Qube Studios and Annapurna Studios</span></a>
       </article>
     </div>
+    <article class="scan-feature">
+      <img src="https://framerusercontent.com/images/eZUrAFDM8XaKJJ092P5ynxXGZk.webp?scale-down-to=512" alt="Stone monuments at Panch Rathas captured in 3D" loading="lazy" width="512" height="512">
+      <div class="scan-feature-copy">
+        <p class="scan-credit">Qube Studios</p>
+        <h3>3D Scan Library</h3>
+        <p class="scan-description">Explore the carved stone monuments at Panch Rathas and browse more scans from Qube Studios.</p>
+        <a class="textlink" href="#/scan-library">Explore the scan library</a>
+      </div>
+    </article>
     <ul class="rows">
       <li><h4>L3 hospital environments</h4><p>Unreal Engine lighting for MRI, emergency room, restroom and corridor sets, iterated with feedback from the virtual art department.</p><span class="st">Production</span></li>
       <li><h4>On-set data management</h4><p>Media offload, checksum verification, backups, dailies preparation and handovers to post.</p><span class="st">Production</span></li>
@@ -395,6 +448,34 @@ footer.site .wrap{flex-direction:column}}
 </section>
 </div>
 
+<section class="section scan-page" id="view-scans" aria-labelledby="scans-title" hidden>
+  <div class="wrap">
+    <a class="back textlink" href="#virtual-production">Back to Virtual Production</a>
+    <h1 id="scans-title" tabindex="-1">3D Scan Library</h1>
+    <p class="lede">Explore 3D scans from Qube Studios.</p>
+    <article class="scan-feature">
+      <img src="https://framerusercontent.com/images/eZUrAFDM8XaKJJ092P5ynxXGZk.webp?scale-down-to=512" alt="Stone monuments at Panch Rathas captured in 3D" loading="lazy" width="512" height="512">
+      <div class="scan-feature-copy">
+        <p class="scan-credit">Mahabalipuram, Tamil Nadu</p>
+        <h2>Panch Rathas</h2>
+        <p class="scan-description">Look around the rock-cut monuments and get close to the stone carvings.</p>
+        <button class="btn" type="button" data-open-scan="1327727d">Explore in 3D</button>
+      </div>
+    </article>
+    <h2 class="sub">Browse scans</h2>
+    <div class="filters" id="scan-filters" role="group" aria-label="Filter scans by collection">
+      <button type="button" data-collection="all" aria-pressed="true">All</button>
+      <button type="button" data-collection="statues" aria-pressed="false">Statues</button>
+      <button type="button" data-collection="temple" aria-pressed="false">Temple Collection</button>
+      <button type="button" data-collection="houses" aria-pressed="false">Houses &amp; Buildings</button>
+      <button type="button" data-collection="streets" aria-pressed="false">Streets &amp; Outdoors</button>
+      <button type="button" data-collection="objects" aria-pressed="false">Vehicles &amp; Objects</button>
+    </div>
+    <p class="count" id="scan-count" aria-live="polite"></p>
+    <div class="card-grid" id="scan-grid"></div>
+  </div>
+</section>
+
 <!-- PHOTOGRAPHY INDEX -->
 <section class="section light" id="view-index" hidden aria-labelledby="ph-title">
   <div class="wrap">
@@ -404,7 +485,6 @@ footer.site .wrap{flex-direction:column}}
     </div>
     <p class="count" id="ph-count" aria-live="polite"></p>
     <div class="card-grid" id="ph-grid">
-      <a class="work-card" data-cat="portraits" data-slug="goethe-portraits" href="#/photography/goethe-portraits"><img loading="lazy" src="assets/photography/goethe-portraits/cover.jpg" style="object-position:50% 30%" alt="Portrait of a smiling woman in a green sari on the beach"><p class="cat">Portraits</p><h3>Goethe-Institut Chennai</h3><p>Outdoor portrait series, Chennai, 2023</p></a>
       <a class="work-card" data-cat="food-product" data-slug="eebees" href="#/photography/eebees"><img loading="lazy" src="assets/photography/eebees/cover.jpg" alt="Slice of red velvet cake on a white plate"><p class="cat">Food and product</p><h3>Eeebees</h3><p>Product photography for a bakery range</p></a>
       <a class="work-card" data-cat="interiors" data-slug="surya-kutir" href="#/photography/surya-kutir"><img loading="lazy" src="assets/photography/surya-kutir/card.jpg" alt="Living room with a low daybed, striped cushions and a rug"><p class="cat">Interiors</p><h3>Surya Kutir</h3><p>Interiors and architecture, 2025</p></a>
       <a class="work-card" data-cat="documentary" data-slug="covelong" href="#/photography/covelong"><img loading="lazy" src="assets/photography/covelong/cover.jpg" alt="Surfer turning on a breaking wave"><p class="cat">Documentary and events</p><h3>Covelong Classic 2022</h3><p>Surf festival documentary</p></a>
@@ -526,12 +606,20 @@ footer.site .wrap{flex-direction:column}}
   <div class="v-strip" id="viewer-strip" aria-label="All photos in this series"></div>
 </dialog>
 
+<dialog class="viewer scan-viewer" id="scan-viewer" aria-labelledby="scan-viewer-title">
+  <div class="v-head">
+    <h2 id="scan-viewer-title"></h2>
+    <a class="textlink" id="scan-source" target="_blank" rel="noopener">Open on SuperSplat</a>
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  </div>
+  <div id="scan-stage"></div>
+</dialog>
+
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0');
 const P={
   'covelong':{title:'Covelong Classic 2022',ctx:'Surf festival documentary, 2022',frames:[1,5,2,7,3,10,14,11],card:'cover.jpg',link:'https://www.behance.net/gallery/156191417/Covelong-Classic-2022',intro:'Surfers, crowd and shoreline at the Covelong Classic surf festival. The set opens on the wave, follows the competitors and the festival crowd, and ends on a calmer frame at the water’s edge.'},
-  'goethe-portraits':{title:'Goethe-Institut Chennai',ctx:'Outdoor portrait series, Chennai, 2023',frames:[1,2,8,5,4,9,7,13],card:'cover.jpg',intro:'Outdoor portraits made on the beach in Chennai. Close portraits alternate with frames that show the shore, and the series closes on the group.'},
   'eebees':{title:'Eeebees',ctx:'Product photography for a bakery range',frames:[1,4,2,10,7,5,3],card:'cover.jpg',intro:'A product assignment for a bakery. The red velvet slice opens the set, and the overhead spreads, details and packaged bread show the range within the brief.'},
   'surya-kutir':{title:'Surya Kutir',ctx:'Interiors and architecture, 2025',frames:[2,1,4,6,10,5,11,9],card:'card.jpg',intro:'Interiors and architecture photographed in 2025. The symmetrical living room sets the tone, and the painted staircase and smaller corners show the character of the space.'},
   'street':{title:'Streets and travel',ctx:'Kochi, Munnar, Ooty and everyday life',frames:[7,1,3,4,6,9,10,13,14,16],card:'card.jpg',intro:'People and places from travel in Kerala and the Nilgiris, and from everyday streets. The blue doorway opens the set, followed by the portrait in the red cap.'},
@@ -543,14 +631,132 @@ const ORDER=Object.keys(P);
 const src=(s,n)=>`assets/photography/${s}/${pad(n)}.jpg`,thumb=(s,n)=>`assets/photography/${s}/t/${pad(n)}.jpg`;
 const HOME_TITLE=document.title;
 
+/* Featured photography */
+const heroPhoto=$('#hero-photo');
+const heroFrames=[
+  ['covelong',src('covelong',1),heroPhoto.alt,'54% 42%'],
+  ['film','assets/photography/film/cover.jpg','Black and white portrait of a woman holding a pole','50% 30%'],
+  ['surya-kutir','assets/photography/surya-kutir/card.jpg','Living room with a low daybed, striped cushions and a rug','50% 50%']
+];
+let heroIndex=0,heroAnimation;
+$('.hero-controls').hidden=false;
+$$('[data-hero-step]').forEach(button=>button.addEventListener('click',async()=>{
+  heroIndex=(heroIndex+Number(button.dataset.heroStep)+heroFrames.length)%heroFrames.length;
+  const requestedIndex=heroIndex;
+  const [slug,path,alt,position]=heroFrames[requestedIndex];
+  const nextPhoto=new Image();
+  nextPhoto.src=path;
+  try{await nextPhoto.decode()}catch{return}
+  if(requestedIndex!==heroIndex)return;
+  heroPhoto.src=path;
+  heroPhoto.alt=alt;
+  heroPhoto.style.objectPosition=position;
+  $('#hero-project').textContent=P[slug].title;
+  $('#hero-series').href=`#/photography/${slug}`;
+  $('#hero-count').textContent=`${requestedIndex+1} / ${heroFrames.length}`;
+  heroAnimation?.cancel();
+  if(motion.matches)heroAnimation=heroPhoto.animate([{opacity:.45},{opacity:1}],{duration:230,easing:'ease-out'});
+}));
+const motion=matchMedia('(prefers-reduced-motion:no-preference)');
+
+/* Qube Studios' published scans. SuperSplat scene IDs are eight characters. */
+const scans=[
+  ["1327727d", "Mahabalipuram – Panch Rathas", "temple", "eZUrAFDM8XaKJJ092P5ynxXGZk.webp", "Mahabalipuram, Tamil Nadu"],
+  ["10fa633f0718494382dbba6e72f1e179", "Devi", "temple", "CrVaxxAqObcoO9EqxRTLaTlcNZI.jpeg", ""],
+  ["4dc7323966db467088214deae5ef21e4", "Shiva Linga", "temple", "QG1kq45OyAYrCXZWoCFXMphV8.jpeg", ""],
+  ["7e475a31", "Statue 01", "statues", "JTzpRzh8vQgVkZvDlcuwacF0o4.webp", ""],
+  ["f8982a42", "Statue 02", "statues", "rGx2LoBAQXrcE9l7BozQcvkmI.webp", ""],
+  ["dbdf56cb", "Statue 03", "statues", "G6g1BY44oyX4u2KCKoWWf8KO00.webp", ""],
+  ["f6e241f3", "Statue 04", "statues", "MjOSedVcDGWSl7zHtkX5BRJQlc.webp", ""],
+  ["cd9c76a0", "Statue 05", "statues", "x6ZI1frhegmCGtQ2aYKAnQ5nEJA.webp", ""],
+  ["da290a27", "Statue 06", "statues", "I8Omf1MBaXdMQmwcEEmvHDSS0qw.webp", ""],
+  ["d4f378df", "Statue 07", "statues", "GpEpv7JGi1zpgkbYFwqwl8vODg.webp", ""],
+  ["931ad0cc", "Statue 08", "statues", "oqR7gouzFDSyuY4BsobMfDZkvv0.webp", ""],
+  ["e5e40a36", "Statue 09", "statues", "1J1GdY4eVBCuaTtCTPVqMsZ9OQU.webp", ""],
+  ["eca5d491", "Statue 10", "statues", "zu4K8EZQtyIwU05lulu8SyZt2uE.webp", ""],
+  ["7f4a28e2", "Rk Mutt", "houses", "wbUu6w8wUWMXWaY1r0FmfPJHTo.jpeg", "Chennai, India"],
+  ["595978f1", "Traditional Two-Storey House", "houses", "uvSbvpQpF48ifrOzRuxqw3cKo.jpeg", "Karnataka, India"],
+  ["a3f7b822", "Tiled-Roof Courtyard", "houses", "krIEchBAk9hQ7tVuOH5gnE5zSM.jpeg", "Ayurveda retreat"],
+  ["9e231953", "Brick Cottage Courtyard", "houses", "WaA9MMaWOwEqqNHDWJPZydYlEXc.jpeg", "Ayurveda retreat"],
+  ["f4d4c84d", "Open Brick Pavilion", "houses", "zla5aiJcgVXJgWwKjR68ydd55c.jpeg", "Ayurveda retreat"],
+  ["55b31929", "Shaded Outdoor Seating", "houses", "W1N3rX3PJVOsHo6Rupi9KYCqM6U.jpeg", "Outdoor dining"],
+  ["39db5950", "Tiled-Roof House", "houses", "mb82DyBp9SDY2PLYxiM046yt8g.jpeg", "Kerala, India"],
+  ["991db497", "Brick House Entrance", "houses", "64cZ1Ek6j59evkbi24tR7hOkK5w.jpeg", "Ayurveda retreat"],
+  ["4be1afa1", "Brick House Interior", "houses", "vhowmFyfBEvoYV6xJVRjMzUSfg.jpeg", "Muttukadu, Chennai"],
+  ["14097cb7", "Tea Factory", "houses", "g96vCqSR405MFpHsdPO8Ge7sTo.jpeg", "Tea estate"],
+  ["2ad48c36", "Balcony Courtyard", "houses", "wyEnRG93teXBdDJ5bn1mRn57vA.jpeg", "Courtyard"],
+  ["c971a182", "Garden Cottage", "houses", "JJKnsOOVO9vSEutTs6O406n0lI.jpeg", "Residence"],
+  ["61beaa32", "Living Room Interior", "houses", "CXOAi1g0VE4bwEAtPEiYl5vY.jpeg", "Residence"],
+  ["3f889539", "Shaded House Courtyard", "houses", "VPMTdy472bHTUKEBEWHTqolj4As.jpeg", "Residence"],
+  ["481be1da", "Traditional Village Street", "streets", "PDm9ffmFpbISvNpiR0jURt11tCk.jpeg", "Courtyard"],
+  ["0abe4223", "Roadside Bus Shelter", "streets", "T9t0YEFWImbJcgGGb977yIrjA.jpeg", "Street"],
+  ["c123838a", "Tea Garden Path", "streets", "dW2JLIP0OJNFJ4EJR9wrArzlTaY.jpeg", "Tea estate"],
+  ["73c095bb", "Chennai Street", "streets", "PZqv9Ta9DVrXqJWXjfsM666qusE.jpeg", "Vadapalani, Chennai"],
+  ["f8faefe3", "Chennai Market Street - Evening", "streets", "iSC252V9yN0wc3uPNt2VWAw7k.jpeg", "Anbu Street"],
+  ["b768a390", "Chennai Market Street - Morning", "streets", "DykVwLgVDk4kNUI4fxjrtTeMD0I.jpeg", "Anbu Street"],
+  ["951f9655", "Rocky Lake Overlook", "streets", "Smrus75XP2Xn2O5SjwqDbOSNio.jpeg", "Pallavaram, Chennai"],
+  ["978ff028", "Karl Schmidt Memorial", "streets", "UNygguQmQKYnl2qaKdkSBHjY0Q.jpeg", "Besant Nagar, Chennai"],
+  ["0bbeff5a", "Food Truck", "objects", "5Y6434hzoejiDQcpz2lgmLCxsis.png", "Vehicle"],
+  ["8f597d62", "Off-Road Vehicle", "objects", "tWaXqF0PRWS4B9XHa1xNG35Lujs.jpeg", "Vehicle"],
+  ["a4677132", "Off-Road Vehicle – Close-up", "objects", "xIXFbLsDy6bLb83LWA49jJK8M.jpeg", "Vehicle"],
+  ["d38dda21", "Off-Road Vehicle – Ground View", "objects", "c8YjZ1j42gSm7GnmovQ4SVk1Ebw.jpeg", "Vehicle"]
+];
+const scanViewer=$('#scan-viewer'),scanStage=$('#scan-stage'),scanGrid=$('#scan-grid');
+const scanFilters=$$('#scan-filters button');
+function renderScans(collection){
+  const visible=scans.filter(scan=>collection==='all'||scan[2]===collection);
+  scanGrid.innerHTML=visible.map(([id,title,,poster,place])=>{
+    const onSuperSplat=id.length===8;
+    const cardContent=`
+      <img src="https://framerusercontent.com/images/${poster}?scale-down-to=512" width="512" height="512" loading="lazy" alt="">
+      <span class="scan-card-copy"><span>${title}${place?`<small>${place}</small>`:''}${onSuperSplat?'':'<small>Open on Sketchfab</small>'}</span><span aria-hidden="true">↗</span></span>`;
+    return onSuperSplat
+      ? `<button type="button" class="scan-card" data-open-scan="${id}">${cardContent}</button>`
+      : `<a class="scan-card" href="https://sketchfab.com/models/${id}/embed" target="_blank" rel="noopener">${cardContent}</a>`;
+  }).join('');
+  scanFilters.forEach(button=>button.setAttribute('aria-pressed',button.dataset.collection===collection));
+  $('#scan-count').textContent=`${visible.length} ${visible.length===1?'scan':'scans'}`;
+}
+scanFilters.forEach(button=>button.addEventListener('click',()=>renderScans(button.dataset.collection)));
+$('#view-scans').addEventListener('click',event=>{
+  const trigger=event.target.closest('[data-open-scan]');
+  if(!trigger)return;
+  const [id,title]=scans.find(scan=>scan[0]===trigger.dataset.openScan);
+  const url=`https://superspl.at/s?id=${id}`;
+  $('#scan-viewer-title').textContent=title;
+  $('#scan-source').href=url;
+  const frame=document.createElement('iframe');
+  frame.title=`${title} in SuperSplat`;
+  frame.src=url;
+  frame.allowFullscreen=true;
+  scanStage.replaceChildren(frame);
+  scanViewer.showModal();
+  document.documentElement.classList.add('lock');
+});
+scanViewer.addEventListener('close',()=>{
+  if(scanViewer.open)return;
+  scanStage.replaceChildren();
+  document.documentElement.classList.remove('lock');
+});
+
 /* views and routing */
-const views={home:$('#view-home'),index:$('#view-index'),project:$('#view-project'),case:$('#view-case')};
+const views={home:$('#view-home'),index:$('#view-index'),project:$('#view-project'),case:$('#view-case'),scans:$('#view-scans')};
 let view=null,indexY=null,fromIndex=false,lastSlug=null;
 function show(name){const prev=view;if(prev==='index'&&name!=='index')indexY=scrollY;Object.entries(views).forEach(([k,el])=>el.hidden=k!==name);view=name;return prev}
 const top0=()=>window.scrollTo({top:0,behavior:'instant'});
 function route(){
   let h=location.hash,m;
   if(h==='#main')return;
+  if(h==='#/scan-library'){
+    show('scans');
+    if(!scanGrid.childElementCount)renderScans('all');
+    top0();
+    $('#scans-title').focus({preventScroll:true});
+    setNav('scans');
+    document.title='3D Scan Library | Sharan Ragesh';
+    return;
+  }
+  if(scanViewer.open)scanViewer.close();
   if(h==='#photography'){history.replaceState(null,'','#/photography');h='#/photography'}
   if((m=h.match(/^#\/photography\/([\w-]+)$/))&&P[m[1]]){
     const prev=show('project');fromIndex=prev==='index';lastSlug=m[1];renderProject(m[1]);top0();
