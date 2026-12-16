@@ -197,6 +197,35 @@ a.vp-img:hover img{opacity:.86}
 .pv-grid button:focus-visible{outline-offset:2px}
 .pv-slate{display:flex;align-items:center;justify-content:center;aspect-ratio:40/21;background:#000;color:var(--white);font:500 15px/1.2 var(--display);text-align:center;padding:4px}
 .pv-link{display:inline-block;margin-top:20px}
+.pv-grid .pv-slate{padding:0}.pv-grid .pv-slate img{display:block;width:100%;height:100%;object-fit:contain}
+.pv-slate-note{margin:12px 0 0;color:#c9cacb;font-size:14px;line-height:1.45}
+.panel .panel-more{font-size:15.5px;color:#b9babb}
+/* Driving Plates roof rig, ported from the custom-car prototype */
+.rig{margin-top:56px;padding-top:44px;border-top:1px solid #ffffff59}
+.rig-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px 28px;margin-bottom:20px}
+.rig h2,.case-sec h2{font:600 clamp(27px,3vw,46px)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 8px}
+.rig-head p,.case-sec .sec-lede{margin:0;color:#e6e6e4;font-size:17px}
+.rig-picker{display:flex;align-items:center;gap:10px;color:#c4c5c6;font-size:15px}
+.rig-picker select{font:inherit;color:var(--white);background:var(--char2);border:1px solid #ffffff59;padding:8px 10px;min-height:44px;min-width:160px}
+.rig-stage{position:relative;height:clamp(340px,44vw,600px);overflow:hidden;background:#1b1c1e;border:1px solid var(--line)}
+.rig-stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rig-drag{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
+.rig-drag:active{cursor:grabbing}
+.rig-hint{position:absolute;left:16px;bottom:12px;margin:0;color:#a3a5a8;font:12px var(--mono);pointer-events:none}
+.rig-hint-touch{display:none}
+@media(pointer:coarse){.rig-hint-fine{display:none}.rig-hint-touch{display:inline}}
+.rig-now{padding:16px 0 14px}
+.rig-now h3{font:500 20px var(--display);letter-spacing:-.01em;margin:0 0 4px}
+.rig-now p{margin:0;color:#c9cacb}
+.rig-source{margin:0;padding-top:12px;border-top:1px solid var(--line);color:#a3a5a8;font:13px/1.5 var(--mono)}
+.case-sec{margin-top:64px;padding-top:44px;border-top:1px solid #ffffff59}
+.case-find{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+.case-find p{color:#c9cacb;font-size:17px;max-width:640px;margin:0 0 16px}
+.case-find .facts{margin:0}
+.bts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.bts figure{margin:0}
+.bts img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--char2)}
+.bts figcaption{padding-top:10px;color:#c9cacb;font-size:14px;line-height:1.45}
 .case-about{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start;margin:64px 0 72px;padding-top:40px;border-top:1px solid var(--line)}
 .case-about p{color:#c9cacb;font-size:17px;max-width:600px;margin:0 0 16px}
 .case-about .facts{margin:0}
@@ -245,8 +274,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 .scan-intro .lede{font-size:16px;padding-bottom:6px}
 .scan-exhibit{position:relative;isolation:isolate;display:flex;align-items:end;min-height:clamp(440px,48vw,600px);overflow:hidden;background:#2a241e;border:1px solid var(--line)}
 .scan-exhibit::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#12110ff5,transparent 76%),linear-gradient(90deg,#12110f74,transparent 75%);pointer-events:none}
-.scan-exhibit>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transition:transform .75s ease,object-position .75s ease}
-.scan-exhibit[data-framing="detail"]>img{transform:scale(1.65);object-position:65% 65%;transform-origin:65% 65%}
+.scan-exhibit>video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 42%;pointer-events:none}
 .scan-exhibit-copy{padding:clamp(22px,4vw,55px);width:100%}
 .scan-kicker{margin:0 0 9px;color:var(--amber);font:12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
 .scan-exhibit h2{font-size:clamp(45px,7.6vw,105px);line-height:.95}
@@ -258,7 +286,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 .scan-controls button{min-height:42px;padding:8px 13px;border:1px solid transparent;background:none;color:#cbc8c4;cursor:pointer}
 .scan-controls button:hover{color:var(--white);background:#ffffff0e}
 .scan-controls button[aria-pressed="true"]{color:var(--white);background:#ffffff17;border-color:var(--line)}
-.scan-framing{position:absolute;top:clamp(14px,2.6vw,32px);right:clamp(14px,2.6vw,32px);background:#161617dc}
+.scan-playback{position:absolute;top:clamp(14px,2.6vw,32px);right:clamp(14px,2.6vw,32px);min-height:44px;padding:8px 13px}
 .scan-subsection{margin-top:clamp(56px,8vw,105px);scroll-margin-top:18px}
 .scan-section-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:24px}
 .scan-section-head h2{font-size:clamp(32px,4.5vw,58px)}
@@ -317,6 +345,11 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 .vp-intro,.case-about{gap:28px}.case-about{margin:48px 0 56px;padding-top:32px}
 .pv{gap:24px}.pv-instr{margin-bottom:20px}.case-meta{margin-bottom:8px}
 .pv-grid{gap:4px}.pv-slate{font-size:12px}
+.rig{margin-top:40px;padding-top:32px}.rig-head p,.case-sec .sec-lede,.case-find p{font-size:15px}
+.rig-picker{width:100%}.rig-picker select{flex:1;font-size:16px}
+.rig-stage{height:min(92vw,380px);margin:0 -18px;border-left:0;border-right:0}
+.case-sec{margin-top:48px;padding-top:32px}.case-find{grid-template-columns:1fr;gap:24px}
+.bts{grid-template-columns:1fr;gap:24px}
 #pv-label{font-size:16px}.pv-id{font-size:13px}
 .vp-lead{margin:0 -18px}.vp-lead img{aspect-ratio:4/3;object-position:58% 70%}.vp-lead figcaption{padding:10px 18px 0}
 .vp-sub{margin-top:56px}
@@ -617,12 +650,9 @@ header.top{border-bottom:0}
       <h1 id="scans-title" tabindex="-1">3D Scan Library</h1>
       <p class="lede">Places and objects I helped capture and reconstruct at Qube Studios using photogrammetry and Gaussian splatting.</p>
     </div>
-    <article class="scan-exhibit" data-framing="wide">
-      <img src="https://framerusercontent.com/images/eZUrAFDM8XaKJJ092P5ynxXGZk.webp" alt="Stone monuments at Panch Rathas captured in 3D" loading="lazy">
-      <div class="scan-controls scan-framing" role="group" aria-label="Frame the preview">
-        <button type="button" data-scan-framing="wide" aria-pressed="true">Wide</button>
-        <button type="button" data-scan-framing="detail" aria-pressed="false">Closer</button>
-      </div>
+    <article class="scan-exhibit">
+      <video id="scan-flythrough" poster="assets/scans/panch-rathas-poster.webp" muted playsinline preload="none" aria-hidden="true"></video>
+      <button class="btn scan-secondary scan-playback" id="scan-playback" type="button" aria-controls="scan-flythrough">Play flythrough</button>
       <div class="scan-exhibit-copy">
         <p class="scan-kicker">Mahabalipuram, Tamil Nadu · Gaussian splatting</p>
         <h2>Panch Rathas</h2>
@@ -759,15 +789,34 @@ header.top{border-bottom:0}
           <button type="button" aria-pressed="true" data-src="tc" data-alt="the road ahead under the metro viaduct, with a yellow auto-rickshaw and a white car in front"><img src="assets/vp/chennai/tc.jpg" width="640" height="336" alt="Top center"></button>
           <button type="button" aria-pressed="false" data-src="tr" data-alt="the median barrier and a petrol station on the right"><img src="assets/vp/chennai/tr.jpg" width="640" height="336" alt="Top right"></button>
           <button type="button" aria-pressed="false" data-src="ml" data-alt="a rider on a red scooter passing a gold equestrian statue"><img src="assets/vp/chennai/ml.jpg" width="640" height="336" alt="Middle left"></button>
-          <div class="pv-slate">Clip slate</div>
+          <div class="pv-slate"><img src="assets/vp/chennai/slate.jpg" width="640" height="336" alt="Clip slate for PL84401-0103 with the Driving Plates and Qube Studios logos and a reflection view" aria-describedby="pv-slate-note"></div>
           <button type="button" aria-pressed="false" data-src="mr" data-alt="the petrol station and a passing vehicle, blurred by motion"><img src="assets/vp/chennai/mr.jpg" width="640" height="336" alt="Middle right"></button>
           <button type="button" aria-pressed="false" data-src="bl" data-alt="shopfronts past the striped median barrier"><img src="assets/vp/chennai/bl.jpg" width="640" height="336" alt="Bottom left"></button>
           <button type="button" aria-pressed="false" data-src="bc" data-alt="the road behind, with a red hatchback following under the viaduct"><img src="assets/vp/chennai/bc.jpg" width="640" height="336" alt="Bottom center"></button>
           <button type="button" aria-pressed="false" data-src="br" data-alt="the red hatchback and two riders on a motorcycle"><img src="assets/vp/chennai/br.jpg" width="640" height="336" alt="Bottom right"></button>
         </div>
+        <p class="pv-slate-note" id="pv-slate-note">The centre tile is the clip slate: PL84401-0103, Chennai, September 2023, recorded in REDWideGamutRGB/Log3G10 at 16-bit 6K, source timecode 12:30:19:11.</p>
         <a class="textlink pv-link" href="https://library.drivingplates.in/clipset/PL84401-0103">Watch the camera angles</a>
       </div>
     </div>
+
+    <section class="rig" id="rig" aria-labelledby="rig-title">
+      <div class="rig-head">
+        <div>
+          <h2 id="rig-title">Roof camera rig</h2>
+          <p id="rig-instr">Drag to orbit the capture car. Choose a camera to highlight its plate.</p>
+        </div>
+        <label class="rig-picker">Camera <select id="rig-camera" aria-describedby="rig-instr"></select></label>
+      </div>
+      <div class="rig-stage">
+        <canvas class="rig-car" aria-hidden="true"></canvas>
+        <canvas class="rig-model" aria-hidden="true"></canvas>
+        <div class="rig-drag" aria-hidden="true"></div>
+        <p class="rig-hint" aria-hidden="true"><span class="rig-hint-fine">Drag to orbit</span><span class="rig-hint-touch">Swipe sideways to orbit</span></p>
+      </div>
+      <div class="rig-now" aria-live="polite"><h3 id="rig-current">Front camera</h3><p id="rig-desc">The road ahead under the metro viaduct.</p></div>
+      <p class="rig-source">Illustrative rig showing eight exterior views from Chennai clipset PL84401-0103.</p>
+    </section>
     <h2 class="sub" id="steps-title">How the work was done</h2>
     <div class="steps" id="steps">
       <div role="tablist" class="tablist" aria-labelledby="steps-title">
@@ -790,6 +839,7 @@ header.top{border-bottom:0}
         </figure>
         <div>
           <p>I helped prepare the rig, operate the cameras and align recordings with shared timecode.</p>
+          <p class="panel-more">The rig carried nine cameras, eight looking out around the car and a ninth recording the reflection view shown on the slate. Every camera wrote the same running timecode into its files, so clips from different cameras can later be grouped into takes by where their timecode overlaps.</p>
           <dl class="out"><dt>Output</dt><dd>Synchronized camera originals</dd></dl>
         </div>
       </div>
@@ -809,6 +859,7 @@ header.top{border-bottom:0}
         </figure>
         <div>
           <p>I offloaded the source media, verified copies using checksums and prepared backups for post.</p>
+          <p class="panel-more">Each camera folder keeps its transfer logs and checksum manifests beside the clips, so any copy can be checked again later. The camera originals are treated as read-only: later scans of the archive read metadata from the files and write their reports elsewhere, without moving or renaming anything.</p>
           <dl class="out"><dt>Output</dt><dd>Verified media and backups</dd></dl>
         </div>
       </div>
@@ -829,6 +880,7 @@ header.top{border-bottom:0}
         </figure>
         <div>
           <p>I organized the verified media for the stitching team, who handled the stitch downstream.</p>
+          <p class="panel-more">The media is arranged by shoot, reel and camera, and each camera folder is named for its position on the rig, so every view can be matched without guessing. Later archive checks flag any take that is missing a camera, has a camera twice or has no timecode, instead of fixing it silently.</p>
           <dl class="out"><dt>Output</dt><dd>Stitch-ready source media</dd></dl>
         </div>
       </div>
@@ -836,10 +888,29 @@ header.top{border-bottom:0}
     <div class="case-about">
       <div>
         <p>Multi-camera driving-plate capture for Virtual Production. I worked on the capture side, from rig preparation and on-set camera operation to timecode sync, media QC and a stitch-ready handoff. The stitching itself was done further down the line by the stitching team.</p>
-        <p>The diagrams above explain the workflow and are not drawings of the actual rig.</p>
+        <p>The workflow diagrams explain the process. The roof rig above is an illustration based on behind-the-scenes photos, and hidden mounts and cabling are approximate.</p>
       </div>
       <dl class="facts"><dt>My role</dt><dd>Capture, sync, media QC and handoff</dd><dt>Cameras and sync</dt><dd>RED Komodo, Tentacle Sync</dd><dt>Delivered</dt><dd>Stitch-ready source media</dd><dt>Stitch</dt><dd>The stitching team</dd></dl>
     </div>
+    <section class="case-sec case-find" aria-labelledby="find-title">
+      <div>
+        <h2 id="find-title">Finding footage in the library</h2>
+        <p>Nine-camera footage is too heavy to browse directly, so the project turns it into lighter previews. Each stretch of driving becomes a numbered preview of about two minutes, laid out as a 3×3 grid with the eight exterior views around the clip slate, like the contact sheet at the top of this page. A shared numbering file keeps a plate ID such as PL84401-0103 from being handed out twice.</p>
+        <p>Analysis then adds information people can search: how much the car is moving or stopped, text read from shop signs and boards, and image descriptions that can be searched in plain words. Tags entered by a person take priority over automatic ones, and each review is recorded separately, so a person’s check is never overwritten by a machine guess. Exporting a preview, analysing it and reviewing it are tracked as separate steps.</p>
+        <p>A Chennai route pilot tested location tagging without GPS on four consecutive previews from the same series, PL84401-0105 to 0108. Three landmarks checked by eye anchored a candidate route along Anna Salai, and the resulting road and area tags are marked as pilot results, not confirmed positions. This clip was not part of the pilot.</p>
+        <p>Later, I worked on the tools behind these previews and the search.</p>
+      </div>
+      <dl class="facts"><dt>Preview</dt><dd>Numbered 3×3 grid, about two minutes long</dd><dt>Searchable by</dt><dd>Movement, sign text, image description and manual tags</dd><dt>Location pilot</dt><dd>Four Chennai previews, PL84401-0105 to 0108</dd></dl>
+    </section>
+    <section class="case-sec" aria-labelledby="bts-title">
+      <h2 id="bts-title">Behind the scenes</h2>
+      <p class="sec-lede">The roof-mounted capture setup and driving plates on an LED stage.</p>
+      <div class="bts">
+        <figure><img loading="lazy" decoding="async" src="assets/vp/driving-plates-bts/capture-car-900.jpg" srcset="assets/vp/driving-plates-bts/capture-car-900.jpg 900w, assets/vp/driving-plates-bts/capture-car-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 32vw" width="1600" height="900" alt="A black four-door sedan parked on a paved hillside lot, with a compact camera assembly on its roof rack"><figcaption>Side view of the capture car and its roof-mounted camera assembly.</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="assets/vp/driving-plates-bts/stage-day-900.jpg" srcset="assets/vp/driving-plates-bts/stage-day-900.jpg 900w, assets/vp/driving-plates-bts/stage-day-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 32vw" width="1600" height="848" alt="A highway plate on a curved LED wall, with matching side panels, a lit ceiling panel and a camera on a tripod in front"><figcaption>Driving imagery on the main LED wall and side panels, with a production camera in the foreground.</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="assets/vp/driving-plates-bts/stage-night-900.jpg" srcset="assets/vp/driving-plates-bts/stage-night-900.jpg 900w, assets/vp/driving-plates-bts/stage-night-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 32vw" width="1600" height="900" alt="A lit city street at night on the curved LED wall, with side panels and a camera on a tripod in front"><figcaption>A night street plate on the LED stage.</figcaption></figure>
+      </div>
+    </section>
     <div class="actions" style="margin-top:56px"><a class="btn" href="mailto:sharan@raje.sh?subject=Virtual%20Production%20Enquiry">Discuss a Virtual Production project</a></div>
   </div>
 </article>
@@ -911,6 +982,545 @@ const pvButtons=$$('#pv-grid button');
 contactSheet(pvButtons,$('#pv-img'),pvButtons.map(b=>{const label=$('img',b).alt;return{label,src:`assets/vp/chennai/${b.dataset.src}.jpg`,alt:`${label} view: ${b.dataset.alt}`}}),
   ({label})=>{$('#pv-label').textContent=label});
 
+/* Driving Plates roof rig, ported from the custom-car prototype. A 2D canvas draws the rack,
+   cameras and plates; WebGL draws the sedan when it can, otherwise the 2D canvas draws a simpler car.
+   The scene draws only while the case study is on screen, and the contact sheet stays the fallback. */
+(()=>{
+  const section=$('#rig'),stage=$('.rig-stage',section),canvas=$('.rig-model',section),carCanvas=$('.rig-car',section),drag=$('.rig-drag',section),picker=$('#rig-camera');
+  let ctx=null;
+  try{ctx=canvas.getContext('2d')}catch{}
+  if(!ctx){section.hidden=true;return}
+  const angles=[
+    ["tl","Front left","The left kerb, roadside buildings and a yellow auto-rickshaw.",-1],
+    ["tc","Front","The road ahead under the metro viaduct.",0],
+    ["tr","Front right","The median barrier and petrol station to the right.",1],
+    ["ml","Left","A scooter rider passing an equestrian statue.",-2],
+    ["mr","Right","A petrol station and a passing vehicle.",2],
+    ["bl","Rear right","Shopfronts past the striped median barrier.",3],
+    ["bc","Rear","A red hatchback following under the viaduct.",4],
+    ["br","Rear left","A red hatchback and two motorcycle riders.",-3]
+  ];
+  angles.forEach(([,label],i)=>picker.add(new Option(label,i)));
+  let textures=[],visible=false,started=false,drawCar=null,pointer=null,selected=1,yaw=-.72,elevation=.68;
+  const mesh = [];
+  const paint = {
+    body:"#55595f", lower:"#3a3d42", glass:"#20282e", roof:"#4a4e54",
+    trim:"#16191c", tread:"#24282b", wheel:"#9aa1a6", metal:"#7b8288",
+    head:"#e8e7d0", tail:"#c85649", rack:"#2c3035", camera:"#15181b", lens:"#7f98a3"
+  };
+  function face(points, material, camera = -1) {
+    mesh.push({points, material, camera});
+  }
+  function prism(rings, materials) {
+    face(rings[0].slice().reverse(),materials[0]);
+    for (let i=1;i<rings.length;i++) {
+      for (let j=0;j<rings[i].length;j++) {
+        const k = (j+1)%rings[i].length;
+        face([rings[i-1][j],rings[i-1][k],rings[i][k],rings[i][j]],materials[j]);
+      }
+    }
+    face(rings.at(-1),materials[0]);
+  }
+  function box(cx,cy,cz,w,h,d,material,angle=0,camera=-1) {
+    const corners = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]
+      .map(([x,y,z])=>[cx+x*w/2*Math.cos(angle)-z*d/2*Math.sin(angle),cy+y*h/2,cz+x*w/2*Math.sin(angle)+z*d/2*Math.cos(angle)]);
+    for (const indices of [[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]]) {
+      face(indices.map(i=>corners[i]),material,camera);
+    }
+  }
+
+  // Cross-sections run from the front bumper to the rear bumper.
+  prism([[-2.44,.76,.73],[-2.14,.99,.92],[-1.29,1.04,.95],
+    [1.25,1.06,.95],[2.15,.93,.89],[2.39,.76,.75]]
+    .map(([z,h,w])=>[[-w*.88,.34,z],[w*.88,.34,z],[w,.6,z],[w*.91,h,z],[-w*.91,h,z],[-w,.6,z]]),
+    ["lower","lower","body","body","body","lower"]);
+  const base = [[-.79,1.02,-1.37],[.79,1.02,-1.37],[.84,1.04,1.48],[-.84,1.04,1.48]];
+  const roof = [[-.65,1.63,-.57],[.65,1.63,-.57],[.65,1.63,.69],[-.65,1.63,.69]];
+  const roofRim = roof.map(([x,y,z])=>[x*.97,y+.065,z*.94]);
+  for (let i=0;i<4;i++) {
+    const j = (i+1)%4;
+    face([base[i],base[j],roof[j],roof[i]],"glass");
+    face([roof[i],roof[j],roofRim[j],roofRim[i]],"body");
+  }
+  face(roofRim,"roof");
+  for (const s of [-1,1]) {
+    face([[s*.744,1.034,.13],[s*.75,1.034,.22],[s*.654,1.635,.18],[s*.654,1.635,.09]],"trim");
+    box(s*.97,1.1,-.81,.29,.12,.20,"lower");
+    box(s*.62,.724,-2.414,.42,.12,.075,"head");
+    box(s*.65,.712,2.366,.40,.10,.077,"tail");
+    for (const z of [-1.51,1.5]) {
+      const ring = (x,r) => Array.from({length:20},(_,j)=>{
+        const a=j*Math.PI/10;
+        return [x,.37+r*Math.cos(a),z+r*Math.sin(a)];
+      });
+      const inner=ring(s*.79,.372), shoulder=ring(s*.99,.392), outside=ring(s*1.055,.34);
+      const rim=ring(s*1.063,.248), hub=ring(s*1.07,.084);
+      for (let j=0;j<20;j++) {
+        const k=(j+1)%20;
+        face([inner[j],shoulder[j],shoulder[k],inner[k]],"tread");
+        face([shoulder[j],outside[j],outside[k],shoulder[k]],"tread");
+        face([outside[j],rim[j],rim[k],outside[k]],"trim");
+        face([rim[j],hub[j],hub[k],rim[k]],j%4===0?"wheel":"rack");
+      }
+      face(hub,"wheel");
+    }
+  }
+  box(0,.60,-2.455,.76,.17,.03,"trim");
+  box(0,.62,2.397,.37,.10,.022,"trim");
+  const rackStart=mesh.length;
+  for (const z of [-.45,.52]) {
+    for (const x of [-.46,.46]) box(x,1.77,z,.095,.22,.095,"metal");
+    box(0,1.865,z,1.58,.085,.096,"metal");
+  }
+  for (const x of [-.55,.55]) box(x,1.87,.02,.078,.08,1.40,"metal");
+  box(0,1.935,.025,1.30,.072,1.40,"rack");
+
+  box(0,2.13,.025,.30,.16,.30,"rack");
+  box(0,2.33,.025,.2,.24,.2,"camera");
+  box(0,2.47,.025,.12,.05,.12,"metal");
+  const plateDistance = 3.65;
+  const plateWidth = 2.78;
+  const plateHeight = plateWidth*336/640;
+  const cameras = angles.map(([, , , direction],i)=>{
+    const bearing = direction*Math.PI/4;
+    const x = Math.sin(bearing), z = -Math.cos(bearing);
+    const rotate = -bearing;
+    box(x*.67,2.075,z*.69,.254,.25,.255,"camera",rotate,i);
+    box(x*.827,2.076,z*.847,.166,.168,.112,"trim",rotate,i);
+    box(x*.89,2.076,z*.91,.108,.113,.031,"lens",rotate,i);
+    const lens = [x*.92,2.08,z*.94];
+    const plate = [[-1,1],[1,1],[1,-1],[-1,-1]].map(([across,up])=>[
+      lens[0]+x*plateDistance-z*across*plateWidth/2,
+      lens[1]+up*plateHeight/2,
+      lens[2]+z*plateDistance+x*across*plateWidth/2
+    ]);
+    return {lens,plate};
+  });
+
+
+  function makeCarGeometry() {
+    const vertices=[];
+    const materials={
+      paint:["4a4e54",.9], edge:["c3c9cd",.8], rubber:["1f2224",.12],
+      tread:["2e3133",.18], trim:["1d2023",.35], glass:["1f2a31",.96],
+      roof:["3f4349",.7], seal:["141719",.16], steel:["b4bcc0",.74],
+      spoke:["7a8186",.6], lamp:["dcefed",-.30], tail:["c64245",-.20],
+      plate:["9ea8a2",.28], shadow:["101315",0]
+    };
+    const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+    const diff=(a,b)=>a.map((v,i)=>v-b[i]);
+    const norm=a=>a.map(v=>v/(Math.hypot(...a)||1));
+    const dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0);
+    const rgb=hex=>[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+    const blend=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+    const normalizedMaterials=Object.fromEntries(Object.entries(materials).map(([key,[hex,g]])=>[key,[rgb(hex),g]]));
+
+    function triangle(a,b,c,material,normals) {
+      const [color,finish]=normalizedMaterials[material];
+      const n=norm(cross(diff(b,a),diff(c,a)));
+      [a,b,c].forEach((point,i)=>vertices.push(...point,...(normals?.[i]??n),...color,finish));
+    }
+    function panel(points,material,hint) {
+      for (let i=1;i<points.length-1;i++) {
+        const [a,b,c]=[points[0],points[i],points[i+1]];
+        const flip=hint && dot(cross(diff(b,a),diff(c,a)),hint)<0;
+        triangle(a,flip?c:b,flip?b:c,material);
+      }
+    }
+    function patch(point,nu,nv,material,normalHint) {
+      const samples=Array.from({length:nu+1},(_,i)=>Array.from({length:nv+1},(_,j)=>{
+        const u=i/nu,v=j/nv,d=.0004;
+        const p=point(u,v);
+        const a=diff(point(Math.min(1,u+d),v),point(Math.max(0,u-d),v));
+        const b=diff(point(u,Math.min(1,v+d)),point(u,Math.max(0,v-d)));
+        let n=norm(cross(a,b));
+        const hint=typeof normalHint==="function"?normalHint(u,v,p):normalHint;
+        if (dot(n,hint)<0) n=n.map(k=>-k);
+        return {p,n};
+      }));
+      function emit(a,b,c) {triangle(a.p,b.p,c.p,material,[a.n,b.n,c.n]);}
+      for (let i=0;i<nu;i++) for (let j=0;j<nv;j++) {
+        const a=samples[i][j],b=samples[i+1][j],c=samples[i+1][j+1],d=samples[i][j+1];
+        emit(a,b,c);emit(a,c,d);
+      }
+    }
+    function block(center,size,material) {
+      const v=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]
+        .map(sign=>center.map((c,i)=>c+sign[i]*size[i]/2));
+      for (const indices of [[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]]) {
+        const points=indices.map(i=>v[i]);
+        panel(points,material,diff(points[0],center));
+      }
+    }
+    function strip(points,width,material,outward=[1,0,0]) {
+      for (let i=1;i<points.length;i++) {
+        const a=points[i-1],b=points[i];
+        const side=norm(cross(diff(b,a),outward)).map(v=>v*width/2);
+        const edge=(p,t)=>p.map((v,k)=>v+t*side[k]);
+        panel([edge(a,-1),edge(b,-1),edge(b,1),edge(a,1)],material,outward);
+      }
+    }
+
+    // Each station gives the body length, half-width, shoulder and bonnet crown.
+    const stations=[
+      [-2.33,.67,.77,.020],[-2.28,.80,.848,.057],[-2.11,.91,.927,.063],
+      [-1.72,.965,.986,.061],[-1.26,.976,1.013,.066],[-.68,.957,1.027,.049],
+      [.12,.945,1.032,.035],[.76,.960,1.035,.039],[1.30,.986,1.017,.053],
+      [1.73,.970,.989,.051],[2.12,.91,.953,.039],[2.28,.79,.90,.025],[2.32,.70,.841,.016]
+    ];
+    const zMin=stations[0][0], zMax=stations.at(-1)[0];
+    function profile(z) {
+      let i=0;
+      while (i<stations.length-2 && stations[i+1][0]<z) i++;
+      const a=stations[i],b=stations[i+1],prev=stations[Math.max(0,i-1)],next=stations[Math.min(i+2,stations.length-1)];
+      const t=Math.max(0,Math.min(1,(z-a[0])/(b[0]-a[0]))),t2=t*t,t3=t2*t;
+      return [1,2,3].map(k=>{
+        const m0=(b[k]-prev[k])/(b[0]-prev[0])*(b[0]-a[0]);
+        const m1=(next[k]-a[k])/(next[0]-a[0])*(b[0]-a[0]);
+        return (2*t3-3*t2+1)*a[k]+(t3-2*t2+t)*m0+(-2*t3+3*t2)*b[k]+(t3-t2)*m1;
+      });
+    }
+    const axles=[-1.44,1.46],wheelHeight=.372,archRadius=.422;
+    const floorAt=z=>{
+      const dz=Math.min(...axles.map(wheel=>Math.abs(wheel-z)));
+      return dz<archRadius?wheelHeight+Math.sqrt(Math.max(0,archRadius**2-dz**2)):.26;
+    };
+    function sideX(z,y) {
+      const [w,shoulder]=profile(z);
+      const t=Math.max(0,Math.min(1,(y-.24)/(shoulder-.24)));
+      return w*(.88+.19*Math.sin(t*Math.PI*.71)-.026*t*t);
+    }
+    function sidePoint(s,z,y,lift=0) {return [s*(sideX(z,y)+lift),y,z];}
+
+    patch((u,v)=>{
+      const z=zMin+(zMax-zMin)*u,[,y,crown]=profile(z),x=2*v-1;
+      return [x*sideX(z,y),y+crown*(1-x*x),z];
+    },80,16,"paint",[0,1,0]);
+    const cuts=[zMin,...axles.flatMap(z=>[z-archRadius-.001,z-archRadius,z+archRadius,z+archRadius+.001]),zMax];
+    for (const side of [-1,1]) {
+      for (let i=1;i<cuts.length;i++) {
+        const z1=cuts[i-1],z2=cuts[i];
+        patch((u,v)=>{
+          const z=z1+(z2-z1)*u,lo=floorAt(z),hi=profile(z)[1];
+          return sidePoint(side,z,lo+(hi-lo)*v);
+        },Math.max(1,Math.ceil((z2-z1)*23)),10,"paint",[side,0,0]);
+      }
+      for (const z of axles) {
+        const positions=Array.from({length:33},(_,i)=>{
+          const t=Math.PI*i/32;
+          const y=wheelHeight+Math.sin(t)*archRadius;
+          return sidePoint(side,z+Math.cos(t)*archRadius,y,.008);
+        });
+        strip(positions,.045,"trim",[side,0,0]);
+      }
+      for (const z of [-.72,.16,1.0]) {
+        const yTop=profile(z)[1]-.02;
+        strip([sidePoint(side,z,.34,.006),sidePoint(side,z-.035,.63,.007),sidePoint(side,z-.075,yTop,.008)],.013,"trim",[side,0,0]);
+      }
+      for (const z of [-.23,.69]) {
+        strip([sidePoint(side,z-.078,.914,.016),sidePoint(side,z+.078,.914,.016)],.028,"roof",[side,0,0]);
+      }
+      const sill=Array.from({length:25},(_,i)=>{
+        const z=-1.02+i*2.07/24;
+        return sidePoint(side,z,.316,.013);
+      });
+      strip(sill,.07,"trim",[side,0,0]);
+      block([side*.828,1.14,-.83],[.17,.041,.047],"trim");
+      patch((u,v)=>{
+        const a=u*Math.PI*2,b=v*Math.PI;
+        return [side*(.964+.127*Math.cos(a)*Math.sin(b)),1.159+.057*Math.cos(b),-.836+.092*Math.sin(a)*Math.sin(b)];
+      },20,12,"paint",(u,v,p)=>diff(p,[side*.964,1.159,-.836]));
+      block([side*.967,1.163,-.761],[.162,.055,.012],"roof");
+    }
+    block([0,.31,0],[1.51,.17,3.75],"trim");
+
+    // Sloped ends, flush glazing and a slightly crowned roof.
+    const belt=[[-1.25,.795,1.06],[-.56,.889,1.058],[.17,.891,1.06],[.89,.890,1.056],[1.58,.804,1.044]];
+    const header=[[-.63,.654,1.574],[-.31,.698,1.603],[.20,.714,1.613],[.78,.699,1.596],[1.17,.654,1.542]];
+    const node=(s,row)=>[s*row[1],row[2],row[0]];
+    for (let k=1;k<header.length;k++) {
+      const [r1,r2]=[header[k-1],header[k]];
+      patch((u,v)=>{
+        const [z,w,y]=blend(r1,r2,u),x=2*v-1;
+        return [w*x,y+.036*(1-x*x),z];
+      },10,14,"roof",[0,1,0]);
+    }
+    function glazedFrame(points,outward) {
+      panel(points,"seal",outward);
+      const center=[0,1,2].map(k=>points.reduce((sum,p)=>sum+p[k]/4,0));
+      const glass=points.map(p=>blend(p,center,.048).map((value,i)=>value+.004*outward[i]));
+      panel(glass,"glass",outward);
+      strip(glass.slice(0,2),.015,"edge",outward);
+    }
+    for (const end of [0,4]) {
+      const d=end===0?-1:1;
+      const a=belt[end],b=header[end];
+      glazedFrame([node(-1,b),node(1,b),node(1,a),node(-1,a)],[0,.2,d]);
+      strip([[-a[1]*.72,a[2]+.019,a[0]+d*.018],[a[1]*.12,a[2]+.020,a[0]+d*.021]],.015,"trim",[0,1,0]);
+    }
+    for (const side of [-1,1]) {
+      for (let i=1;i<belt.length;i++) {
+        const a=node(side,header[i-1]),b=node(side,header[i]),c=node(side,belt[i]),d=node(side,belt[i-1]);
+        glazedFrame([a,b,c,d],[side,.10,0]);
+      }
+      strip(header.map(p=>node(side,p)),.03,"edge",[side,.22,0]);
+      strip(belt.map(p=>node(side,p)),.041,"edge",[side,.22,0]);
+    }
+
+    for (const [end,z] of [[-1,zMin],[1,zMax]]) {
+      const top=profile(z)[1],half=sideX(z,top);
+      patch((u,v)=>{
+        const x=(2*u-1)*half*(.82+.18*v);
+        return [x,.29+(top-.29)*v,z-end*.087*Math.pow(Math.abs(x)/half,2)];
+      },18,11,"paint",[0,0,end]);
+      const lampMaterial=end<0?"lamp":"tail";
+      for (const side of [-1,1]) {
+        const edge=(x,y,offset)=>[side*x,y,z+end*(offset-.087*(x/half)**2)];
+        panel([edge(.23,.78,.014),edge(.55,.817,.014),edge(.695,.781,.012),edge(.60,.705,.014),edge(.24,.742,.014)],"trim",[0,0,end]);
+        strip([edge(.265,.760,.024),edge(.54,.789,.025),edge(.65,.773,.025)],.024,lampMaterial,[0,0,end]);
+        if (end>0) strip([edge(.56,.768,.026),edge(.59,.742,.026),edge(.59,.722,.026)],.020,"tail",[0,0,end]);
+      }
+      block([0,.527,z+end*.006],[1.04,.17,.031],"trim");
+      block([0,.565,z+end*.026],[.272,.074,.022],"plate");
+      if (end<0) for (const y of [.484,.501,.522]) block([0,y,z-.030],[.82,.009,.015],"steel");
+    }
+
+    for (const side of [-1,1]) for (const z of axles) {
+      const ring=(x,r,t)=>[side*x,wheelHeight+r*Math.cos(t),z+r*Math.sin(t)];
+      const tire=[[.77,.30],[.78,.337],[.816,.365],[.863,.373],[.948,.373],[.992,.356],[1.012,.320],[1.014,.252]];
+      for (let i=1;i<tire.length;i++) {
+        patch((u,v)=>{
+          const [x,r]=blend(tire[i-1],tire[i],v);
+          return ring(x,r,u*Math.PI*2);
+        },40,3,i===4?"tread":"rubber",(u,v)=>[side*(i/8),Math.cos(u*Math.PI*2),Math.sin(u*Math.PI*2)]);
+      }
+      const band=(outer,inner,x,material)=>{
+        patch((u,v)=>ring(x,outer+(inner-outer)*v,u*Math.PI*2),40,2,material,[side,0,0]);
+      };
+      band(.253,.224,1.014,"steel");
+      band(.227,0,.992,"trim");
+      band(.173,.074,1.002,"spoke");
+      for (let i=0;i<10;i++) {
+        const a=i*Math.PI/5;
+        panel([ring(1.019,.071,a-.14),ring(1.019,.229,a-.056),ring(1.019,.229,a+.036),ring(1.019,.072,a+.12)],"steel",[side,0,0]);
+      }
+      band(.082,0,1.025,"steel");
+      band(.030,0,1.027,"roof");
+    }
+    return new Float32Array(vertices);
+  }
+
+  function makeCarRenderer() {
+    const gl=carCanvas.getContext("webgl",{antialias:true,alpha:true});
+    if (!gl) return null;
+    const program=gl.createProgram();
+    const shaders=[
+      [gl.VERTEX_SHADER,`
+        attribute vec3 point, normal, color;
+        attribute float finish;
+        uniform vec3 right, up, forward;
+        uniform vec2 scale;
+        uniform float shift;
+        varying vec3 pigment, direction, worldNormal;
+        varying float coat;
+        void main() {
+          vec3 p=point-vec3(0.0,1.19,0.0);
+          gl_Position=vec4(dot(p,right)*scale.x,dot(p,up)*scale.y+shift,dot(p,forward)*.10,1.0);
+          pigment=color;
+          direction=-forward;
+          worldNormal=normal;
+          coat=finish;
+        }`],
+      [gl.FRAGMENT_SHADER,`
+        precision mediump float;
+        varying vec3 pigment, direction, worldNormal;
+        varying float coat;
+        void main() {
+          vec3 n=normalize(worldNormal);
+          vec3 view=normalize(direction);
+          vec3 key=normalize(vec3(-0.48,0.85,-0.26));
+          vec3 fill=normalize(vec3(0.68,0.35,0.59));
+          float diffuse=0.47+0.49*max(0.0,dot(n,key))+0.16*max(0.0,dot(n,fill));
+          float edge=pow(1.0-max(0.0,dot(n,view)),3.0)*0.11;
+          float gloss=pow(max(0.0,dot(n,normalize(key+view))),24.0)*0.45;
+          vec3 result=pigment*mix(diffuse,1.03,max(0.0,-coat))+vec3(.80,.93,1.0)*(edge+gloss)*max(coat,0.0);
+          gl_FragColor=vec4(result,1.0);
+        }
+      `]
+    ];
+    for (const [type,source] of shaders) {
+      const shader=gl.createShader(type);
+      gl.shaderSource(shader,source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) return null;
+      gl.attachShader(program,shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+
+    const vertices=makeCarGeometry();
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+    for (const [name,size,offset] of [["point",3,0],["normal",3,12],["color",3,24],["finish",1,36]]) {
+      const attribute=gl.getAttribLocation(program,name);
+      gl.enableVertexAttribArray(attribute);
+      gl.vertexAttribPointer(attribute,size,gl.FLOAT,false,40,offset);
+    }
+    const uniforms=Object.fromEntries(["right","up","forward","scale","shift"].map(name=>
+      [name,gl.getUniformLocation(program,name)]));
+
+    return (width,height,scale,center,dpr)=>{
+      const w=Math.round(width*dpr),h=Math.round(height*dpr);
+      if (carCanvas.width!==w || carCanvas.height!==h) {carCanvas.width=w;carCanvas.height=h;}
+      gl.viewport(0,0,w,h);
+      gl.clearColor(0,0,0,0);
+      gl.enable(gl.DEPTH_TEST);
+      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      const co=Math.cos(yaw),si=Math.sin(yaw),ce=Math.cos(elevation),se=Math.sin(elevation);
+      gl.uniform3fv(uniforms.right,[co,0,si]);
+      gl.uniform3fv(uniforms.up,[si*se,ce,-co*se]);
+      gl.uniform3fv(uniforms.forward,[si*ce,-se,-co*ce]);
+      gl.uniform2f(uniforms.scale,2*scale/width,2*scale/height);
+      gl.uniform1f(uniforms.shift,1-2*center/height);
+      gl.drawArrays(gl.TRIANGLES,0,vertices.length/10);
+    };
+  }
+  function project([x,y,z],cx,cy,scale) {
+    const east = x*Math.cos(yaw)+z*Math.sin(yaw);
+    const north = -x*Math.sin(yaw)+z*Math.cos(yaw);
+    return [cx+scale*east,cy+scale*(north*Math.sin(elevation)-(y-1.19)*Math.cos(elevation)),
+      north*Math.cos(elevation)+(y-1.19)*Math.sin(elevation)];
+  }
+  function path(points, close=false) {
+    ctx.beginPath();
+    points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    if (close) ctx.closePath();
+  }
+  function shade(points, material, active) {
+    const [a,b,c] = points;
+    const u=b.map((v,i)=>v-a[i]), v=c.map((value,i)=>value-a[i]);
+    const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+    const l=Math.hypot(...n)||1;
+    // Orient the normal toward the viewer before applying the overhead key light.
+    const factor=.77+Math.sign(n[2])*(-n[0]*.18-n[1]*.27+n[2]*.23)/l;
+    const color = active ? (material==="lens"?"#ffdc9a":"#bf8d52") : paint[material];
+    return "rgb("+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(color.slice(i,i+2),16)*factor))).join(",")+")";
+  }
+  function draw() {
+    if (!ctx) return;
+    const w=stage.clientWidth, h=stage.clientHeight;
+    if (w<120 || h<120 || !visible) return;
+    const dpr=Math.min(devicePixelRatio||1,2);
+    if (canvas.width!==Math.round(w*dpr) || canvas.height!==Math.round(h*dpr)) {
+      canvas.width=Math.round(w*dpr);
+      canvas.height=Math.round(h*dpr);
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    const upExtent=4.9*Math.sin(elevation)+1.64*Math.cos(elevation);
+    const downExtent=2.5*Math.sin(elevation)+1.19*Math.cos(elevation);
+    const scale=Math.min((w-26)/10.2,(h*.54-16)/upExtent,(h*.46-16)/downExtent);
+    const solid=Boolean(drawCar);
+    if (solid) drawCar(w,h,scale,h*.54,dpr);
+    const p = ([x,y,z])=>project(solid?[x,y-.10,z*.73+.17]:[x,y,z],w*.5,h*.54,scale);
+    const plates = cameras.flatMap(({lens,plate},i)=>{
+      const corners=plate.map(p);
+      const [a,b,,d]=corners;
+      const determinant=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]);
+      if (determinant<1) return [];
+      return [{corners,lens:p(lens),camera:i,depth:(a[2]+corners[2][2])/2}];
+    });
+    const footprint=Array.from({length:64},(_,i)=>{
+      const a=i*Math.PI/32;
+      return p([1.55*Math.cos(a),.01,2.65*Math.sin(a)]);
+    });
+    if (!solid) {
+      path(footprint,true);
+      ctx.fillStyle="#0b0d106c";ctx.fill();
+      ctx.strokeStyle="#b9c7d32b";ctx.setLineDash([2,5]);ctx.stroke();ctx.setLineDash([]);
+    }
+    plates.forEach(({corners,lens,camera})=>{
+      const [a,b,c,d]=corners;
+      const active=camera===selected;
+      path([lens,a,b],true);
+      ctx.fillStyle=active?"#eab06131":"#c4d8ed13";ctx.fill();
+      for (const corner of [a,b,c,d]) {
+        path([lens,corner]);ctx.strokeStyle=active?"#eab061a0":"#c4d8ed2d";
+        ctx.lineWidth=1;ctx.stroke();
+      }
+    });
+    const faces=(solid?mesh.slice(rackStart):mesh).map(({points,material,camera})=>{
+      const projected=points.map(p);
+      return {projected,material,camera,depth:projected.reduce((sum,v)=>sum+v[2],0)/projected.length};
+    });
+    [...faces,...plates].sort((a,b)=>a.depth-b.depth).forEach(({projected,material,camera,corners})=>{
+      if (!corners) {
+        path(projected,true);
+        ctx.fillStyle=shade(projected,material,camera===selected);
+        ctx.fill();
+        ctx.lineWidth=.43;ctx.strokeStyle="#11171a62";ctx.stroke();
+        return;
+      }
+      const texture=textures[camera];
+      path(corners,true);
+      ctx.fillStyle="#22292e";ctx.fill();
+      if (texture.complete && texture.naturalWidth) {
+        const [a,b,,d]=corners;
+        ctx.save();
+        ctx.transform(b[0]-a[0],b[1]-a[1],d[0]-a[0],d[1]-a[1],a[0],a[1]);
+        ctx.drawImage(texture,0,0,1,1);
+        ctx.restore();
+      }
+      ctx.lineWidth=camera===selected?1.6:.8;
+      ctx.strokeStyle=camera===selected?"#eab061":"#c4d8ed8c";
+      ctx.stroke();
+    });
+  }
+
+
+  function renderSelection(){
+    const [,label,description]=angles[selected];
+    picker.value=String(selected);
+    $('#rig-current').textContent=label+' camera';
+    $('#rig-desc').textContent=description;
+    draw();
+  }
+  function select(i,fromSheet){
+    if(!angles[i])return;
+    selected=i;renderSelection();
+    if(fromSheet)return;
+    const button=pvButtons.find(b=>b.dataset.src===angles[i][0]);
+    if(button&&button.getAttribute('aria-pressed')!=='true')button.click();
+  }
+  function start(){
+    if(started)return;
+    started=true;
+    textures=angles.map(([id])=>{const image=new Image();image.addEventListener('load',draw);image.src=`assets/vp/chennai/${id}.jpg`;return image});
+    try{drawCar=makeCarRenderer()}catch{drawCar=null}
+    if(!drawCar)carCanvas.hidden=true;
+  }
+  picker.addEventListener('change',()=>select(Number(picker.value)));
+  pvButtons.forEach(b=>b.addEventListener('click',()=>{const i=angles.findIndex(a=>a[0]===b.dataset.src);if(i!==selected)select(i,true)}));
+  drag.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary||event.button!==0)return;
+    if(event.pointerType!=='touch')drag.setPointerCapture(event.pointerId);
+    pointer={id:event.pointerId,x:event.clientX,y:event.clientY,touch:event.pointerType==='touch'};
+  });
+  drag.addEventListener('pointermove',event=>{
+    if(event.pointerId!==pointer?.id)return;
+    yaw=(yaw+(event.clientX-pointer.x)*.012)%(Math.PI*2);
+    // Touch keeps vertical swipes for page scrolling, so only mouse and pen tilt the view.
+    if(!pointer.touch)elevation=Math.max(.32,Math.min(1.23,elevation+(event.clientY-pointer.y)*.009));
+    pointer.x=event.clientX;pointer.y=event.clientY;
+    draw();
+  });
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])drag.addEventListener(type,event=>{if(event.pointerId===pointer?.id)pointer=null});
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){start();draw()}},{rootMargin:'200px 0px'}).observe(stage);
+  new ResizeObserver(()=>draw()).observe(stage);
+  renderSelection();
+})();
+
 /* Qube Studios' published scans. SuperSplat scene IDs are eight characters. */
 const scans=[
   ["1327727d", "Mahabalipuram – Panch Rathas", "temple", "eZUrAFDM8XaKJJ092P5ynxXGZk.webp", "Mahabalipuram, Tamil Nadu"],
@@ -980,9 +1590,27 @@ function scanChoices(group,change){
     change(choice);
   }));
 }
-const scanExhibit=$('.scan-exhibit');
-scanChoices($('.scan-framing'),button=>{
-  scanExhibit.dataset.framing=button.dataset.scanFraming;
+const scanFlythrough=$('#scan-flythrough'),scanPlayback=$('#scan-playback');
+const scanReducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function playScanFlythrough(){
+  if(!scanFlythrough.hasAttribute('src'))scanFlythrough.src='assets/scans/panch-rathas-flythrough.mp4';
+  scanFlythrough.play().catch(()=>{});
+}
+function updateScanPlayback(){
+  scanPlayback.textContent=scanFlythrough.ended?'Replay flythrough':scanFlythrough.paused?'Play flythrough':'Pause flythrough';
+}
+for(const event of ['play','pause','ended'])scanFlythrough.addEventListener(event,updateScanPlayback);
+scanFlythrough.addEventListener('error',()=>{
+  scanFlythrough.removeAttribute('src');
+  scanFlythrough.load();
+  scanPlayback.hidden=true;
+});
+scanPlayback.addEventListener('click',()=>{
+  if(scanFlythrough.paused)playScanFlythrough();
+  else scanFlythrough.pause();
+});
+scanReducedMotion.addEventListener('change',event=>{
+  if(event.matches)scanFlythrough.pause();
 });
 $('#scan-process-jump').addEventListener('click',()=>{
   $('#scan-process').scrollIntoView({block:'start'});
@@ -1036,6 +1664,7 @@ $('#view-scans').addEventListener('click',event=>{
   frame.src=url;
   frame.allowFullscreen=true;
   scanStage.replaceChildren(frame);
+  scanFlythrough.pause();
   scanViewer.showModal();
   document.documentElement.classList.add('lock');
 });
@@ -1056,12 +1685,14 @@ function route(){
   if(h==='#/scan-library'){
     show('scans');
     if(!scanGrid.childElementCount)renderScans('all');
+    if(!scanReducedMotion.matches&&!scanFlythrough.hasAttribute('src'))playScanFlythrough();
     top0();
     $('#scans-title').focus({preventScroll:true});
     setNav('scans');
     document.title='3D Scan Library | Sharan Ragesh';
     return;
   }
+  scanFlythrough.pause();
   if(scanViewer.open)scanViewer.close();
   if(h==='#photography'){history.replaceState(null,'','#/photography');h='#/photography'}
   if((m=h.match(/^#\/photography\/([\w-]+)$/))&&P[m[1]]){
