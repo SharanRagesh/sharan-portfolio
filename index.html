@@ -250,6 +250,13 @@ a.vp-img:hover img{opacity:.86}
 .timeline td{padding:13px 0;border-top:1px solid var(--dline);vertical-align:top}.timeline td:last-child{text-align:right;color:var(--muted-d);white-space:nowrap;padding-left:20px}
 .timeline .org{color:var(--muted-d)}
 .about p.skills{color:var(--muted-d);font-size:14px;margin-top:26px}
+.timeline .note{display:block;color:var(--muted-d);font-size:13px;line-height:1.5;margin-top:4px}
+.about h3{font:500 19px var(--display);letter-spacing:-.02em;margin:40px 0 12px}
+.about h3:first-child{margin-top:0}
+.skill-list{margin:0;font-size:14px}
+.skill-list div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:11px 0;border-top:1px solid var(--dline)}
+.skill-list dt{font-weight:500;color:var(--text-d)}.skill-list dd{margin:0;color:#3e4145}
+@media(max-width:520px){.skill-list div{grid-template-columns:1fr;gap:2px}}
 .contact{background:var(--amber);color:var(--ink)}
 .contact h2{margin-bottom:44px}
 .routes{list-style:none;margin:0;padding:0;border-top:1px solid #16161740}
@@ -291,6 +298,35 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 .scan-section-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:24px}
 .scan-section-head h2{font-size:clamp(32px,4.5vw,58px)}
 .scan-section-head p{margin:0;color:var(--muted)}
+.scan-intro-copy{display:grid;gap:12px;justify-items:start;padding-bottom:6px}
+.scan-intro-copy .lede{padding-bottom:0}
+.scan-placeholder{font:13px/1.5 var(--mono);color:var(--muted)!important;border:1px dashed #ffffff40;padding:8px 11px}
+.scan-media-note{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font:13px/1.5 var(--mono);color:var(--white);background:#1c1a17;border:1px dashed #ffffff40}
+.scan-drag{touch-action:pan-y;user-select:none;cursor:grab;background:#000}
+#scan-statue-image{object-fit:contain}
+.scan-drag:active{cursor:grabbing}
+.scan-study-copy .scan-controls{margin:14px 0 4px}
+.scan-study-copy .scan-place{color:var(--muted)!important;margin:6px 0 0!important}
+.scan-study-copy .scan-hint{color:var(--muted)!important;font-size:14px;margin-top:0!important}
+.scan-market{display:grid;grid-template-columns:1fr;overflow:hidden}
+.scan-market figure{position:relative;margin:0;min-width:0}
+.scan-market figure img{position:absolute;inset:0}
+.scan-market figcaption{position:absolute;left:8px;bottom:8px;padding:3px 8px;font:12px var(--mono);color:var(--white);background:#161617e0}
+.scan-market[data-state="morning"] figure:nth-child(2),.scan-market[data-state="evening"] figure:nth-child(1){display:none}
+.scan-market[data-state="both"]{grid-template-columns:1fr 1fr;gap:2px}
+#scan-stage{position:relative;min-height:0}
+.scan-viewer-status{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;color:#d3d0ca}
+.scan-viewer iframe{position:relative}
+.scan-viewpoints{margin-top:clamp(32px,5.5vw,72px)}
+.scan-viewpoint-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,290px);gap:18px;align-items:start}
+.scan-viewpoint-options{grid-column:2;grid-row:1;display:grid;gap:8px}
+.scan-viewpoint-options button{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:14px;width:100%;min-width:0;padding:8px;text-align:left;color:var(--white);background:var(--char2);border:1px solid var(--line);cursor:pointer}
+.scan-viewpoint-options button:hover{background:#28282a}
+.scan-viewpoint-options button[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}
+.scan-viewpoint-options img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.scan-viewpoint-frame{grid-column:1;grid-row:1;min-width:0;margin:0;background:var(--char2);border:1px solid var(--line)}
+.scan-viewpoint-frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#2a241e}
+.scan-viewpoint-frame figcaption{min-height:4.25em;padding:13px 17px;color:#d3d0ca}
 .scan-workflow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--char2);border:1px solid var(--line)}
 .scan-process-media{position:relative;display:grid;align-items:center;min-height:300px;overflow:hidden;background:#25211d}
 .scan-process-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
@@ -301,14 +337,15 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 .scan-process-copy h3{margin-top:30px}
 .scan-process-copy p{color:#d3d0ca;margin:12px 0 0;max-width:39ch}
 .scan-process-copy .scan-kicker{display:block;color:var(--amber);margin:25px 0 0}
-.scan-studies{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.scan-study{min-width:0;border:1px solid var(--line);background:var(--char2)}
+.scan-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.scan-study{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:var(--char2)}
 .scan-study-media{position:relative;aspect-ratio:16/9;background:#292521}
-.scan-study-media img{display:block;width:100%;height:100%;object-fit:cover}
+.scan-study-media{overflow:hidden}
+.scan-study-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .scan-study-media .scan-controls{position:absolute;right:12px;bottom:12px;background:#161617e8}
-.scan-study-copy{padding:clamp(18px,2.5vw,30px)}
+.scan-study-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:clamp(18px,2.5vw,30px)}
 .scan-study-copy>p:not(.scan-kicker){color:#cccac6;margin:10px 0 18px}
-.scan-study-copy .textlink{display:inline-block;background:none;border:0;border-bottom:1px solid currentColor;padding:8px 0 2px;cursor:pointer}
+.scan-study-copy .textlink{display:inline-block;background:none;border:0;border-bottom:1px solid currentColor;padding:8px 0 2px;margin-top:auto;cursor:pointer}
 .scan-page .card-grid{row-gap:22px}
 .scan-page .filters button,.scan-page .count{color:var(--muted)}
 .scan-page .filters button:hover,.scan-page .filters button[aria-pressed="true"]{color:var(--white)}
@@ -323,11 +360,17 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 .scan-viewer .v-head{flex-wrap:wrap;gap:8px 16px}
 .scan-viewer .v-head h2{flex:1 1 14rem;white-space:normal}
 .scan-viewer iframe{display:block;border:0;width:100%;height:100%}
+@media(max-width:1100px){.scan-studies{grid-template-columns:repeat(2,minmax(0,1fr))}.scan-study:last-child{grid-column:1/-1}}
 @media(max-width:760px){
   .section.scan-page{padding:24px 0 64px}
   .scan-intro,.scan-workflow,.scan-studies{grid-template-columns:1fr}
+  .scan-study:last-child{grid-column:auto}
   .scan-intro{gap:10px}
   .scan-exhibit{min-height:470px}
+  .scan-viewpoint-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .scan-viewpoint-options{grid-column:auto;grid-row:auto;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .scan-viewpoint-options button{grid-template-columns:minmax(0,1fr);gap:7px;align-content:start;padding:6px;text-align:center;font-size:13px}
+  .scan-viewpoint-frame{grid-column:auto;grid-row:auto}
   .scan-process-media{min-height:0;aspect-ratio:16/9}
   .scan-study-media img{object-position:center}
 }
@@ -471,6 +514,21 @@ header.top{border-bottom:0}
   .pv-link{font-size:16px;margin-top:22px}
   .case #steps-title{margin:40px 0 8px;padding-top:36px}
 }
+/* header between phone and wide desktop: keep the wordmark and links on one line */
+.brand,#site-nav a{white-space:nowrap}
+@media(min-width:761px) and (max-width:1279px){
+  .brand{font-size:22px}
+  #site-nav{gap:24px}
+  #site-nav a{font-size:15px}
+}
+@media(min-width:761px) and (max-width:1023px){
+  .top .wrap{position:relative}
+  .menu-btn{display:inline-block}
+  #site-nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--char);flex-direction:column;gap:0;padding:4px 0 16px;border-bottom:1px solid var(--line)}
+  #site-nav.open{display:flex}
+  #site-nav a{padding:14px 0;font-size:18px;border-bottom:1px solid var(--line)}
+  #site-nav a[aria-current]{color:var(--amber);border-color:var(--line)}
+}
 </style>
 </head>
 <body>
@@ -555,9 +613,19 @@ header.top{border-bottom:0}
       </div>
     </article>
     <ul class="rows">
-      <li><h4>L3 hospital environments</h4><p>Unreal Engine lighting for MRI, emergency room, restroom and corridor sets, iterated with feedback from the virtual art department.</p><span class="st">Production</span></li>
-      <li><h4>On-set data management</h4><p>Media offload, checksum verification, backups, dailies preparation and handovers to post.</p><span class="st">Production</span></li>
-      <li><h4>Qube Studios website visuals</h4><p>Rendering and compositing for the landing sequence, plus ongoing site maintenance.</p><span class="st">Production</span></li>
+      <li><h4>LED colour pipeline</h4><p>I manage colour on the ANR wall through Brompton Tessera SX40 and Pixera, including HDR PQ and Rec.2020 conversions through Unreal OCIO for a 2,000-nit wall.</p><span class="st">Production</span></li>
+      <li><h4>Wall preset controller</h4><p>A tablet and phone controller for Brompton wall and ceiling presets, so the operator can change looks from the stage floor without a laptop.</p><span class="st">Tool</span></li>
+      <li><h4>L3, DIT</h4><p>Day-to-day on-set data management on L3, a Tamil feature for Annapurna: offload, verification, backups and organised media handoff to post-production.</p><span class="st">Production</span></li>
+      <li><h4>L3 hospital environments</h4><p>Unreal Engine lighting for MRI, emergency room, restroom and corridor sets, iterated through virtual art department review rounds.</p><span class="st">Production</span></li>
+      <li><h4>L3 operating-theatre previs</h4><p>AI-assisted previs built from a Blender greybox with an animated surgical team and camera moves, then AI video generation, a Topaz SDR to HDR10 conversion and an HDR grade in Resolve.</p><span class="st">Production</span></li>
+      <li><h4>L3 screen insert and DI prep</h4><p>A 60-second live-stream screen insert that grew to a reaction wall of 100 to 200 faces at the director's request. I also prepared reels 1 to 6 for DI from EDL and AAF.</p><span class="st">Production</span></li>
+      <li><h4>Father J music videos</h4><p>DIT on Dear Joey and Fool of Me, shot on the ANR volume in 2025: offload, verification, backups and handoff to post.</p><span class="st">Production</span></li>
+      <li><h4>Driving Plates pipeline</h4><p>The pipeline behind the studio's plate library at <a class="textlink" href="https://library.drivingplates.in" target="_blank" rel="noopener">library.drivingplates.in</a>: Premiere Pro automation through ExtendScript and CEP, a Mac and Windows render farm, 3×3 grid previews, OCR and motion tagging, vision-model descriptions and LAN search with PIN sign-in.</p><span class="st">Tool</span></li>
+      <li><h4>Client plate shoots</h4><p>Data management and the same pipeline for client plate shoots on mixed RED Monstro 8K VV, Helium 8K and Komodo 6K camera sets, conformed in Resolve.</p><span class="st">Production</span></li>
+      <li><h4>AI Asset Manager</h4><p>A tool to track the team's generative-video work, from prompts and references to models and outputs. Built on Python, FastAPI and Tauri, with Perforce sync and a Blender add-on.</p><span class="st">In design</span></li>
+      <li><h4>Kalyan Silks showroom</h4><p>A lifelike showroom modelled in Blender and optimised for an ICVFX Unreal environment.</p><span class="st">Production</span></li>
+      <li><h4>Behind-the-scenes films</h4><p>Edited and graded BTS films for LED-volume ads for Kalyan Silks and KAG Tiles, the KAG film running 109 shots in about two minutes, plus the Qube Studios driving-plates showreel.</p><span class="st">Production</span></li>
+      <li><h4>Qube Studios website</h4><p>I maintain qubestudios.in, including its Framer 3D experience and scan library page, the rendering and compositing for its landing sequence, and the loops for trade booths.</p><span class="st">Production</span></li>
     </ul>
   </div>
 </section>
@@ -587,11 +655,11 @@ header.top{border-bottom:0}
     <div class="head"><h2>Research and prototypes</h2><p>Experiments that feed back into production work. Each one is labelled with where it actually stands.</p></div>
     <ul class="rows" style="margin-top:0">
       <li><h4>NODO integration</h4><p>Connecting a physical NODO control surface to Unreal Engine for previs and live interaction.</p><span class="st">Research</span></li>
-      <li><h4>Gaussian splatting</h4><p>Multi-camera capture and virtual walkthrough tests, including work around the Panch Rathas at Mahabalipuram.</p><span class="st">Research</span></li>
+      <li><h4>Photogrammetry and Gaussian splatting</h4><p>Captures and tests for the studio scan library, including the Panch Rathas at Mahabalipuram and Chennai street scenes.</p><span class="st">Research</span></li>
       <li><h4>Location discovery</h4><p>Visual research that suggests likely routes from footage. The output is a set of candidates to check, not GPS data.</p><span class="st">Research</span></li>
       <li><h4>OCR and vision-model checks</h4><p>Dense OCR and local vision-language models helping a person review uncertain evidence.</p><span class="st">Pilot</span></li>
       <li><h4>Camera, wall and talent planner</h4><p>An on-set planning tool that turns production decisions into a layout the crew can use.</p><span class="st">Prototype</span></li>
-      <li><h4>AI video tests</h4><p>ComfyUI workflows, model comparisons and temporal consistency studies.</p><span class="st">Research</span></li>
+      <li><h4>AI video tests</h4><p>ComfyUI and LTX video workflows, model comparisons and temporal consistency studies.</p><span class="st">Research</span></li>
       <li><h4>Motion capture tests</h4><p>Move.ai, Sony mocopi and video-based AI motion capture compared side by side.</p><span class="st">Research</span></li>
       <li><h4>Relighting and depth in Resolve</h4><p>Relighting, depth-map and colour experiments in DaVinci Resolve.</p><span class="st">In progress</span></li>
     </ul>
@@ -615,18 +683,41 @@ header.top{border-bottom:0}
     <div>
       <h2>About</h2>
       <p class="current">I'm currently Technical Specialist, Capture and Volume Operations at Qube Cinema in Chennai, and I shoot photography commissions alongside that work.</p>
-      <p>I started with the image itself. My work now covers the systems that move images from the physical world into a form that can be edited, searched and used in production.</p>
-      <p>At Qube Cinema I moved from Capture Artist to my current role. I treat photography and Virtual Production as one practice.</p>
-      <p class="skills">Photography, capture systems, multi-camera workflows, DIT and media integrity, photogrammetry, Unreal Engine, volume operations and AI-assisted research.</p>
+      <p>I started with the image itself and have been behind the camera for more than nine years. My work now also covers the systems that move images from the physical world into a form that can be edited, searched and used in production.</p>
+      <p>For four years at Qube Cinema, in Chennai and Hyderabad, I've run capture, DIT and LED-volume operations for feature films, music videos and ad campaigns. I moved from Capture Artist to my current role in 2026. That covers multi-camera RED capture, stage operations on the Annapurna and Qube ANR volume, Unreal Engine lighting, colour and HDR, and the pipeline tools that keep footage organised and searchable.</p>
+      <p>As a freelance photographer I've shot commercial, food, product, interiors and portrait work for Andhra and Amaravathi Home Foods, Surya Kutir, Goethe-Institut Chennai, Chekko Oil, DIA Lifestyle, FIKA, BUNS, Mean Fry and Eeebees, from concept and lighting to the shoot and post. I've also worked on the festival media teams for Indiearth Xchange 2017 and 2018, the Covelong Point Surf, Music and Yoga Festival 2017 and Covelong Classic 2022.</p>
+      <p>I trained as an engineer and as a photographer, so I move easily between the set, the grading suite and code. I treat photography and Virtual Production as one practice.</p>
+      <h3>Skills</h3>
+      <dl class="skill-list">
+        <div><dt>Virtual Production</dt><dd>ICVFX and LED volume operations, Unreal Engine environment lighting, Brompton Tessera SX40, Pixera, stYpe camera tracking, OCIO, HDR PQ and Rec.2020, wall configuration</dd></div>
+        <div><dt>Capture and DIT</dt><dd>RED Komodo, Monstro and Helium, multi-camera arrays, Tentacle Sync timecode, checksum-verified offload, backups, dailies, metadata, photogrammetry and Gaussian splatting</dd></div>
+        <div><dt>Post and colour</dt><dd>DaVinci Resolve Studio (grading, multicam, conform, EDL and AAF, scripting), Premiere Pro, Topaz Video AI for SDR to HDR10, Photoshop, Lightroom, colour for print</dd></div>
+        <div><dt>3D and generative AI</dt><dd>Blender (greybox, hard-surface modelling, GLB for Unreal), AI previs with Magnific, Seedance and Higgsfield, ComfyUI</dd></div>
+        <div><dt>Pipeline and code</dt><dd>Python, Node.js, ExtendScript and CEP, FastAPI, Perforce, Git, ffmpeg, Framer</dd></div>
+        <div><dt>Photography</dt><dd>Lighting, commercial and product, food, architecture and interiors, portraiture, events and festivals</dd></div>
+      </dl>
     </div>
-    <table class="timeline">
-      <tr><td>Technical Specialist, Capture and Volume Operations<br><span class="org">Qube Cinema</span></td><td>2026 to now</td></tr>
-      <tr><td>Capture Artist, Virtual Production<br><span class="org">Qube Cinema</span></td><td>2022 to 2026</td></tr>
-      <tr><td>Photographer and Technical Associate<br><span class="org">Gayatri Nair Photography</span></td><td>2020 to 2023</td></tr>
-      <tr><td>Photography Educator<br><span class="org">Chennai Photo Biennale</span></td><td>2019 to 2023</td></tr>
-      <tr><td>Freelance photographer</td><td>2017 to 2023</td></tr>
-      <tr><td>Professional Photography<br><span class="org">Light and Life Academy</span></td><td>2019 to 2021</td></tr>
-    </table>
+    <div>
+      <h3>Experience</h3>
+      <table class="timeline">
+        <tr><td>Technical Specialist, Capture and Volume Operations<br><span class="org">Qube Cinema, Qube Studios, Chennai and Hyderabad</span></td><td>2026 to now</td></tr>
+        <tr><td>Capture Artist, Virtual Production<br><span class="org">Qube Cinema, Qube Studios, Chennai and Hyderabad</span></td><td>2022 to 2026</td></tr>
+        <tr><td>Freelance photographer<br><span class="org">Chennai</span><span class="note">Commercial, food, product, interiors and portrait work, plus festival media teams.</span></td><td>2017 to now</td></tr>
+        <tr><td>Photographer and Technical Associate<br><span class="org">Gayatri Nair Photography, Chennai</span><span class="note">Lead photo editor and colourist for the studio, technical lead on shoots for lighting, tethering and gear, and first assistant photographer on events.</span></td><td>2020 to 2023</td></tr>
+        <tr><td>Photography Educator, Documentation Photographer, Editor and Colourist<br><span class="org">Chennai Photo Biennale</span><span class="note">Documentation lead for the third edition (2021 to 2022) in stills and video, and mentor for photography workshops. I edited and colour-corrected for print the student showcase presented with Apple at CPB 2021, and handled colour for Biennale publications and merchandise.</span></td><td>2019 to 2023</td></tr>
+      </table>
+      <h3>Education</h3>
+      <table class="timeline">
+        <tr><td>PG Diploma in Professional Photography (Commercial)<br><span class="org">Light and Life Academy, Ooty</span></td><td>2019 to 2021</td></tr>
+        <tr><td>B.Tech, Information Technology<br><span class="org">Saveetha School of Engineering (SIMATS), Chennai</span></td><td>2015 to 2019</td></tr>
+        <tr><td>Get Creative with Photography, certificate<br><span class="org">Light and Life Academy Online</span></td><td>2018</td></tr>
+      </table>
+      <h3>Awards and teaching</h3>
+      <table class="timeline">
+        <tr><td>Winner, Wow Tamil Nadu Photography Competition<br><span class="org">Joy of Celebration category</span></td><td>2021 to 2022</td></tr>
+        <tr><td>Photography Educator<br><span class="org">Cascade Family Learning Services</span><span class="note">A photography workshop for ages 11 to 14.</span></td><td>2018</td></tr>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -648,23 +739,48 @@ header.top{border-bottom:0}
     <a class="back textlink" href="#virtual-production">Back to Virtual Production</a>
     <div class="scan-intro">
       <h1 id="scans-title" tabindex="-1">3D Scan Library</h1>
-      <p class="lede">Places and objects I helped capture and reconstruct at Qube Studios using photogrammetry and Gaussian splatting.</p>
+      <div class="scan-intro-copy">
+        <p class="lede">Places and objects I helped capture and reconstruct at Qube Studios using photogrammetry and Gaussian splatting.</p>
+        <a class="textlink" id="scan-browse-shortcut" href="#/scan-library/browse">Browse all scans</a>
+      </div>
     </div>
     <article class="scan-exhibit">
       <video id="scan-flythrough" poster="assets/scans/panch-rathas-poster.webp" muted playsinline preload="none" aria-hidden="true"></video>
       <button class="btn scan-secondary scan-playback" id="scan-playback" type="button" aria-controls="scan-flythrough">Play flythrough</button>
       <div class="scan-exhibit-copy">
-        <p class="scan-kicker">Mahabalipuram, Tamil Nadu · Gaussian splatting</p>
         <h2>Panch Rathas</h2>
-        <p>Explore the rock-cut monuments and get close to the stone carvings.</p>
+        <p>A Gaussian splat of the rock-cut monuments at Mahabalipuram, Tamil Nadu. Explore the courtyard and get close to the stone carvings.</p>
         <div class="actions">
-          <button class="btn" type="button" data-open-scan="1327727d">Explore in 3D ↗</button>
-          <button class="btn scan-secondary" type="button" id="scan-process-jump">How it was captured ↓</button>
+          <button class="btn" type="button" data-open-scan="panch-rathas">Explore in 3D</button>
+          <button class="btn scan-secondary" type="button" id="scan-process-jump">How it was captured</button>
         </div>
       </div>
     </article>
+    <section class="scan-subsection scan-viewpoints" aria-labelledby="scan-viewpoints-title">
+      <div class="scan-section-head"><h2 id="scan-viewpoints-title">Panch Rathas viewpoints</h2></div>
+      <div class="scan-viewpoint-layout">
+        <div class="scan-viewpoint-options" id="scan-viewpoint-options" role="group" aria-label="Choose a Panch Rathas viewpoint">
+          <button type="button" data-viewpoint="courtyard" aria-controls="scan-viewpoint-frame" aria-pressed="true">
+            <img src="assets/scans/panch-rathas-poster.webp" width="1280" height="720" alt="" loading="lazy">
+            <span>Courtyard</span>
+          </button>
+          <button type="button" data-viewpoint="approach" aria-controls="scan-viewpoint-frame" aria-pressed="false">
+            <img src="assets/scans/panch-rathas-approach.webp" width="1280" height="720" alt="" loading="lazy">
+            <span>Approach</span>
+          </button>
+          <button type="button" data-viewpoint="carving" aria-controls="scan-viewpoint-frame" aria-pressed="false">
+            <img src="assets/scans/panch-rathas-carving.webp" width="1280" height="720" alt="" loading="lazy">
+            <span>Carving detail</span>
+          </button>
+        </div>
+        <figure class="scan-viewpoint-frame" id="scan-viewpoint-frame">
+          <img id="scan-viewpoint-image" src="assets/scans/panch-rathas-poster.webp" width="1280" height="720" alt="The Panch Rathas monuments across a sandy courtyard" loading="lazy">
+          <figcaption id="scan-viewpoint-caption" aria-live="polite">The wide view shows how the rock-cut monuments sit together across the sandy courtyard.</figcaption>
+        </figure>
+      </div>
+    </section>
     <section class="scan-subsection" id="scan-process" aria-labelledby="scan-process-title">
-      <div class="scan-section-head"><h2 id="scan-process-title" tabindex="-1">From capture to scene</h2><p>Panch Rathas · Qube Studios</p></div>
+      <div class="scan-section-head"><h2 id="scan-process-title" tabindex="-1">From capture to scene</h2><p>Panch Rathas, Qube Studios</p></div>
       <div class="scan-workflow">
         <div class="scan-process-media" id="scan-process-media" data-stage="final">
           <img src="https://framerusercontent.com/images/eZUrAFDM8XaKJJ092P5ynxXGZk.webp" alt="Preview of the reconstructed Panch Rathas scene" loading="lazy">
@@ -673,7 +789,7 @@ header.top{border-bottom:0}
         <div class="scan-process-copy">
           <div class="scan-controls" id="scan-process-controls" role="group" aria-label="Reconstruction stages">
             <button type="button" data-scan-stage="capture" aria-pressed="false">Capture</button>
-            <button type="button" data-scan-stage="reconstruction" aria-pressed="false">Process</button>
+            <button type="button" data-scan-stage="reconstruction" aria-pressed="false">Reconstruction</button>
             <button type="button" data-scan-stage="final" aria-pressed="true">Final scan</button>
           </div>
           <div aria-live="polite">
@@ -682,38 +798,65 @@ header.top{border-bottom:0}
           </div>
           <span class="scan-kicker">My contribution</span>
           <p>Multi-camera capture and virtual walkthrough tests.</p>
+          <span class="scan-kicker">Capture decision</span>
+          <p class="scan-placeholder">Placeholder: one capture or processing decision, from Sharan’s notes</p>
+          <span class="scan-kicker">Team</span>
+          <p class="scan-placeholder">Placeholder: capture and processing credits, once approved</p>
         </div>
       </div>
     </section>
     <section class="scan-subsection" aria-labelledby="scan-studies-title">
       <div class="scan-section-head"><h2 id="scan-studies-title">Selected studies</h2></div>
       <div class="scan-studies">
-        <article class="scan-study">
-          <div class="scan-study-media"><img src="https://framerusercontent.com/images/JTzpRzh8vQgVkZvDlcuwacF0o4.webp" alt="Statue 01 scan preview" loading="lazy"></div>
+        <article class="scan-study" aria-labelledby="scan-statue-title">
+          <div class="scan-study-media scan-drag" id="scan-statue-media" data-missing="false">
+            <img id="scan-statue-image" src="https://framerusercontent.com/images/JTzpRzh8vQgVkZvDlcuwacF0o4.webp?scale-down-to=1024" alt="Statue 01 seen from the front" loading="lazy" draggable="false">
+            <span class="scan-media-note" id="scan-statue-note" hidden></span>
+          </div>
           <div class="scan-study-copy">
-            <p class="scan-kicker">Statues</p><h3>Statue 01</h3>
-            <p>Orbit the statue to inspect its silhouette and surface.</p>
-            <button class="textlink" type="button" data-open-scan="7e475a31">Inspect in 3D ↗</button>
+            <h3 id="scan-statue-title">Statue 01</h3>
+            <div class="scan-controls" id="scan-statue-controls" role="group" aria-label="Choose a view of Statue 01">
+              <button type="button" data-angle="front" aria-pressed="true">Front</button>
+              <button type="button" data-angle="profile" aria-pressed="false">Profile</button>
+              <button type="button" data-angle="back" aria-pressed="false">Back</button>
+            </div>
+            <p id="scan-statue-caption" aria-live="polite">Front view from the published scan preview.</p>
+            <p class="scan-hint">Drag the image sideways or use the buttons to change the view, then open the scan to turn the statue freely.</p>
+            <button class="textlink" type="button" data-open-scan="statue-01">Turn the statue in 3D</button>
           </div>
         </article>
-        <article class="scan-study">
-          <div class="scan-study-media">
-            <img id="scan-market-image" src="https://framerusercontent.com/images/DykVwLgVDk4kNUI4fxjrtTeMD0I.jpeg" alt="Chennai Market Street in the morning" loading="lazy">
-            <div class="scan-controls" id="scan-market-controls" role="group" aria-label="Choose a market capture">
-              <button type="button" data-market-scan="b768a390" aria-pressed="true">Morning</button>
-              <button type="button" data-market-scan="f8faefe3" aria-pressed="false">Evening</button>
-            </div>
+        <article class="scan-study" aria-labelledby="scan-market-title">
+          <div class="scan-study-media scan-market" id="scan-market-media" data-state="morning">
+            <figure><img src="https://framerusercontent.com/images/DykVwLgVDk4kNUI4fxjrtTeMD0I.jpeg?scale-down-to=1024" alt="Chennai Market Street in the morning" loading="lazy"><figcaption>Morning</figcaption></figure>
+            <figure><img src="https://framerusercontent.com/images/iSC252V9yN0wc3uPNt2VWAw7k.jpeg?scale-down-to=1024" alt="Chennai Market Street in the evening" loading="lazy"><figcaption>Evening</figcaption></figure>
           </div>
           <div class="scan-study-copy">
-            <p class="scan-kicker">Anbu Street, Chennai</p><h3>Chennai Market Street</h3>
-            <p>Revisit the same street at two different hours.</p>
-            <button class="textlink" id="scan-market-open" type="button" data-open-scan="b768a390">Explore morning scan ↗</button>
+            <h3 id="scan-market-title">Chennai Market Street</h3>
+            <p class="scan-place">Anbu Street, Chennai</p>
+            <div class="scan-controls" id="scan-market-controls" role="group" aria-label="Choose a time of day">
+              <button type="button" data-market-state="morning" aria-pressed="true">Morning</button>
+              <button type="button" data-market-state="evening" aria-pressed="false">Evening</button>
+              <button type="button" data-market-state="both" aria-pressed="false">Side by side</button>
+            </div>
+            <p id="scan-market-caption" aria-live="polite">The street in the morning.</p>
+            <button class="textlink" id="scan-market-open" type="button" data-open-scan="chennai-market-street-morning">Explore the morning scan</button>
+          </div>
+        </article>
+        <article class="scan-study" aria-labelledby="scan-house-title">
+          <div class="scan-study-media">
+            <img src="https://framerusercontent.com/images/uvSbvpQpF48ifrOzRuxqw3cKo.jpeg?scale-down-to=1024" alt="Scan preview of the traditional two-storey house" loading="lazy">
+          </div>
+          <div class="scan-study-copy">
+            <h3 id="scan-house-title">Traditional Two-Storey House</h3>
+            <p class="scan-place">Karnataka, India</p>
+            <p>Explore the building from ground level and look up at the upper storey.</p>
+            <button class="textlink" type="button" data-open-scan="traditional-two-storey-house">Explore the house in 3D</button>
           </div>
         </article>
       </div>
     </section>
-    <section class="scan-subsection" aria-labelledby="scan-browse-title">
-    <div class="scan-section-head"><h2 id="scan-browse-title">Browse all scans</h2></div>
+    <section class="scan-subsection" id="scan-browse" aria-labelledby="scan-browse-title">
+    <div class="scan-section-head"><h2 id="scan-browse-title" tabindex="-1">Browse all scans</h2><p>Each scan opens in its 3D viewer and has its own link.</p></div>
     <div class="filters" id="scan-filters" role="group" aria-label="Filter scans by collection">
       <button type="button" data-collection="all" aria-pressed="true">All</button>
       <button type="button" data-collection="statues" aria-pressed="false">Statues</button>
@@ -1521,61 +1664,112 @@ contactSheet(pvButtons,$('#pv-img'),pvButtons.map(b=>{const label=$('img',b).alt
   renderSelection();
 })();
 
-/* Qube Studios' published scans. SuperSplat scene IDs are eight characters. */
+/* Qube Studios' published scans.
+   Each record follows the Scan Library data contract so it can move to Astro and Sanity unchanged:
+   slug, title, location (place names only), label (short descriptor when no place is known),
+   method (only when verified), collection, credits, role (Sharan's part, only when verified),
+   poster {file, alt}, viewer {provider, id}. Featured records can add heroClip, chapters,
+   process stages, angles and a comparison partner. A null value means the material or note
+   has not been collected or confirmed yet. */
+const PANCH_RATHAS={
+  slug: "panch-rathas", title: "Panch Rathas", location: "Mahabalipuram, Tamil Nadu", label: null,
+  method: "gaussian-splatting", collection: "temple",
+  credits: [], // capture and processing credits still to be confirmed
+  role: "Multi-camera capture and virtual walkthrough tests.",
+  poster: {file: "eZUrAFDM8XaKJJ092P5ynxXGZk.webp", alt: "Panch Rathas scan preview"},
+  viewer: {provider: "supersplat", id: "1327727d"},
+  heroClip: {src: "assets/scans/panch-rathas-flythrough.mp4", poster: "assets/scans/panch-rathas-poster.webp", width: 1280, height: 720, fps: 24},
+  chapters: [
+    {key: "courtyard", label: "Courtyard", src: "assets/scans/panch-rathas-poster.webp",
+      alt: "The Panch Rathas monuments across a sandy courtyard",
+      caption: "The wide view shows how the rock-cut monuments sit together across the sandy courtyard."},
+    {key: "approach", label: "Approach", src: "assets/scans/panch-rathas-approach.webp",
+      alt: "Carved rooflines and freestanding sculptures seen from behind a boulder in the courtyard",
+      caption: "Look past the boulders to the carved rooflines and the freestanding sculptures in the courtyard."},
+    {key: "carving", label: "Carving detail", src: "assets/scans/panch-rathas-carving.webp",
+      alt: "Close side view of the stone elephant, showing its ear, trunk and textured surface",
+      caption: "From the side, the elephant’s ear, curled trunk and weathered stone come into view.",
+      captionConfirmed: false}
+  ],
+  process: {
+    capture: {title: "Photographs on location", media: null, credit: null,
+      description: "Overlapping views record the monuments from different positions for reconstruction.",
+      placeholder: "Placeholder: original overlapping capture frames to be added"},
+    reconstruction: {title: "Reconstructing the scene", media: null, credit: null,
+      description: "The captured views are aligned and used to build the Gaussian splat for the walkthrough.",
+      placeholder: "Placeholder: reconstruction or alignment screenshot to be added"},
+    final: {title: "The finished scene", media: null, credit: null,
+      description: "The Gaussian splat lets you move around the monuments and see the carvings from different viewpoints.",
+      placeholder: null}
+  },
+  captureDecision: null
+};
 const scans=[
-  ["1327727d", "Mahabalipuram – Panch Rathas", "temple", "eZUrAFDM8XaKJJ092P5ynxXGZk.webp", "Mahabalipuram, Tamil Nadu"],
-  ["10fa633f0718494382dbba6e72f1e179", "Devi", "temple", "CrVaxxAqObcoO9EqxRTLaTlcNZI.jpeg", ""],
-  ["4dc7323966db467088214deae5ef21e4", "Shiva Linga", "temple", "QG1kq45OyAYrCXZWoCFXMphV8.jpeg", ""],
-  ["7e475a31", "Statue 01", "statues", "JTzpRzh8vQgVkZvDlcuwacF0o4.webp", ""],
-  ["f8982a42", "Statue 02", "statues", "rGx2LoBAQXrcE9l7BozQcvkmI.webp", ""],
-  ["dbdf56cb", "Statue 03", "statues", "G6g1BY44oyX4u2KCKoWWf8KO00.webp", ""],
-  ["f6e241f3", "Statue 04", "statues", "MjOSedVcDGWSl7zHtkX5BRJQlc.webp", ""],
-  ["cd9c76a0", "Statue 05", "statues", "x6ZI1frhegmCGtQ2aYKAnQ5nEJA.webp", ""],
-  ["da290a27", "Statue 06", "statues", "I8Omf1MBaXdMQmwcEEmvHDSS0qw.webp", ""],
-  ["d4f378df", "Statue 07", "statues", "GpEpv7JGi1zpgkbYFwqwl8vODg.webp", ""],
-  ["931ad0cc", "Statue 08", "statues", "oqR7gouzFDSyuY4BsobMfDZkvv0.webp", ""],
-  ["e5e40a36", "Statue 09", "statues", "1J1GdY4eVBCuaTtCTPVqMsZ9OQU.webp", ""],
-  ["eca5d491", "Statue 10", "statues", "zu4K8EZQtyIwU05lulu8SyZt2uE.webp", ""],
-  ["7f4a28e2", "Rk Mutt", "houses", "wbUu6w8wUWMXWaY1r0FmfPJHTo.jpeg", "Chennai, India"],
-  ["595978f1", "Traditional Two-Storey House", "houses", "uvSbvpQpF48ifrOzRuxqw3cKo.jpeg", "Karnataka, India"],
-  ["a3f7b822", "Tiled-Roof Courtyard", "houses", "krIEchBAk9hQ7tVuOH5gnE5zSM.jpeg", "Ayurveda retreat"],
-  ["9e231953", "Brick Cottage Courtyard", "houses", "WaA9MMaWOwEqqNHDWJPZydYlEXc.jpeg", "Ayurveda retreat"],
-  ["f4d4c84d", "Open Brick Pavilion", "houses", "zla5aiJcgVXJgWwKjR68ydd55c.jpeg", "Ayurveda retreat"],
-  ["55b31929", "Shaded Outdoor Seating", "houses", "W1N3rX3PJVOsHo6Rupi9KYCqM6U.jpeg", "Outdoor dining"],
-  ["39db5950", "Tiled-Roof House", "houses", "mb82DyBp9SDY2PLYxiM046yt8g.jpeg", "Kerala, India"],
-  ["991db497", "Brick House Entrance", "houses", "64cZ1Ek6j59evkbi24tR7hOkK5w.jpeg", "Ayurveda retreat"],
-  ["4be1afa1", "Brick House Interior", "houses", "vhowmFyfBEvoYV6xJVRjMzUSfg.jpeg", "Muttukadu, Chennai"],
-  ["14097cb7", "Tea Factory", "houses", "g96vCqSR405MFpHsdPO8Ge7sTo.jpeg", "Tea estate"],
-  ["2ad48c36", "Balcony Courtyard", "houses", "wyEnRG93teXBdDJ5bn1mRn57vA.jpeg", "Courtyard"],
-  ["c971a182", "Garden Cottage", "houses", "JJKnsOOVO9vSEutTs6O406n0lI.jpeg", "Residence"],
-  ["61beaa32", "Living Room Interior", "houses", "CXOAi1g0VE4bwEAtPEiYl5vY.jpeg", "Residence"],
-  ["3f889539", "Shaded House Courtyard", "houses", "VPMTdy472bHTUKEBEWHTqolj4As.jpeg", "Residence"],
-  ["481be1da", "Traditional Village Street", "streets", "PDm9ffmFpbISvNpiR0jURt11tCk.jpeg", "Courtyard"],
-  ["0abe4223", "Roadside Bus Shelter", "streets", "T9t0YEFWImbJcgGGb977yIrjA.jpeg", "Street"],
-  ["c123838a", "Tea Garden Path", "streets", "dW2JLIP0OJNFJ4EJR9wrArzlTaY.jpeg", "Tea estate"],
-  ["73c095bb", "Chennai Street", "streets", "PZqv9Ta9DVrXqJWXjfsM666qusE.jpeg", "Vadapalani, Chennai"],
-  ["f8faefe3", "Chennai Market Street - Evening", "streets", "iSC252V9yN0wc3uPNt2VWAw7k.jpeg", "Anbu Street"],
-  ["b768a390", "Chennai Market Street - Morning", "streets", "DykVwLgVDk4kNUI4fxjrtTeMD0I.jpeg", "Anbu Street"],
-  ["951f9655", "Rocky Lake Overlook", "streets", "Smrus75XP2Xn2O5SjwqDbOSNio.jpeg", "Pallavaram, Chennai"],
-  ["978ff028", "Karl Schmidt Memorial", "streets", "UNygguQmQKYnl2qaKdkSBHjY0Q.jpeg", "Besant Nagar, Chennai"],
-  ["0bbeff5a", "Food Truck", "objects", "5Y6434hzoejiDQcpz2lgmLCxsis.png", "Vehicle"],
-  ["8f597d62", "Off-Road Vehicle", "objects", "tWaXqF0PRWS4B9XHa1xNG35Lujs.jpeg", "Vehicle"],
-  ["a4677132", "Off-Road Vehicle – Close-up", "objects", "xIXFbLsDy6bLb83LWA49jJK8M.jpeg", "Vehicle"],
-  ["d38dda21", "Off-Road Vehicle – Ground View", "objects", "c8YjZ1j42gSm7GnmovQ4SVk1Ebw.jpeg", "Vehicle"]
+  PANCH_RATHAS,
+  {slug: "devi", title: "Devi", location: null, label: null, method: null, collection: "temple", credits: [], role: null, poster: {file: "CrVaxxAqObcoO9EqxRTLaTlcNZI.jpeg", alt: "Devi scan preview"}, viewer: {provider: "sketchfab", id: "10fa633f0718494382dbba6e72f1e179"}},
+  {slug: "shiva-linga", title: "Shiva Linga", location: null, label: null, method: null, collection: "temple", credits: [], role: null, poster: {file: "QG1kq45OyAYrCXZWoCFXMphV8.jpeg", alt: "Shiva Linga scan preview"}, viewer: {provider: "sketchfab", id: "4dc7323966db467088214deae5ef21e4"}},
+  {slug: "statue-01", title: "Statue 01", location: null, label: null, method: null, collection: "statues", credits: [], role: null, poster: {file: "JTzpRzh8vQgVkZvDlcuwacF0o4.webp", alt: "Statue 01 scan preview"}, viewer: {provider: "supersplat", id: "7e475a31"},
+    angles: [
+      {key: "front", label: "Front", src: null, fromPoster: true, alt: "Statue 01 seen from the front", caption: "Front view from the published scan preview."},
+      {key: "profile", label: "Profile", src: null, alt: "", caption: null},
+      {key: "back", label: "Back", src: null, alt: "", caption: null}
+    ],
+    hasMesh: null},
+  {slug: "statue-02", title: "Statue 02", location: null, label: null, method: null, collection: "statues", credits: [], role: null, poster: {file: "rGx2LoBAQXrcE9l7BozQcvkmI.webp", alt: "Statue 02 scan preview"}, viewer: {provider: "supersplat", id: "f8982a42"}},
+  {slug: "statue-03", title: "Statue 03", location: null, label: null, method: null, collection: "statues", credits: [], role: null, poster: {file: "G6g1BY44oyX4u2KCKoWWf8KO00.webp", alt: "Statue 03 scan preview"}, viewer: {provider: "supersplat", id: "dbdf56cb"}},
+  {slug: "statue-04", title: "Statue 04", location: null, label: null, method: null, collection: "statues", credits: [], role: null, poster: {file: "MjOSedVcDGWSl7zHtkX5BRJQlc.webp", alt: "Statue 04 scan preview"}, viewer: {provider: "supersplat", id: "f6e241f3"}},
+  {slug: "statue-05", title: "Statue 05", location: null, label: null, method: null, collection: "statues", credits: [], role: null, poster: {file: "x6ZI1frhegmCGtQ2aYKAnQ5nEJA.webp", alt: "Statue 05 scan preview"}, viewer: {provider: "supersplat", id: "cd9c76a0"}},
+  {slug: "statue-06", title: "Statue 06", location: null, label: null, method: null, collection: "statues", credits: [], role: null, poster: {file: "I8Omf1MBaXdMQmwcEEmvHDSS0qw.webp", alt: "Statue 06 scan preview"}, viewer: {provider: "supersplat", id: "da290a27"}},
+  {slug: "statue-07", title: "Statue 07", location: null, label: null, method: null, collection: "statues", credits: [], role: null, poster: {file: "GpEpv7JGi1zpgkbYFwqwl8vODg.webp", alt: "Statue 07 scan preview"}, viewer: {provider: "supersplat", id: "d4f378df"}},
+  {slug: "statue-08", title: "Statue 08", location: null, label: null, method: null, collection: "statues", credits: [], role: null, poster: {file: "oqR7gouzFDSyuY4BsobMfDZkvv0.webp", alt: "Statue 08 scan preview"}, viewer: {provider: "supersplat", id: "931ad0cc"}},
+  {slug: "statue-09", title: "Statue 09", location: null, label: null, method: null, collection: "statues", credits: [], role: null, poster: {file: "1J1GdY4eVBCuaTtCTPVqMsZ9OQU.webp", alt: "Statue 09 scan preview"}, viewer: {provider: "supersplat", id: "e5e40a36"}},
+  {slug: "statue-10", title: "Statue 10", location: null, label: null, method: null, collection: "statues", credits: [], role: null, poster: {file: "zu4K8EZQtyIwU05lulu8SyZt2uE.webp", alt: "Statue 10 scan preview"}, viewer: {provider: "supersplat", id: "eca5d491"}},
+  {slug: "rk-mutt", title: "Rk Mutt", location: "Chennai, India", label: null, method: null, collection: "houses", credits: [], role: null, poster: {file: "wbUu6w8wUWMXWaY1r0FmfPJHTo.jpeg", alt: "Rk Mutt scan preview"}, viewer: {provider: "supersplat", id: "7f4a28e2"}},
+  {slug: "traditional-two-storey-house", title: "Traditional Two-Storey House", location: "Karnataka, India", label: null, method: null, collection: "houses", credits: [], role: null, poster: {file: "uvSbvpQpF48ifrOzRuxqw3cKo.jpeg", alt: "Traditional Two-Storey House scan preview"}, viewer: {provider: "supersplat", id: "595978f1"}},
+  {slug: "tiled-roof-courtyard", title: "Tiled-Roof Courtyard", location: null, label: "Ayurveda retreat", method: null, collection: "houses", credits: [], role: null, poster: {file: "krIEchBAk9hQ7tVuOH5gnE5zSM.jpeg", alt: "Tiled-Roof Courtyard scan preview"}, viewer: {provider: "supersplat", id: "a3f7b822"}},
+  {slug: "brick-cottage-courtyard", title: "Brick Cottage Courtyard", location: null, label: "Ayurveda retreat", method: null, collection: "houses", credits: [], role: null, poster: {file: "WaA9MMaWOwEqqNHDWJPZydYlEXc.jpeg", alt: "Brick Cottage Courtyard scan preview"}, viewer: {provider: "supersplat", id: "9e231953"}},
+  {slug: "open-brick-pavilion", title: "Open Brick Pavilion", location: null, label: "Ayurveda retreat", method: null, collection: "houses", credits: [], role: null, poster: {file: "zla5aiJcgVXJgWwKjR68ydd55c.jpeg", alt: "Open Brick Pavilion scan preview"}, viewer: {provider: "supersplat", id: "f4d4c84d"}},
+  {slug: "shaded-outdoor-seating", title: "Shaded Outdoor Seating", location: null, label: "Outdoor dining", method: null, collection: "houses", credits: [], role: null, poster: {file: "W1N3rX3PJVOsHo6Rupi9KYCqM6U.jpeg", alt: "Shaded Outdoor Seating scan preview"}, viewer: {provider: "supersplat", id: "55b31929"}},
+  {slug: "tiled-roof-house", title: "Tiled-Roof House", location: "Kerala, India", label: null, method: null, collection: "houses", credits: [], role: null, poster: {file: "mb82DyBp9SDY2PLYxiM046yt8g.jpeg", alt: "Tiled-Roof House scan preview"}, viewer: {provider: "supersplat", id: "39db5950"}},
+  {slug: "brick-house-entrance", title: "Brick House Entrance", location: null, label: "Ayurveda retreat", method: null, collection: "houses", credits: [], role: null, poster: {file: "64cZ1Ek6j59evkbi24tR7hOkK5w.jpeg", alt: "Brick House Entrance scan preview"}, viewer: {provider: "supersplat", id: "991db497"}},
+  {slug: "brick-house-interior", title: "Brick House Interior", location: "Muttukadu, Chennai", label: null, method: null, collection: "houses", credits: [], role: null, poster: {file: "vhowmFyfBEvoYV6xJVRjMzUSfg.jpeg", alt: "Brick House Interior scan preview"}, viewer: {provider: "supersplat", id: "4be1afa1"}},
+  {slug: "tea-factory", title: "Tea Factory", location: null, label: "Tea estate", method: null, collection: "houses", credits: [], role: null, poster: {file: "g96vCqSR405MFpHsdPO8Ge7sTo.jpeg", alt: "Tea Factory scan preview"}, viewer: {provider: "supersplat", id: "14097cb7"}},
+  {slug: "balcony-courtyard", title: "Balcony Courtyard", location: null, label: "Courtyard", method: null, collection: "houses", credits: [], role: null, poster: {file: "wyEnRG93teXBdDJ5bn1mRn57vA.jpeg", alt: "Balcony Courtyard scan preview"}, viewer: {provider: "supersplat", id: "2ad48c36"}},
+  {slug: "garden-cottage", title: "Garden Cottage", location: null, label: "Residence", method: null, collection: "houses", credits: [], role: null, poster: {file: "JJKnsOOVO9vSEutTs6O406n0lI.jpeg", alt: "Garden Cottage scan preview"}, viewer: {provider: "supersplat", id: "c971a182"}},
+  {slug: "living-room-interior", title: "Living Room Interior", location: null, label: "Residence", method: null, collection: "houses", credits: [], role: null, poster: {file: "CXOAi1g0VE4bwEAtPEiYl5vY.jpeg", alt: "Living Room Interior scan preview"}, viewer: {provider: "supersplat", id: "61beaa32"}},
+  {slug: "shaded-house-courtyard", title: "Shaded House Courtyard", location: null, label: "Residence", method: null, collection: "houses", credits: [], role: null, poster: {file: "VPMTdy472bHTUKEBEWHTqolj4As.jpeg", alt: "Shaded House Courtyard scan preview"}, viewer: {provider: "supersplat", id: "3f889539"}},
+  {slug: "traditional-village-street", title: "Traditional Village Street", location: null, label: "Courtyard", method: null, collection: "streets", credits: [], role: null, poster: {file: "PDm9ffmFpbISvNpiR0jURt11tCk.jpeg", alt: "Traditional Village Street scan preview"}, viewer: {provider: "supersplat", id: "481be1da"}},
+  {slug: "roadside-bus-shelter", title: "Roadside Bus Shelter", location: null, label: "Street", method: null, collection: "streets", credits: [], role: null, poster: {file: "T9t0YEFWImbJcgGGb977yIrjA.jpeg", alt: "Roadside Bus Shelter scan preview"}, viewer: {provider: "supersplat", id: "0abe4223"}},
+  {slug: "tea-garden-path", title: "Tea Garden Path", location: null, label: "Tea estate", method: null, collection: "streets", credits: [], role: null, poster: {file: "dW2JLIP0OJNFJ4EJR9wrArzlTaY.jpeg", alt: "Tea Garden Path scan preview"}, viewer: {provider: "supersplat", id: "c123838a"}},
+  {slug: "chennai-street", title: "Chennai Street", location: "Vadapalani, Chennai", label: null, method: null, collection: "streets", credits: [], role: null, poster: {file: "PZqv9Ta9DVrXqJWXjfsM666qusE.jpeg", alt: "Chennai Street scan preview"}, viewer: {provider: "supersplat", id: "73c095bb"}},
+  {slug: "chennai-market-street-evening", title: "Chennai Market Street - Evening", location: "Anbu Street, Chennai", label: null, method: null, collection: "streets", credits: [], role: null, poster: {file: "iSC252V9yN0wc3uPNt2VWAw7k.jpeg", alt: "Chennai Market Street - Evening scan preview"}, viewer: {provider: "supersplat", id: "f8faefe3"},
+    comparison: {partner: "chennai-market-street-morning", registered: false}},
+  {slug: "chennai-market-street-morning", title: "Chennai Market Street - Morning", location: "Anbu Street, Chennai", label: null, method: null, collection: "streets", credits: [], role: null, poster: {file: "DykVwLgVDk4kNUI4fxjrtTeMD0I.jpeg", alt: "Chennai Market Street - Morning scan preview"}, viewer: {provider: "supersplat", id: "b768a390"},
+    comparison: {partner: "chennai-market-street-evening", registered: false}},
+  {slug: "rocky-lake-overlook", title: "Rocky Lake Overlook", location: "Pallavaram, Chennai", label: null, method: null, collection: "streets", credits: [], role: null, poster: {file: "Smrus75XP2Xn2O5SjwqDbOSNio.jpeg", alt: "Rocky Lake Overlook scan preview"}, viewer: {provider: "supersplat", id: "951f9655"}},
+  {slug: "karl-schmidt-memorial", title: "Karl Schmidt Memorial", location: "Besant Nagar, Chennai", label: null, method: null, collection: "streets", credits: [], role: null, poster: {file: "UNygguQmQKYnl2qaKdkSBHjY0Q.jpeg", alt: "Karl Schmidt Memorial scan preview"}, viewer: {provider: "supersplat", id: "978ff028"}},
+  {slug: "food-truck", title: "Food Truck", location: null, label: "Vehicle", method: null, collection: "objects", credits: [], role: null, poster: {file: "5Y6434hzoejiDQcpz2lgmLCxsis.png", alt: "Food Truck scan preview"}, viewer: {provider: "supersplat", id: "0bbeff5a"}},
+  {slug: "off-road-vehicle", title: "Off-Road Vehicle", location: null, label: "Vehicle", method: null, collection: "objects", credits: [], role: null, poster: {file: "tWaXqF0PRWS4B9XHa1xNG35Lujs.jpeg", alt: "Off-Road Vehicle scan preview"}, viewer: {provider: "supersplat", id: "8f597d62"}},
+  {slug: "off-road-vehicle-close-up", title: "Off-Road Vehicle – Close-up", location: null, label: "Vehicle", method: null, collection: "objects", credits: [], role: null, poster: {file: "xIXFbLsDy6bLb83LWA49jJK8M.jpeg", alt: "Off-Road Vehicle – Close-up scan preview"}, viewer: {provider: "supersplat", id: "a4677132"}},
+  {slug: "off-road-vehicle-ground-view", title: "Off-Road Vehicle – Ground View", location: null, label: "Vehicle", method: null, collection: "objects", credits: [], role: null, poster: {file: "c8YjZ1j42gSm7GnmovQ4SVk1Ebw.jpeg", alt: "Off-Road Vehicle – Ground View scan preview"}, viewer: {provider: "supersplat", id: "d38dda21"}}
 ];
+const scanBySlug=new Map(scans.map(scan=>[scan.slug,scan]));
 const scanViewer=$('#scan-viewer'),scanStage=$('#scan-stage'),scanGrid=$('#scan-grid');
 const scanFilters=$$('#scan-filters button');
 const scanPoster=(file,size)=>`https://framerusercontent.com/images/${file}?scale-down-to=${size}`;
+const scanProviders={
+  supersplat:{name:'SuperSplat',embed:id=>`https://superspl.at/s?id=${id}`,page:id=>`https://superspl.at/s?id=${id}`},
+  sketchfab:{name:'Sketchfab',embed:id=>`https://sketchfab.com/models/${id}/embed`,page:id=>`https://sketchfab.com/models/${id}`}
+};
+const scanEscape=text=>String(text).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function renderScans(collection){
-  const visible=scans.filter(scan=>collection==='all'||scan[2]===collection);
-  scanGrid.innerHTML=visible.map(([id,title,,poster,place])=>{
-    const onSuperSplat=id.length===8;
-    const cardContent=`
-      <img src="${scanPoster(poster,512)}" width="512" height="512" loading="lazy" alt="">
-      <span class="scan-card-copy"><span>${title}${place?`<small>${place}</small>`:''}${onSuperSplat?'':'<small>Open on Sketchfab</small>'}</span><span aria-hidden="true">↗</span></span>`;
-    return onSuperSplat
-      ? `<button type="button" class="scan-card" data-open-scan="${id}">${cardContent}</button>`
-      : `<a class="scan-card" href="https://sketchfab.com/models/${id}/embed" target="_blank" rel="noopener">${cardContent}</a>`;
+  const visible=scans.filter(scan=>collection==='all'||scan.collection===collection);
+  scanGrid.innerHTML=visible.map(scan=>{
+    const place=scan.location||scan.label;
+    const provider=scanProviders[scan.viewer.provider].name;
+    return `<a class="scan-card" href="#/scan-library/${scan.slug}" data-open-scan="${scan.slug}">
+      <img src="${scanPoster(scan.poster.file,512)}" width="512" height="512" loading="lazy" alt="">
+      <span class="scan-card-copy"><span>${scanEscape(scan.title)}${place?`<small>${scanEscape(place)}</small>`:''}<small>Opens in ${provider}</small></span></span></a>`;
   }).join('');
   scanFilters.forEach(button=>button.setAttribute('aria-pressed',button.dataset.collection===collection));
   $('#scan-count').textContent=`${visible.length} ${visible.length===1?'scan':'scans'}`;
@@ -1589,18 +1783,29 @@ function scanChoices(group,change){
     choices.forEach(button=>button.setAttribute('aria-pressed',String(button===choice)));
     change(choice);
   }));
+  return choice=>choice.click();
 }
+scanChoices($('#scan-viewpoint-options'),button=>{
+  const {src,alt,caption}=PANCH_RATHAS.chapters.find(chapter=>chapter.key===button.dataset.viewpoint);
+  const image=$('#scan-viewpoint-image');
+  image.src=src;
+  image.alt=alt;
+  $('#scan-viewpoint-caption').textContent=caption;
+});
+
+/* Hero flythrough: plays once and silently, never under reduced motion until asked. */
 const scanFlythrough=$('#scan-flythrough'),scanPlayback=$('#scan-playback');
 const scanReducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function playScanFlythrough(){
-  if(!scanFlythrough.hasAttribute('src'))scanFlythrough.src='assets/scans/panch-rathas-flythrough.mp4';
-  scanFlythrough.play().catch(()=>{});
+  if(!scanFlythrough.hasAttribute('src'))scanFlythrough.src=PANCH_RATHAS.heroClip.src;
+  scanFlythrough.play().catch(updateScanPlayback);
 }
 function updateScanPlayback(){
   scanPlayback.textContent=scanFlythrough.ended?'Replay flythrough':scanFlythrough.paused?'Play flythrough':'Pause flythrough';
 }
 for(const event of ['play','pause','ended'])scanFlythrough.addEventListener(event,updateScanPlayback);
 scanFlythrough.addEventListener('error',()=>{
+  if(!scanFlythrough.hasAttribute('src'))return;
   scanFlythrough.removeAttribute('src');
   scanFlythrough.load();
   scanPlayback.hidden=true;
@@ -1612,66 +1817,123 @@ scanPlayback.addEventListener('click',()=>{
 scanReducedMotion.addEventListener('change',event=>{
   if(event.matches)scanFlythrough.pause();
 });
-$('#scan-process-jump').addEventListener('click',()=>{
-  $('#scan-process').scrollIntoView({block:'start'});
-  $('#scan-process-title').focus({preventScroll:true});
+function scanJump(section,heading){
+  section.scrollIntoView({block:'start'});
+  heading.focus({preventScroll:true});
+}
+$('#scan-process-jump').addEventListener('click',()=>scanJump($('#scan-process'),$('#scan-process-title')));
+$('#scan-browse-shortcut').addEventListener('click',event=>{
+  if(location.hash!=='#/scan-library/browse')return;
+  event.preventDefault();
+  scanJump($('#scan-browse'),$('#scan-browse-title'));
 });
-const scanProcessStages={
-  capture:{
-    title:'Photographs on location',
-    description:'Overlapping views record the monuments from different positions for reconstruction.',
-    note:'Source photographs pending'
-  },
-  reconstruction:{
-    title:'Reconstructing the scene',
-    description:'The captured views are aligned and used to build the Gaussian splat for the walkthrough.',
-    note:'Reconstruction preview pending'
-  },
-  final:{
-    title:'The finished scene',
-    description:'The Gaussian splat lets you move around the monuments and see the carvings from different viewpoints.',
-    note:''
-  }
-};
+
+/* Process study */
 scanChoices($('#scan-process-controls'),button=>{
   const stage=button.dataset.scanStage;
-  const {title,description,note}=scanProcessStages[stage];
+  const {title,description,placeholder}=PANCH_RATHAS.process[stage];
   const media=$('#scan-process-media'),caption=$('#scan-process-note');
   media.dataset.stage=stage;
-  $('img',media).alt=note?'':'Preview of the reconstructed Panch Rathas scene';
-  caption.textContent=note;
-  caption.hidden=!note;
+  $('img',media).alt=placeholder?'':'Preview of the reconstructed Panch Rathas scene';
+  caption.textContent=placeholder||'';
+  caption.hidden=!placeholder;
   $('#scan-stage-heading').textContent=title;
   $('#scan-stage-description').textContent=description;
 });
+
+/* Statue 01: Front, Profile and Back buttons, plus a horizontal drag on the preview. */
+(()=>{
+  const statue=scanBySlug.get('statue-01');
+  const media=$('#scan-statue-media'),image=$('#scan-statue-image'),note=$('#scan-statue-note'),caption=$('#scan-statue-caption');
+  const buttons=$$('#scan-statue-controls button');
+  const choose=scanChoices($('#scan-statue-controls'),button=>{
+    const angle=statue.angles.find(item=>item.key===button.dataset.angle);
+    const src=angle.src||(angle.fromPoster?scanPoster(statue.poster.file,1024):null);
+    media.dataset.missing=String(!src);
+    if(src){image.src=src;image.alt=angle.alt}
+    else image.alt='';
+    note.hidden=!!src;
+    note.textContent=src?'':`Placeholder: ${angle.label.toLowerCase()} view to be rendered from the scan`;
+    caption.textContent=angle.caption||`${angle.label} view not yet available. Open the scan in 3D to turn the statue freely.`;
+  });
+  let start=null;
+  media.addEventListener('pointerdown',event=>{if(event.isPrimary)start={x:event.clientX,id:event.pointerId}});
+  media.addEventListener('pointerup',event=>{
+    if(!start||event.pointerId!==start.id)return;
+    const dx=event.clientX-start.x;start=null;
+    if(Math.abs(dx)<40)return;
+    const current=buttons.findIndex(button=>button.getAttribute('aria-pressed')==='true');
+    const next=(current+(dx<0?1:-1)+buttons.length)%buttons.length;
+    choose(buttons[next]);
+  });
+  media.addEventListener('pointercancel',()=>start=null);
+})();
+
+/* Chennai Market Street: morning, evening, or both side by side with labels. */
 scanChoices($('#scan-market-controls'),button=>{
-  const [id,title,,poster]=scans.find(scan=>scan[0]===button.dataset.marketScan);
-  const image=$('#scan-market-image'),open=$('#scan-market-open');
-  image.src=scanPoster(poster,1024);
-  image.alt=title;
-  open.dataset.openScan=id;
-  open.textContent=`Explore ${button.textContent.toLowerCase()} scan ↗`;
+  const state=button.dataset.marketState;
+  const media=$('#scan-market-media'),open=$('#scan-market-open');
+  media.dataset.state=state;
+  const slug=state==='evening'?'chennai-market-street-evening':'chennai-market-street-morning';
+  open.dataset.openScan=slug;
+  open.textContent=state==='evening'?'Explore the evening scan':'Explore the morning scan';
+  $('#scan-market-caption').textContent={
+    morning:'The street in the morning.',
+    evening:'The same street in the evening.',
+    both:'Morning on the left, evening on the right. The two previews are not yet framed to match.'
+  }[state];
 });
+
+/* 3D viewer: loads only on request, one scene at a time, with a shareable URL. */
+let scanOpen=null,scanTimer=0;
+function openScan(scan,opener){
+  const provider=scanProviders[scan.viewer.provider];
+  scanOpen={slug:scan.slug,opener:opener||null};
+  $('#scan-viewer-title').textContent=scan.title;
+  const source=$('#scan-source');
+  source.href=provider.page(scan.viewer.id);
+  source.textContent=`Open on ${provider.name}`;
+  const status=document.createElement('p');
+  status.className='scan-viewer-status';
+  status.setAttribute('role','status');
+  status.textContent=`Loading the 3D scene from ${provider.name}.`;
+  const frame=document.createElement('iframe');
+  frame.title=`${scan.title} in ${provider.name}`;
+  frame.allow='fullscreen; xr-spatial-tracking';
+  frame.allowFullscreen=true;
+  frame.addEventListener('load',()=>{clearTimeout(scanTimer);status.hidden=true});
+  frame.src=provider.embed(scan.viewer.id);
+  clearTimeout(scanTimer);
+  scanTimer=setTimeout(()=>{
+    status.textContent=`The 3D scene has not loaded. Check your connection, or use Open on ${provider.name} above.`;
+  },20000);
+  scanStage.replaceChildren(status,frame);
+  scanFlythrough.pause();
+  if(!scanViewer.open)scanViewer.showModal();
+  document.documentElement.classList.add('lock');
+  if(location.hash!==`#/scan-library/${scan.slug}`)history.replaceState(null,'',`#/scan-library/${scan.slug}`);
+}
 $('#view-scans').addEventListener('click',event=>{
   const trigger=event.target.closest('[data-open-scan]');
   if(!trigger)return;
-  const [id,title]=scans.find(scan=>scan[0]===trigger.dataset.openScan);
-  const url=`https://superspl.at/s?id=${id}`;
-  $('#scan-viewer-title').textContent=title;
-  $('#scan-source').href=url;
-  const frame=document.createElement('iframe');
-  frame.title=`${title} in SuperSplat`;
-  frame.src=url;
-  frame.allowFullscreen=true;
-  scanStage.replaceChildren(frame);
-  scanFlythrough.pause();
-  scanViewer.showModal();
-  document.documentElement.classList.add('lock');
+  const scan=scanBySlug.get(trigger.dataset.openScan);
+  if(!scan)return;
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.button)return;
+  event.preventDefault();
+  openScan(scan,trigger);
 });
 scanViewer.addEventListener('close',()=>{
   if(scanViewer.open)return;
+  clearTimeout(scanTimer);
   scanStage.replaceChildren();
   document.documentElement.classList.remove('lock');
+  const closed=scanOpen;scanOpen=null;
+  if(!closed||location.hash!==`#/scan-library/${closed.slug}`)return;
+  history.replaceState(null,'','#/scan-library');
+  const target=(closed.opener?.isConnected&&!closed.opener.closest('[hidden]')&&closed.opener)
+    ||$$(`[data-open-scan="${closed.slug}"]`,views.scans).find(el=>el.offsetParent)
+    ||$('#scans-title');
+  target.focus({preventScroll:!!closed.opener});
 });
 
 /* views and routing */
@@ -1682,14 +1944,26 @@ const top0=()=>window.scrollTo({top:0,behavior:'instant'});
 function route(){
   let h=location.hash,m;
   if(h==='#main')return;
-  if(h==='#/scan-library'){
-    show('scans');
+  if(h==='#/scan-library'||h.startsWith('#/scan-library/')){
+    const sub=h.slice('#/scan-library/'.length);
+    const prev=show('scans');
     if(!scanGrid.childElementCount)renderScans('all');
-    if(!scanReducedMotion.matches&&!scanFlythrough.hasAttribute('src'))playScanFlythrough();
-    top0();
-    $('#scans-title').focus({preventScroll:true});
     setNav('scans');
     document.title='3D Scan Library | Sharan Ragesh';
+    const scan=scanBySlug.get(sub);
+    if(scan){
+      if(prev!=='scans'){top0();$('#scans-title').focus({preventScroll:true})}
+      openScan(scan,scanOpen?.slug===scan.slug?scanOpen.opener:null);
+      return;
+    }
+    if(scanViewer.open)scanViewer.close();
+    if(sub==='browse'){
+      requestAnimationFrame(()=>scanJump($('#scan-browse'),$('#scan-browse-title')));
+      return;
+    }
+    if(sub)history.replaceState(null,'','#/scan-library');
+    if(!scanReducedMotion.matches&&!scanFlythrough.hasAttribute('src'))playScanFlythrough();
+    if(prev!=='scans'){top0();$('#scans-title').focus({preventScroll:true})}
     return;
   }
   scanFlythrough.pause();
