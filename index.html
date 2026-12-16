@@ -41,22 +41,27 @@ header.top{position:sticky;top:0;z-index:30;background:var(--char);border-bottom
 
 /* hero */
 .hero{padding:56px 0 88px}
-.hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+.hero-grid>div:first-child{padding-top:32px}
 h1{font:500 clamp(40px,5vw,70px)/1.02 var(--display);letter-spacing:-.045em;margin:0 0 24px}
 .lede{color:#c9cacb;font-size:17px;max-width:470px;margin:0}
 .actions.pair .btn{flex:1 1 0;max-width:230px;padding:14px 10px;white-space:nowrap}
+.hero-media{min-width:0}
 .hero-fig{margin:0}
-.hero-fig img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:54% 42%}
-.hero-fig figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:12px;font-size:14px;color:#c4c5c6}
-.hero-controls{display:flex;align-items:center;gap:6px}
-.hero-controls button{min-width:44px;min-height:44px;background:none;border:1px solid var(--line);color:var(--white);cursor:pointer}
-.hero-controls button:hover{border-color:var(--amber);color:var(--amber)}
-.hero-count{font:12px var(--mono);white-space:nowrap;margin:0 4px}
-@media(prefers-reduced-motion:no-preference){
-  .hero-grid>div,.hero-fig{animation:hero-arrive .55s ease-out both}
-  .hero-fig{animation-delay:.08s}
-  @keyframes hero-arrive{from{opacity:0;transform:translateY(12px)}}
-}
+.swap-frame{position:relative;overflow:hidden;background:var(--char2)}
+.swap-frame img{display:block;width:100%;height:auto;object-fit:cover}
+.swap-frame .ghost{position:absolute;inset:0;height:100%;pointer-events:none}
+.hero-fig img{aspect-ratio:3/2;object-position:54% 42%}
+.hero-fig figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+/* contact sheets: amber marks the selection, an off-white ring marks keyboard focus */
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.sheet button{display:block;min-width:0;padding:0 0 4px;background:none;border:0;color:#c4c5c6;text-align:left;cursor:pointer}
+.sheet img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;outline:2px solid transparent;outline-offset:-2px}
+.sheet span{display:block;padding-top:8px;font-size:14px;line-height:1.3}
+.sheet button:hover img{opacity:.86}
+.sheet button[aria-pressed="true"]{color:var(--white)}
+.sheet button[aria-pressed="true"] img{outline-color:var(--amber);opacity:1}
+.sheet button:focus-visible,.pv-grid button:focus-visible{outline:2px solid var(--white);outline-offset:3px}
 
 /* sections */
 .section{padding:96px 0}
@@ -171,9 +176,30 @@ a.vp-img:hover img{opacity:.86}
 
 /* case study */
 .case{padding:36px 0 96px;min-height:80vh}
-.case-top{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start;margin-bottom:72px}
-.case-top p{color:#c9cacb;font-size:17px;max-width:600px}
-.case-top .facts{margin-top:8px}
+.case h1{margin-bottom:10px}
+.case-meta{font:400 clamp(18px,2vw,24px)/1.3 var(--display);letter-spacing:-.01em;color:#d0d1d2;margin:0 0 12px}
+.pv-instr{font-size:16px;color:#c9cacb;margin:0 0 28px}
+.pv{display:grid;grid-template-columns:minmax(0,21fr) minmax(0,20fr);gap:32px;align-items:start}
+.pv-main{margin:0}
+.pv-main img{aspect-ratio:40/21}
+.pv-cap{display:flex;align-items:center;padding-top:12px}
+#pv-label{flex:0 0 8.5em;white-space:nowrap;padding-right:16px;font:500 17px var(--display);letter-spacing:-.01em}
+.pv-id{padding-left:20px;border-left:1px solid #ffffff59;font:14px var(--mono);color:#c4c5c6}
+.pv-h{display:flex;align-items:center;gap:20px;font:500 18px/1 var(--display);letter-spacing:-.01em;margin:0 0 14px}
+.pv-h::after{content:"";flex:1;height:1px;background:#ffffff40}
+.pv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pv-grid button{position:relative;display:block;min-width:0;padding:0;border:0;background:#000;cursor:pointer}
+.pv-grid img{display:block;width:100%;height:auto;aspect-ratio:40/21;object-fit:cover}
+.pv-grid button::after{content:"";position:absolute;inset:0;border:2px solid transparent;pointer-events:none}
+.pv-grid button:hover img{opacity:.86}
+.pv-grid button[aria-pressed="true"]::after{border-color:var(--amber)}
+.pv-grid button[aria-pressed="true"] img{opacity:1}
+.pv-grid button:focus-visible{outline-offset:2px}
+.pv-slate{display:flex;align-items:center;justify-content:center;aspect-ratio:40/21;background:#000;color:var(--white);font:500 15px/1.2 var(--display);text-align:center;padding:4px}
+.pv-link{display:inline-block;margin-top:20px}
+.case-about{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start;margin:64px 0 72px;padding-top:40px;border-top:1px solid var(--line)}
+.case-about p{color:#c9cacb;font-size:17px;max-width:600px;margin:0 0 16px}
+.case-about .facts{margin:0}
 .tablist{display:flex;gap:40px;border-bottom:1px solid var(--line);margin-bottom:40px}
 [role="tab"]{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 0;color:var(--muted);font:500 18px var(--display);letter-spacing:-.01em;cursor:pointer}
 [role="tab"]:hover{color:var(--white)}
@@ -237,15 +263,21 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 #site-nav a{padding:14px 0;font-size:18px;border-bottom:1px solid var(--line)}
 #site-nav a[aria-current]{color:var(--amber);border-color:var(--line)}
 .hero{padding:0 0 64px}
-.hero-grid,.head,.feature,.ai-grid,.about-grid,.case-top,.panel,.seq,.vp-intro,.vp-projects{grid-template-columns:1fr}
-.vp-intro,.case-top{gap:28px}.case-top{margin-bottom:56px}
+.hero-grid,.head,.feature,.ai-grid,.about-grid,.case-about,.panel,.seq,.vp-intro,.vp-projects,.pv{grid-template-columns:1fr}
+.vp-intro,.case-about{gap:28px}.case-about{margin:48px 0 56px;padding-top:32px}
+.pv{gap:24px}.pv-instr{margin-bottom:20px}.case-meta{margin-bottom:8px}
+.pv-grid{gap:4px}.pv-slate{font-size:12px}
+#pv-label{font-size:16px}.pv-id{font-size:13px}
 .vp-lead{margin:0 -18px}.vp-lead img{aspect-ratio:4/3;object-position:58% 70%}.vp-lead figcaption{padding:10px 18px 0}
 .vp-sub{margin-top:56px}
 .vlink{display:flex;width:100%}
-.hero-grid{gap:28px}
-.hero-fig{order:-1;margin:0 -18px}
-.hero-fig img{aspect-ratio:4/3}
-.hero-fig figcaption{padding:10px 18px 0;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.hero-grid{gap:36px}
+.hero-grid>div:first-child{padding-top:0}
+.hero-media{order:-1;margin:0 -18px}
+.hero-fig figcaption,.hero-media .sheet{margin-left:18px;margin-right:18px}
+.hero-fig figcaption{flex-wrap:wrap;gap:4px 12px}
+.hero-media .sheet{gap:10px;margin-top:16px}
+.sheet span{font-size:13.5px}
 .scan-feature{grid-template-columns:1fr;margin-top:48px}
 .scan-feature img{aspect-ratio:16/10;min-height:0;height:auto}
 h1{font-size:clamp(36px,10vw,46px)}
@@ -274,6 +306,88 @@ h1{font-size:clamp(36px,10vw,46px)}
 footer.site .wrap{flex-direction:column}}
 @media(max-width:520px){.card-grid{grid-template-columns:1fr}.brand{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Matched to the homepage contact-sheet and Driving Plates mockups (Dec 2026) */
+header.top{border-bottom:0}
+.top .wrap{border-bottom:1px solid #ffffff59}
+.brand{font-weight:500;letter-spacing:.13em}
+#site-nav a{color:#ececea;font-weight:400}
+.hero h1,.case h1{font-weight:600;letter-spacing:-.03em}
+.lede{color:#e4e4e2}
+.actions.pair .btn{flex:none;max-width:none;font-weight:700}
+.hero-fig figcaption{border-bottom-color:#ffffff59;color:var(--white)}
+.hero-fig .textlink,.pv-link,.case .back{border-bottom:0;padding-bottom:0}
+.hero-fig .textlink:hover,.pv-link:hover,.case .back:hover{text-decoration:underline;text-underline-offset:4px}
+.sheet button,.sheet button[aria-pressed="true"]{color:var(--white)}
+.sheet img{outline-width:3px;outline-offset:-3px}
+.case-meta{font-weight:400;color:#e6e6e4}
+.pv-instr{color:#e6e6e4}
+.pv-main img{aspect-ratio:33/20}
+.pv-grid img,.pv-slate{aspect-ratio:16/9}
+.pv-grid button::after{border-width:3px}
+.pv-h::after{background:#ffffff73}
+.pv-id{color:#dcdcda;border-left-color:#ffffffa6}
+.case #steps-title{font:600 clamp(27px,3vw,46px)/1.1 var(--display);letter-spacing:-.02em;border-top:1px solid #ffffff59}
+@media(min-width:761px){
+  .wrap{width:min(1392px,100% - 144px)}
+  .top .wrap{height:80px}
+  html{scroll-padding-top:88px}
+  .brand{font-size:29px}
+  #site-nav{gap:38px}
+  #site-nav a{font-size:18px}
+  .hero{padding:30px 0 36px}
+  .hero-grid{grid-template-columns:minmax(0,495fr) minmax(0,835fr);gap:52px}
+  .hero-grid>div:first-child{padding-top:30px}
+  .hero h1{font-size:clamp(44px,4.3vw,66px);margin-bottom:30px}
+  .lede{font-size:20px;line-height:1.42;max-width:495px}
+  .actions.pair{gap:20px;margin-top:52px}
+  .actions.pair .btn{padding:11px 31px;font-size:20px;line-height:1.35}
+  .hero-fig img{aspect-ratio:16/9}
+  .hero-fig figcaption{font-size:18px;padding:10px 0 12px}
+  .sheet{gap:12px;margin-top:28px}
+  .sheet img{aspect-ratio:13/8}
+  .sheet span{font-size:18px;padding-top:10px}
+  .case .back{font-size:21px;margin-bottom:26px}
+  .case h1{font-size:clamp(44px,4.6vw,70px);margin-bottom:16px}
+  .case-meta{font-size:31px;margin-bottom:10px}
+  .pv-instr{font-size:22px;margin-bottom:32px}
+  .pv{grid-template-columns:minmax(0,719fr) minmax(0,684fr)}
+  .pv-cap{padding-top:16px}
+  #pv-label{flex-basis:8.2em;font-size:22px}
+  .pv-id{font-size:20px;padding:4px 0 4px 32px}
+  .pv-h{font-size:24px;line-height:28px;gap:18px;margin-bottom:12px}
+  .pv-slate{font-size:22px}
+  .pv-link{font-size:21px;margin-top:22px}
+  .case #steps-title{margin:44px 0 40px;padding-top:50px}
+}
+@media(max-width:760px){
+  .top .wrap{height:48px}
+  html{scroll-padding-top:56px}
+  .brand{font-size:17px}
+  .menu-btn{position:relative;min-height:34px;padding:4px 14px;font-size:15px}
+  .menu-btn::after{content:"";position:absolute;inset:-6px -4px}
+  .hero-grid{gap:34px}
+  .hero h1{font-size:clamp(28px,8.8vw,36px);line-height:1.04;margin-bottom:18px}
+  .lede{font-size:16px;line-height:1.28}
+  .actions.pair{gap:14px;margin-top:26px}
+  .actions.pair .btn{padding:10px 18px;font-size:15px}
+  .hero-fig figcaption{font-size:15px;padding:14px 0}
+  .hero-media .sheet{gap:6px;margin-top:16px}
+  .sheet img{aspect-ratio:7/5}
+  .sheet span{font-size:13px;padding-top:6px}
+  .case{padding-top:16px}
+  .case .back{font-size:15px;margin-bottom:14px}
+  .case h1{font-size:clamp(34px,10.4vw,44px);margin-bottom:6px}
+  .case-meta{font-size:19px;margin-bottom:8px}
+  .pv-instr{font-size:15px;line-height:1.45;margin-bottom:22px}
+  .pv-cap{padding-top:12px}
+  #pv-label{flex-basis:7.8em;padding-right:12px;font-size:17px}
+  .pv-id{font-size:13.5px;padding:3px 0 3px 22px}
+  .pv-h{font-size:18px}
+  .pv-grid{gap:5px}
+  .pv-link{font-size:16px;margin-top:22px}
+  .case #steps-title{margin:40px 0 8px;padding-top:36px}
+}
 </style>
 </head>
 <body>
@@ -289,22 +403,21 @@ footer.site .wrap{flex-direction:column}}
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <h1>I make images. I build the systems behind them.</h1>
+      <h1>I make images.<br> I build the systems behind them.</h1>
       <p class="lede">I'm a photographer based in Chennai, and I work across photography commissions, capture systems and Virtual Production.</p>
       <div class="actions pair"><a class="btn" href="#/photography">Photography</a><a class="btn" href="#virtual-production">Virtual Production</a></div>
     </div>
-    <figure class="hero-fig">
-      <img id="hero-photo" src="assets/photography/covelong/01.jpg" alt="A surfer in a red vest turns on a breaking wave at Covelong" fetchpriority="high">
-      <figcaption>
-        <span id="hero-project" aria-live="polite">Covelong Classic 2022</span>
-        <a class="textlink" id="hero-series" href="#/photography/covelong">View series</a>
-        <span class="hero-controls" role="group" aria-label="Featured photography" hidden>
-          <button type="button" data-hero-step="-1" aria-label="Previous featured photo">←</button>
-          <span class="hero-count" id="hero-count">1 / 3</span>
-          <button type="button" data-hero-step="1" aria-label="Next featured photo">→</button>
-        </span>
-      </figcaption>
-    </figure>
+    <div class="hero-media">
+      <figure class="hero-fig">
+        <div class="swap-frame"><img id="hero-photo" src="assets/photography/covelong/01.jpg" width="2400" height="1600" alt="A surfer in a red vest turns on a breaking wave at Covelong" fetchpriority="high"></div>
+        <figcaption><span id="hero-project">Covelong Classic 2022</span><a class="textlink" id="hero-series" href="#/photography/covelong">View series</a></figcaption>
+      </figure>
+      <div class="sheet" id="hero-sheet" role="group" aria-label="Featured photography">
+        <button type="button" aria-pressed="true"><img src="assets/photography/covelong/01.jpg" alt="" style="object-position:54% 42%"><span>Covelong Classic 2022</span></button>
+        <button type="button" aria-pressed="false"><img src="assets/photography/film/cover.jpg" alt="" style="object-position:50% 30%"><span>Portraits on film</span></button>
+        <button type="button" aria-pressed="false"><img src="assets/photography/surya-kutir/card.jpg" alt=""><span>Surya Kutir</span></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -512,18 +625,27 @@ footer.site .wrap{flex-direction:column}}
   <div class="wrap">
     <a class="back textlink" href="#virtual-production">Back to Virtual Production</a>
     <h1 tabindex="-1">Driving Plates</h1>
-    <div class="case-top">
-      <div>
-        <p>Multi-camera driving-plate capture for Virtual Production. I worked on the capture side, from rig preparation and on-set camera operation to timecode sync, media QC and a stitch-ready handoff. The stitching itself was done further down the line by the stitching team.</p>
-        <dl class="facts"><dt>Role</dt><dd>Capture and workflow</dd><dt>Cameras and sync</dt><dd>RED Komodo, Tentacle Sync</dd><dt>Delivered</dt><dd>Stitch-ready source media</dd><dt>Received by</dt><dd>The stitching team, who handled the stitch</dd></dl>
-        <p>The steps below show how that work was done. The diagrams explain the workflow and are not drawings of the actual rig.</p>
-      </div>
-      <div class="case-media">
-        <figure class="grid-fig">
-          <img src="assets/vp/chennai-grid-1920.jpg" srcset="assets/vp/chennai-grid-960.jpg 960w, assets/vp/chennai-grid-1920.jpg 1920w" sizes="(max-width:760px) 100vw, 50vw" width="1920" height="1012" alt="Nine synchronised camera views of one Chennai road in a 3 by 3 grid, around a centre slate that reads PL84401-0103, Chennai, September 2023">
-          <figcaption>Chennai driving plates, 3×3 preview</figcaption>
-        </figure>
-        <a class="vlink" href="https://library.drivingplates.in/clipset/PL84401-0103"><span class="vl-t">Watch the camera angles</span><span class="vl-d">Clipset PL84401-0103 preview on Driving Plates IN</span></a>
+    <p class="case-meta">Chennai, September 2023</p>
+    <p class="pv-instr" id="pv-instr">Select a frame to compare views from the same moment.</p>
+    <div class="pv">
+      <figure class="pv-main">
+        <div class="swap-frame"><img id="pv-img" src="assets/vp/chennai/tc.jpg" width="640" height="336" alt="Top center view: the road ahead under the metro viaduct, with a yellow auto-rickshaw and a white car in front"></div>
+        <figcaption class="pv-cap"><span id="pv-label">Top center</span><span class="pv-id">PL84401-0103</span></figcaption>
+      </figure>
+      <div class="pv-side">
+        <h2 class="pv-h" id="pv-h">All angles</h2>
+        <div class="pv-grid" id="pv-grid" role="group" aria-labelledby="pv-h" aria-describedby="pv-instr">
+          <button type="button" aria-pressed="false" data-src="tl" data-alt="the left kerb, with roadside buildings and a yellow auto-rickshaw"><img src="assets/vp/chennai/tl.jpg" width="640" height="336" alt="Top left"></button>
+          <button type="button" aria-pressed="true" data-src="tc" data-alt="the road ahead under the metro viaduct, with a yellow auto-rickshaw and a white car in front"><img src="assets/vp/chennai/tc.jpg" width="640" height="336" alt="Top center"></button>
+          <button type="button" aria-pressed="false" data-src="tr" data-alt="the median barrier and a petrol station on the right"><img src="assets/vp/chennai/tr.jpg" width="640" height="336" alt="Top right"></button>
+          <button type="button" aria-pressed="false" data-src="ml" data-alt="a rider on a red scooter passing a gold equestrian statue"><img src="assets/vp/chennai/ml.jpg" width="640" height="336" alt="Middle left"></button>
+          <div class="pv-slate">Clip slate</div>
+          <button type="button" aria-pressed="false" data-src="mr" data-alt="the petrol station and a passing vehicle, blurred by motion"><img src="assets/vp/chennai/mr.jpg" width="640" height="336" alt="Middle right"></button>
+          <button type="button" aria-pressed="false" data-src="bl" data-alt="shopfronts past the striped median barrier"><img src="assets/vp/chennai/bl.jpg" width="640" height="336" alt="Bottom left"></button>
+          <button type="button" aria-pressed="false" data-src="bc" data-alt="the road behind, with a red hatchback following under the viaduct"><img src="assets/vp/chennai/bc.jpg" width="640" height="336" alt="Bottom center"></button>
+          <button type="button" aria-pressed="false" data-src="br" data-alt="the red hatchback and two riders on a motorcycle"><img src="assets/vp/chennai/br.jpg" width="640" height="336" alt="Bottom right"></button>
+        </div>
+        <a class="textlink pv-link" href="https://library.drivingplates.in/clipset/PL84401-0103">Watch the camera angles</a>
       </div>
     </div>
     <h2 class="sub" id="steps-title">How the work was done</h2>
@@ -591,6 +713,13 @@ footer.site .wrap{flex-direction:column}}
         </div>
       </div>
     </div>
+    <div class="case-about">
+      <div>
+        <p>Multi-camera driving-plate capture for Virtual Production. I worked on the capture side, from rig preparation and on-set camera operation to timecode sync, media QC and a stitch-ready handoff. The stitching itself was done further down the line by the stitching team.</p>
+        <p>The diagrams above explain the workflow and are not drawings of the actual rig.</p>
+      </div>
+      <dl class="facts"><dt>My role</dt><dd>Capture, sync, media QC and handoff</dd><dt>Cameras and sync</dt><dd>RED Komodo, Tentacle Sync</dd><dt>Delivered</dt><dd>Stitch-ready source media</dd><dt>Stitch</dt><dd>The stitching team</dd></dl>
+    </div>
     <div class="actions" style="margin-top:56px"><a class="btn" href="mailto:sharan@raje.sh?subject=Virtual%20Production%20Enquiry">Discuss a Virtual Production project</a></div>
   </div>
 </article>
@@ -630,33 +759,37 @@ const ORDER=Object.keys(P);
 const src=(s,n)=>`assets/photography/${s}/${pad(n)}.jpg`,thumb=(s,n)=>`assets/photography/${s}/t/${pad(n)}.jpg`;
 const HOME_TITLE=document.title;
 
-/* Featured photography */
-const heroPhoto=$('#hero-photo');
-const heroFrames=[
-  ['covelong',src('covelong',1),heroPhoto.alt,'54% 42%'],
-  ['film','assets/photography/film/cover.jpg','Black and white portrait of a woman holding a pole','50% 30%'],
-  ['surya-kutir','assets/photography/surya-kutir/card.jpg','Living room with a low daybed, striped cushions and a rug','50% 50%']
-];
-let heroIndex=0,heroAnimation;
-$('.hero-controls').hidden=false;
-$$('[data-hero-step]').forEach(button=>button.addEventListener('click',async()=>{
-  heroIndex=(heroIndex+Number(button.dataset.heroStep)+heroFrames.length)%heroFrames.length;
-  const requestedIndex=heroIndex;
-  const [slug,path,alt,position]=heroFrames[requestedIndex];
-  const nextPhoto=new Image();
-  nextPhoto.src=path;
-  try{await nextPhoto.decode()}catch{return}
-  if(requestedIndex!==heroIndex)return;
-  heroPhoto.src=path;
-  heroPhoto.alt=alt;
-  heroPhoto.style.objectPosition=position;
-  $('#hero-project').textContent=P[slug].title;
-  $('#hero-series').href=`#/photography/${slug}`;
-  $('#hero-count').textContent=`${requestedIndex+1} / ${heroFrames.length}`;
-  heroAnimation?.cancel();
-  if(motion.matches)heroAnimation=heroPhoto.animate([{opacity:.45},{opacity:1}],{duration:230,easing:'ease-out'});
-}));
+/* Contact sheets: a pressed thumbnail swaps the large image and its caption together.
+   The old image fades out over the new one in 180 ms, or swaps at once under reduced motion. */
 const motion=matchMedia('(prefers-reduced-motion:no-preference)');
+function contactSheet(buttons,img,items,apply){
+  let request=0;
+  buttons.forEach((button,i)=>button.addEventListener('click',async()=>{
+    if(button.getAttribute('aria-pressed')==='true')return;
+    const n=++request,item=items[i],next=new Image();
+    next.src=item.src;
+    try{await next.decode()}catch{}
+    if(n!==request)return;
+    let ghost=null;
+    if(motion.matches){ghost=img.cloneNode();ghost.removeAttribute('id');ghost.alt='';ghost.className='ghost';img.after(ghost)}
+    img.src=item.src;img.alt=item.alt;img.style.objectPosition=item.pos||'';
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    apply(item);
+    if(ghost)ghost.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-out',fill:'forwards'}).finished.then(()=>ghost.remove());
+  }));
+}
+
+/* Featured photography on the homepage */
+contactSheet($$('#hero-sheet button'),$('#hero-photo'),[
+  {slug:'covelong',src:src('covelong',1),alt:$('#hero-photo').alt,pos:'54% 42%'},
+  {slug:'film',src:'assets/photography/film/cover.jpg',alt:'Black and white portrait of a woman holding a pole',pos:'50% 30%'},
+  {slug:'surya-kutir',src:'assets/photography/surya-kutir/card.jpg',alt:'Living room with a low daybed, striped cushions and a rug',pos:'50% 50%'}
+],({slug})=>{$('#hero-project').textContent=P[slug].title;$('#hero-series').href=`#/photography/${slug}`});
+
+/* Driving Plates: the eight exterior stills around the clip slate */
+const pvButtons=$$('#pv-grid button');
+contactSheet(pvButtons,$('#pv-img'),pvButtons.map(b=>{const label=$('img',b).alt;return{label,src:`assets/vp/chennai/${b.dataset.src}.jpg`,alt:`${label} view: ${b.dataset.alt}`}}),
+  ({label})=>{$('#pv-label').textContent=label});
 
 /* Qube Studios' published scans. SuperSplat scene IDs are eight characters. */
 const scans=[
