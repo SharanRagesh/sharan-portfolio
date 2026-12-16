@@ -238,8 +238,50 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 .scan-feature-copy h2,.scan-feature-copy h3{font:500 clamp(30px,4vw,48px)/1.05 var(--display);letter-spacing:-.045em;margin:0}
 .scan-credit{color:var(--amber);font:12px var(--mono);margin:0 0 12px}
 .scan-feature-copy .scan-description{color:#c9cacb;margin:16px 0 22px}
-.scan-page h1{margin-bottom:12px}
-.scan-page .scan-feature{margin:32px 0 44px}
+.section.scan-page{padding:34px 0 96px}
+.scan-page .back{margin-bottom:30px}
+.scan-intro{display:grid;grid-template-columns:1fr minmax(240px,390px);gap:24px;align-items:end;margin-bottom:26px}
+.scan-intro h1{margin:0;font-size:clamp(43px,6.7vw,94px)}
+.scan-intro .lede{font-size:16px;padding-bottom:6px}
+.scan-exhibit{position:relative;isolation:isolate;display:flex;align-items:end;min-height:clamp(440px,48vw,600px);overflow:hidden;background:#2a241e;border:1px solid var(--line)}
+.scan-exhibit::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#12110ff5,transparent 76%),linear-gradient(90deg,#12110f74,transparent 75%);pointer-events:none}
+.scan-exhibit>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transition:transform .75s ease,object-position .75s ease}
+.scan-exhibit[data-framing="detail"]>img{transform:scale(1.65);object-position:65% 65%;transform-origin:65% 65%}
+.scan-exhibit-copy{padding:clamp(22px,4vw,55px);width:100%}
+.scan-kicker{margin:0 0 9px;color:var(--amber);font:12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.scan-exhibit h2{font-size:clamp(45px,7.6vw,105px);line-height:.95}
+.scan-exhibit-copy>p:not(.scan-kicker){margin:12px 0 0;color:#e2ded7}
+.scan-exhibit .actions{margin-top:23px}
+.scan-secondary{background:#161617c7;border-color:#ffffff67;color:var(--white)}
+.scan-secondary:hover{background:#343031;border-color:#ffffff9c}
+.scan-controls{display:flex;flex-wrap:wrap;gap:4px;padding:5px;border:1px solid var(--line);width:fit-content;background:var(--char)}
+.scan-controls button{min-height:42px;padding:8px 13px;border:1px solid transparent;background:none;color:#cbc8c4;cursor:pointer}
+.scan-controls button:hover{color:var(--white);background:#ffffff0e}
+.scan-controls button[aria-pressed="true"]{color:var(--white);background:#ffffff17;border-color:var(--line)}
+.scan-framing{position:absolute;top:clamp(14px,2.6vw,32px);right:clamp(14px,2.6vw,32px);background:#161617dc}
+.scan-subsection{margin-top:clamp(56px,8vw,105px);scroll-margin-top:18px}
+.scan-section-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:24px}
+.scan-section-head h2{font-size:clamp(32px,4.5vw,58px)}
+.scan-section-head p{margin:0;color:var(--muted)}
+.scan-workflow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--char2);border:1px solid var(--line)}
+.scan-process-media{position:relative;display:grid;align-items:center;min-height:300px;overflow:hidden;background:#25211d}
+.scan-process-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.scan-process-media[data-stage="capture"] img,.scan-process-media[data-stage="reconstruction"] img{filter:brightness(.32);transform:scale(1.12)}
+.scan-process-media span{position:relative;justify-self:center;color:var(--white);font:13px/1.5 var(--mono);padding:11px 15px;background:#171512e6;border:1px solid #ffffff45;text-align:center;margin:15px}
+.scan-process-copy{padding:clamp(18px,3.3vw,40px)}
+.scan-process-copy h3,.scan-study h3{font:500 clamp(26px,3.3vw,42px)/1.05 var(--display);letter-spacing:-.04em;margin:0}
+.scan-process-copy h3{margin-top:30px}
+.scan-process-copy p{color:#d3d0ca;margin:12px 0 0;max-width:39ch}
+.scan-process-copy .scan-kicker{display:block;color:var(--amber);margin:25px 0 0}
+.scan-studies{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.scan-study{min-width:0;border:1px solid var(--line);background:var(--char2)}
+.scan-study-media{position:relative;aspect-ratio:16/9;background:#292521}
+.scan-study-media img{display:block;width:100%;height:100%;object-fit:cover}
+.scan-study-media .scan-controls{position:absolute;right:12px;bottom:12px;background:#161617e8}
+.scan-study-copy{padding:clamp(18px,2.5vw,30px)}
+.scan-study-copy>p:not(.scan-kicker){color:#cccac6;margin:10px 0 18px}
+.scan-study-copy .textlink{display:inline-block;background:none;border:0;border-bottom:1px solid currentColor;padding:8px 0 2px;cursor:pointer}
+.scan-page .card-grid{row-gap:22px}
 .scan-page .filters button,.scan-page .count{color:var(--muted)}
 .scan-page .filters button:hover,.scan-page .filters button[aria-pressed="true"]{color:var(--white)}
 .scan-page .filters button[aria-pressed="true"]{border-color:var(--amber)}
@@ -253,6 +295,14 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 .scan-viewer .v-head{flex-wrap:wrap;gap:8px 16px}
 .scan-viewer .v-head h2{flex:1 1 14rem;white-space:normal}
 .scan-viewer iframe{display:block;border:0;width:100%;height:100%}
+@media(max-width:760px){
+  .section.scan-page{padding:24px 0 64px}
+  .scan-intro,.scan-workflow,.scan-studies{grid-template-columns:1fr}
+  .scan-intro{gap:10px}
+  .scan-exhibit{min-height:470px}
+  .scan-process-media{min-height:0;aspect-ratio:16/9}
+  .scan-study-media img{object-position:center}
+}
 
 @media(max-width:900px){.card-grid{grid-template-columns:1fr 1fr}.stages{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
@@ -563,18 +613,77 @@ header.top{border-bottom:0}
 <section class="section scan-page" id="view-scans" aria-labelledby="scans-title" hidden>
   <div class="wrap">
     <a class="back textlink" href="#virtual-production">Back to Virtual Production</a>
-    <h1 id="scans-title" tabindex="-1">3D Scan Library</h1>
-    <p class="lede">Explore 3D scans from Qube Studios.</p>
-    <article class="scan-feature">
-      <img src="https://framerusercontent.com/images/eZUrAFDM8XaKJJ092P5ynxXGZk.webp?scale-down-to=512" alt="Stone monuments at Panch Rathas captured in 3D" loading="lazy" width="512" height="512">
-      <div class="scan-feature-copy">
-        <p class="scan-credit">Mahabalipuram, Tamil Nadu</p>
+    <div class="scan-intro">
+      <h1 id="scans-title" tabindex="-1">3D Scan Library</h1>
+      <p class="lede">Places and objects I helped capture and reconstruct at Qube Studios using photogrammetry and Gaussian splatting.</p>
+    </div>
+    <article class="scan-exhibit" data-framing="wide">
+      <img src="https://framerusercontent.com/images/eZUrAFDM8XaKJJ092P5ynxXGZk.webp" alt="Stone monuments at Panch Rathas captured in 3D" loading="lazy">
+      <div class="scan-controls scan-framing" role="group" aria-label="Frame the preview">
+        <button type="button" data-scan-framing="wide" aria-pressed="true">Wide</button>
+        <button type="button" data-scan-framing="detail" aria-pressed="false">Closer</button>
+      </div>
+      <div class="scan-exhibit-copy">
+        <p class="scan-kicker">Mahabalipuram, Tamil Nadu · Gaussian splatting</p>
         <h2>Panch Rathas</h2>
-        <p class="scan-description">Look around the rock-cut monuments and get close to the stone carvings.</p>
-        <button class="btn" type="button" data-open-scan="1327727d">Explore in 3D</button>
+        <p>Explore the rock-cut monuments and get close to the stone carvings.</p>
+        <div class="actions">
+          <button class="btn" type="button" data-open-scan="1327727d">Explore in 3D ↗</button>
+          <button class="btn scan-secondary" type="button" id="scan-process-jump">How it was captured ↓</button>
+        </div>
       </div>
     </article>
-    <h2 class="sub">Browse scans</h2>
+    <section class="scan-subsection" id="scan-process" aria-labelledby="scan-process-title">
+      <div class="scan-section-head"><h2 id="scan-process-title" tabindex="-1">From capture to scene</h2><p>Panch Rathas · Qube Studios</p></div>
+      <div class="scan-workflow">
+        <div class="scan-process-media" id="scan-process-media" data-stage="final">
+          <img src="https://framerusercontent.com/images/eZUrAFDM8XaKJJ092P5ynxXGZk.webp" alt="Preview of the reconstructed Panch Rathas scene" loading="lazy">
+          <span id="scan-process-note" hidden></span>
+        </div>
+        <div class="scan-process-copy">
+          <div class="scan-controls" id="scan-process-controls" role="group" aria-label="Reconstruction stages">
+            <button type="button" data-scan-stage="capture" aria-pressed="false">Capture</button>
+            <button type="button" data-scan-stage="reconstruction" aria-pressed="false">Process</button>
+            <button type="button" data-scan-stage="final" aria-pressed="true">Final scan</button>
+          </div>
+          <div aria-live="polite">
+            <h3 id="scan-stage-heading">The finished scene</h3>
+            <p id="scan-stage-description">The Gaussian splat lets you move around the monuments and see the carvings from different viewpoints.</p>
+          </div>
+          <span class="scan-kicker">My contribution</span>
+          <p>Multi-camera capture and virtual walkthrough tests.</p>
+        </div>
+      </div>
+    </section>
+    <section class="scan-subsection" aria-labelledby="scan-studies-title">
+      <div class="scan-section-head"><h2 id="scan-studies-title">Selected studies</h2></div>
+      <div class="scan-studies">
+        <article class="scan-study">
+          <div class="scan-study-media"><img src="https://framerusercontent.com/images/JTzpRzh8vQgVkZvDlcuwacF0o4.webp" alt="Statue 01 scan preview" loading="lazy"></div>
+          <div class="scan-study-copy">
+            <p class="scan-kicker">Statues</p><h3>Statue 01</h3>
+            <p>Orbit the statue to inspect its silhouette and surface.</p>
+            <button class="textlink" type="button" data-open-scan="7e475a31">Inspect in 3D ↗</button>
+          </div>
+        </article>
+        <article class="scan-study">
+          <div class="scan-study-media">
+            <img id="scan-market-image" src="https://framerusercontent.com/images/DykVwLgVDk4kNUI4fxjrtTeMD0I.jpeg" alt="Chennai Market Street in the morning" loading="lazy">
+            <div class="scan-controls" id="scan-market-controls" role="group" aria-label="Choose a market capture">
+              <button type="button" data-market-scan="b768a390" aria-pressed="true">Morning</button>
+              <button type="button" data-market-scan="f8faefe3" aria-pressed="false">Evening</button>
+            </div>
+          </div>
+          <div class="scan-study-copy">
+            <p class="scan-kicker">Anbu Street, Chennai</p><h3>Chennai Market Street</h3>
+            <p>Revisit the same street at two different hours.</p>
+            <button class="textlink" id="scan-market-open" type="button" data-open-scan="b768a390">Explore morning scan ↗</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="scan-subsection" aria-labelledby="scan-browse-title">
+    <div class="scan-section-head"><h2 id="scan-browse-title">Browse all scans</h2></div>
     <div class="filters" id="scan-filters" role="group" aria-label="Filter scans by collection">
       <button type="button" data-collection="all" aria-pressed="true">All</button>
       <button type="button" data-collection="statues" aria-pressed="false">Statues</button>
@@ -585,6 +694,7 @@ header.top{border-bottom:0}
     </div>
     <p class="count" id="scan-count" aria-live="polite"></p>
     <div class="card-grid" id="scan-grid"></div>
+    </section>
   </div>
 </section>
 
@@ -600,6 +710,9 @@ header.top{border-bottom:0}
       <a class="work-card" data-cat="food-product" data-slug="eebees" href="#/photography/eebees"><img loading="lazy" src="assets/photography/eebees/cover.jpg" alt="Slice of red velvet cake on a white plate"><p class="cat">Food and product</p><h3>Eeebees</h3><p>Product photography for a bakery range</p></a>
       <a class="work-card" data-cat="interiors" data-slug="surya-kutir" href="#/photography/surya-kutir"><img loading="lazy" src="assets/photography/surya-kutir/card.jpg" alt="Living room with a low daybed, striped cushions and a rug"><p class="cat">Interiors</p><h3>Surya Kutir</h3><p>Interiors and architecture, 2025</p></a>
       <a class="work-card" data-cat="documentary" data-slug="covelong" href="#/photography/covelong"><img loading="lazy" src="assets/photography/covelong/cover.jpg" alt="Surfer turning on a breaking wave"><p class="cat">Documentary and events</p><h3>Covelong Classic 2022</h3><p>Surf festival documentary</p></a>
+      <a class="work-card" data-cat="documentary" href="https://www.behance.net/gallery/121988245/Covelong-Point-Surf-Music-Yoga-Festival" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/808/2d471d121988245.Y3JvcCwxNjY0LDEzMDEsMCwxODE.jpg" alt="Cover photo from the Covelong Point Surf, Music and Yoga Festival"><p class="cat">Documentary and events</p><h3>Covelong Point Festival</h3><p>Surf, music and yoga festival</p><span class="ext">View on Behance</span></a>
+      <a class="work-card" data-cat="documentary" href="https://www.behance.net/gallery/121934593/Indiearth-Xchange-2018" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/808/88d8e0121934593.Y3JvcCw2Mjc5LDQ5MTIsMCww.jpg" alt="Cover photo from Indiearth Xchange 2018"><p class="cat">Documentary and events</p><h3>Indiearth Xchange 2018</h3><p>Music conference and festival</p><span class="ext">View on Behance</span></a>
+      <a class="work-card" data-cat="documentary" href="https://www.behance.net/gallery/121933869/Indiearth-Xchange-2017" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/808/d76e01121933869.Y3JvcCw1MTM0LDQwMTYsODY0LDA.jpg" alt="Cover photo from Indiearth Xchange 2017"><p class="cat">Documentary and events</p><h3>Indiearth Xchange 2017</h3><p>Music conference and festival</p><span class="ext">View on Behance</span></a>
       <a class="work-card" data-cat="street documentary" data-slug="street" href="#/photography/street"><img loading="lazy" src="assets/photography/street/card.jpg" alt="Smiling man leaning in a blue doorway"><p class="cat">Street, documentary</p><h3>Streets and travel</h3><p>Kochi, Munnar, Ooty and everyday life</p></a>
       <a class="work-card" data-cat="food-product" href="https://www.behance.net/gallery/175495181/BUNS-Food-Photography" target="_blank" rel="noopener"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/projects/404/9556f9175495181.Y3JvcCwyMjUwLDE3NTksMCww.jpg" alt="BUNS food photography"><p class="cat">Food and product</p><h3>BUNS</h3><p>Food photography</p><span class="ext">View on Behance</span></a>
       <a class="work-card" data-cat="documentary" data-slug="wedding-decor" href="#/photography/wedding-decor"><img loading="lazy" src="assets/photography/wedding-decor/cover.jpg" alt="Floral wedding arch on a lawn lined with palms"><p class="cat">Documentary and events</p><h3>Wedding decor</h3><p>Event styling and detail</p></a>
@@ -835,12 +948,13 @@ const scans=[
 ];
 const scanViewer=$('#scan-viewer'),scanStage=$('#scan-stage'),scanGrid=$('#scan-grid');
 const scanFilters=$$('#scan-filters button');
+const scanPoster=(file,size)=>`https://framerusercontent.com/images/${file}?scale-down-to=${size}`;
 function renderScans(collection){
   const visible=scans.filter(scan=>collection==='all'||scan[2]===collection);
   scanGrid.innerHTML=visible.map(([id,title,,poster,place])=>{
     const onSuperSplat=id.length===8;
     const cardContent=`
-      <img src="https://framerusercontent.com/images/${poster}?scale-down-to=512" width="512" height="512" loading="lazy" alt="">
+      <img src="${scanPoster(poster,512)}" width="512" height="512" loading="lazy" alt="">
       <span class="scan-card-copy"><span>${title}${place?`<small>${place}</small>`:''}${onSuperSplat?'':'<small>Open on Sketchfab</small>'}</span><span aria-hidden="true">↗</span></span>`;
     return onSuperSplat
       ? `<button type="button" class="scan-card" data-open-scan="${id}">${cardContent}</button>`
@@ -850,6 +964,59 @@ function renderScans(collection){
   $('#scan-count').textContent=`${visible.length} ${visible.length===1?'scan':'scans'}`;
 }
 scanFilters.forEach(button=>button.addEventListener('click',()=>renderScans(button.dataset.collection)));
+
+function scanChoices(group,change){
+  const choices=$$('button',group);
+  choices.forEach(choice=>choice.addEventListener('click',()=>{
+    if(choice.getAttribute('aria-pressed')==='true')return;
+    choices.forEach(button=>button.setAttribute('aria-pressed',String(button===choice)));
+    change(choice);
+  }));
+}
+const scanExhibit=$('.scan-exhibit');
+scanChoices($('.scan-framing'),button=>{
+  scanExhibit.dataset.framing=button.dataset.scanFraming;
+});
+$('#scan-process-jump').addEventListener('click',()=>{
+  $('#scan-process').scrollIntoView({block:'start'});
+  $('#scan-process-title').focus({preventScroll:true});
+});
+const scanProcessStages={
+  capture:{
+    title:'Photographs on location',
+    description:'Overlapping views record the monuments from different positions for reconstruction.',
+    note:'Source photographs pending'
+  },
+  reconstruction:{
+    title:'Reconstructing the scene',
+    description:'The captured views are aligned and used to build the Gaussian splat for the walkthrough.',
+    note:'Reconstruction preview pending'
+  },
+  final:{
+    title:'The finished scene',
+    description:'The Gaussian splat lets you move around the monuments and see the carvings from different viewpoints.',
+    note:''
+  }
+};
+scanChoices($('#scan-process-controls'),button=>{
+  const stage=button.dataset.scanStage;
+  const {title,description,note}=scanProcessStages[stage];
+  const media=$('#scan-process-media'),caption=$('#scan-process-note');
+  media.dataset.stage=stage;
+  $('img',media).alt=note?'':'Preview of the reconstructed Panch Rathas scene';
+  caption.textContent=note;
+  caption.hidden=!note;
+  $('#scan-stage-heading').textContent=title;
+  $('#scan-stage-description').textContent=description;
+});
+scanChoices($('#scan-market-controls'),button=>{
+  const [id,title,,poster]=scans.find(scan=>scan[0]===button.dataset.marketScan);
+  const image=$('#scan-market-image'),open=$('#scan-market-open');
+  image.src=scanPoster(poster,1024);
+  image.alt=title;
+  open.dataset.openScan=id;
+  open.textContent=`Explore ${button.textContent.toLowerCase()} scan ↗`;
+});
 $('#view-scans').addEventListener('click',event=>{
   const trigger=event.target.closest('[data-open-scan]');
   if(!trigger)return;
