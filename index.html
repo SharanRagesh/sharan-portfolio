@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#161617">
-<title>Sharan Ragesh, photographer and capture technical specialist</title>
-<meta name="description" content="Sharan Ragesh is a Chennai photographer who also builds capture systems and media workflows for Virtual Production.">
+<title>Sharan Ragesh, Technical Specialist, Capture and Volume Operations</title>
+<meta name="description" content="Sharan Ragesh is Technical Specialist, Capture and Volume Operations at Qube Studios, a vertical of Qube Cinema, working on multi-camera capture, LED volume operations and media workflows, and a photographer taking commissions in Chennai.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -272,7 +272,6 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 .scan-feature img{display:block;width:100%;height:100%;min-height:260px;max-height:380px;object-fit:cover}
 .scan-feature-copy{padding:clamp(24px,5vw,64px)}
 .scan-feature-copy h2,.scan-feature-copy h3{font:500 clamp(30px,4vw,48px)/1.05 var(--display);letter-spacing:-.045em;margin:0}
-.scan-credit{color:var(--amber);font:12px var(--mono);margin:0 0 12px}
 .scan-feature-copy .scan-description{color:#c9cacb;margin:16px 0 22px}
 .section.scan-page{padding:34px 0 96px}
 .scan-page .back{margin-bottom:30px}
@@ -399,7 +398,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;padding:24
 .vlink{display:flex;width:100%}
 .hero-grid{gap:36px}
 .hero-grid>div:first-child{padding-top:0}
-.hero-media{order:-1;margin:0 -18px}
+.hero-media{margin:0 -18px}
 .hero-fig figcaption,.hero-media .sheet{margin-left:18px;margin-right:18px}
 .hero-fig figcaption{flex-wrap:wrap;gap:4px 12px}
 .hero-media .sheet{gap:10px;margin-top:16px}
@@ -440,7 +439,8 @@ header.top{border-bottom:0}
 #site-nav a{color:#ececea;font-weight:400}
 .hero h1,.case h1{font-weight:600;letter-spacing:-.03em}
 .lede{color:#e4e4e2}
-.actions.pair .btn{flex:none;max-width:none;font-weight:700}
+.actions.pair .btn{flex:none;max-width:none;font-weight:700;white-space:normal}
+.btn.ghost{background:transparent;border-color:#ffffff8c;color:var(--white)}.btn.ghost:hover{background:#ffffff14;border-color:var(--white)}
 .hero-fig figcaption{border-bottom-color:#ffffff59;color:var(--white)}
 .hero-fig .textlink,.pv-link,.case .back{border-bottom:0;padding-bottom:0}
 .hero-fig .textlink:hover,.pv-link:hover,.case .back:hover{text-decoration:underline;text-underline-offset:4px}
@@ -521,6 +521,13 @@ header.top{border-bottom:0}
   #site-nav{gap:24px}
   #site-nav a{font-size:15px}
 }
+/* hero from 1024px up: text takes 45% (capped at 560px) and the headline scales continuously, so it wraps in three lines */
+@media(min-width:1024px){
+  .hero-grid{grid-template-columns:minmax(0,min(560px,calc((100% - 40px) * .45))) minmax(0,1fr);gap:40px}
+  .hero h1{font-size:clamp(38px,3.7vw,56px)}
+  .actions.pair{margin-top:36px}
+  .actions.pair .btn{padding:10px 22px;font-size:clamp(17px,1.33vw,20px)}
+}
 @media(min-width:761px) and (max-width:1023px){
   .top .wrap{position:relative}
   .menu-btn{display:inline-block}
@@ -528,7 +535,36 @@ header.top{border-bottom:0}
   #site-nav.open{display:flex}
   #site-nav a{padding:14px 0;font-size:18px;border-bottom:1px solid var(--line)}
   #site-nav a[aria-current]{color:var(--amber);border-color:var(--line)}
+  /* hero: stack text above the photo, as on phones, instead of a narrow text column */
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero-grid>div:first-child{padding-top:24px}
+  .hero h1{max-width:15em}
+  .lede{max-width:560px}
+  .actions.pair{margin-top:36px}
 }
+/* Break Free reveal */
+.bf{margin-top:72px}
+.bf-screen{--wipe:57%;position:relative;aspect-ratio:2.08;overflow:hidden;background:var(--char2)}
+.bf-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bf-final{clip-path:inset(0 calc(100% - var(--wipe)) 0 0);object-position:center 47%}
+.bf-stage{object-position:center 48%}
+.bf-line{position:absolute;top:0;bottom:0;left:var(--wipe);width:2px;background:var(--white);transform:translateX(-50%);pointer-events:none}
+.bf-line::after{content:"";position:absolute;top:50%;left:50%;width:14px;height:48px;transform:translate(-50%,-50%);background:var(--white);border:4px solid var(--char)}
+.bf-tag{position:absolute;top:12px;padding:5px 8px;background:#161617d9;color:var(--white);font:500 12px var(--mono);pointer-events:none}
+.bf-tag-final{left:12px}.bf-tag-stage{right:12px}
+.bf-screen[data-view="stage"] .bf-tag-final,.bf-screen[data-view="final"] .bf-tag-stage,.bf-screen:not([data-view="split"]) .bf-line{visibility:hidden}
+.bf-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.bf-screen:has(.bf-range:focus-visible){outline:2px solid var(--amber);outline-offset:4px}
+.bf-views{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.bf-views button{min-height:44px;padding:8px 16px;background:transparent;border:1px solid var(--line);color:var(--muted);font:500 14px var(--body);cursor:pointer}
+.bf-views button:hover{color:var(--white);border-color:var(--white)}
+.bf-views button[aria-pressed="true"]{border-color:var(--amber);color:var(--white)}
+.bf-body{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:24px}
+.bf-body h4{font:500 26px/1.15 var(--display);letter-spacing:-.03em;margin:0 0 10px}
+.bf-body p{color:#c9cacb;margin:0 0 18px;max-width:520px}
+.bf-body .facts{margin:0;padding:12px 0;font-size:14px;align-self:start}
+@media(prefers-reduced-motion:no-preference){.bf-screen.anim .bf-final{transition:clip-path .44s cubic-bezier(.25,.7,.2,1)}.bf-screen.anim .bf-line{transition:left .44s cubic-bezier(.25,.7,.2,1)}}
+@media(max-width:760px){.bf{margin-top:56px}.bf-screen{aspect-ratio:1.47}.bf-final{object-position:center}.bf-stage{object-position:55% center}.bf-body{grid-template-columns:1fr}.bf-views button{flex:1 1 auto;padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -544,9 +580,9 @@ header.top{border-bottom:0}
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <h1>I make images.<br> I build the systems behind them.</h1>
-      <p class="lede">I'm a photographer based in Chennai, and I work across photography commissions, capture systems and Virtual Production.</p>
-      <div class="actions pair"><a class="btn" href="#/photography">Photography</a><a class="btn" href="#virtual-production">Virtual Production</a></div>
+      <h1>Technical Specialist, Capture and Volume Operations</h1>
+      <p class="lede">I work at Qube Studios, a vertical of Qube Cinema, on multi-camera capture, LED volume operations and media workflows. I also take on photography commissions in Chennai.</p>
+      <div class="actions pair"><a class="btn" href="#/virtual-production/driving-plates">Driving Plates case study</a><a class="btn ghost" href="#/photography">Photography</a></div>
     </div>
     <div class="hero-media">
       <figure class="hero-fig">
@@ -579,7 +615,7 @@ header.top{border-bottom:0}
     <div class="vp-intro">
       <div>
         <h2>Virtual Production</h2>
-        <p>At Qube Cinema I work across multi-camera capture, media workflows, Unreal Engine environments and LED volume operations.</p>
+        <p>At Qube Studios I work across multi-camera capture, media workflows, Unreal Engine environments and LED volume operations.</p>
       </div>
       <figure class="vp-lead">
         <img loading="lazy" src="assets/vp/stage-blue-1600.jpg" srcset="assets/vp/stage-blue-900.jpg 900w, assets/vp/stage-blue-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 58vw" width="1600" height="1016" alt="A blue-lit forest night scene on the LED wall, with a wooden jetty set, crew and a camera crane on the stage floor">
@@ -592,23 +628,46 @@ header.top{border-bottom:0}
         <a class="vp-img" href="#/virtual-production/driving-plates" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/vp/chennai-grid-960.jpg" srcset="assets/vp/chennai-grid-960.jpg 960w, assets/vp/chennai-grid-1920.jpg 1920w" sizes="(max-width:760px) 100vw, 46vw" width="1920" height="1012" alt=""></a>
         <p class="vp-cap">Chennai driving plates, 3×3 preview</p>
         <h4>Driving Plates</h4>
-        <dl class="facts"><dt>Role</dt><dd>Capture and workflow</dd><dt>Delivered</dt><dd>Stitch-ready source media for the stitching team</dd></dl>
-        <p>A synchronised multi-camera capture on the streets of Chennai, with every file verified before handoff.</p>
+        <dl class="facts"><dt>My role</dt><dd>Rig preparation, camera operation, timecode sync and media QC</dd><dt>Delivered</dt><dd>Checksum-verified source media and backups for the stitching team</dd></dl>
+        <p>A synchronised nine-camera rig on the streets of Chennai, eight cameras looking out around the car and a ninth recording the reflection view, with every file verified before handoff.</p>
         <a class="textlink" href="#/virtual-production/driving-plates">Read the Driving Plates case study</a>
       </article>
       <article class="vp-proj">
         <div class="vp-img"><img loading="lazy" class="beach" src="assets/vp/stage-beach-900.jpg" srcset="assets/vp/stage-beach-900.jpg 900w, assets/vp/stage-beach-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 46vw" width="1600" height="1066" alt="A curved LED wall showing a sea at sunrise behind a rowing boat set on sand, with a camera crane at left"></div>
         <p class="vp-cap">Beach setup on the LED stage. Source image from Qube Studios.</p>
         <h4>ANR LED volume</h4>
-        <p>Stage operations and technical support across tracking, render workflows, wall configuration and on-set troubleshooting.</p>
+        <dl class="facts"><dt>My role</dt><dd>Stage operations and technical support across camera tracking, render workflows, wall configuration and on-set troubleshooting</dd></dl>
       </article>
     </div>
+    <article class="bf" aria-labelledby="bf-title">
+      <h3 class="sub" id="bf-title">Inside the shot</h3>
+      <div class="bf-screen" data-view="split">
+        <img class="bf-stage" src="assets/vp/break-free/stage.jpg" width="1280" height="616" loading="lazy" alt="The Break Free boat, performers, camera crane and the curved ocean backdrop on the LED volume">
+        <img class="bf-final" src="assets/vp/break-free/final.jpg" width="876" height="368" loading="lazy" alt="A performer raises both arms in a boat against the virtual ocean horizon">
+        <span class="bf-tag bf-tag-final">Final shot</span>
+        <span class="bf-tag bf-tag-stage">On the volume</span>
+        <div class="bf-line" aria-hidden="true"></div>
+        <input class="bf-range" type="range" min="0" max="100" value="57" aria-label="How much of the final shot is visible" aria-valuetext="57 percent final shot">
+      </div>
+      <div class="bf-views" role="group" aria-label="Break Free views">
+        <button type="button" data-pos="100" aria-pressed="false">Final shot</button>
+        <button type="button" data-pos="57" aria-pressed="true">Compare</button>
+        <button type="button" data-pos="0" aria-pressed="false">On the volume</button>
+      </div>
+      <div class="bf-body">
+        <div>
+          <h4>Break Free</h4>
+          <p>A Qube Studios and Annapurna Studios virtual production demo. A practical boat and a virtual ocean were filmed together at the ANR Virtual Production Stage in Hyderabad, as an example of what the volume can do. Drag across the frame to compare the final shot with the stage.</p>
+          <a class="textlink" href="https://www.qubestudios.in/projects/2023/break-free" target="_blank" rel="noopener">View the project on Qube Studios</a>
+        </div>
+        <dl class="facts"><dt>Type</dt><dd>Qube Studios and Annapurna Studios virtual production demo</dd><dt>Year</dt><dd>2023</dd><dt>Stage</dt><dd>ANR Virtual Production Stage, Hyderabad</dd></dl>
+      </div>
+    </article>
     <article class="scan-feature">
       <img src="https://framerusercontent.com/images/eZUrAFDM8XaKJJ092P5ynxXGZk.webp?scale-down-to=512" alt="Stone monuments at Panch Rathas captured in 3D" loading="lazy" width="512" height="512">
       <div class="scan-feature-copy">
-        <p class="scan-credit">Qube Studios</p>
         <h3>3D Scan Library</h3>
-        <p class="scan-description">Explore the carved stone monuments at Panch Rathas and browse more scans from Qube Studios.</p>
+        <p class="scan-description">Explore the carved stone monuments at Panch Rathas, a Qube Studios scan, and browse more places and objects I helped capture and reconstruct at Qube Studios using photogrammetry and Gaussian splatting.</p>
         <a class="textlink" href="#/scan-library">Explore the scan library</a>
       </div>
     </article>
@@ -682,9 +741,9 @@ header.top{border-bottom:0}
   <div class="wrap about-grid">
     <div>
       <h2>About</h2>
-      <p class="current">I'm currently Technical Specialist, Capture and Volume Operations at Qube Cinema in Chennai, and I shoot photography commissions alongside that work.</p>
+      <p class="current">I'm currently Technical Specialist, Capture and Volume Operations at Qube Studios, a vertical of Qube Cinema, in Chennai, and I shoot photography commissions alongside that work.</p>
       <p>I started with the image itself and have been behind the camera for more than nine years. My work now also covers the systems that move images from the physical world into a form that can be edited, searched and used in production.</p>
-      <p>For four years at Qube Cinema, in Chennai and Hyderabad, I've run capture, DIT and LED-volume operations for feature films, music videos and ad campaigns. I moved from Capture Artist to my current role in 2026. That covers multi-camera RED capture, stage operations on the Annapurna and Qube ANR volume, Unreal Engine lighting, colour and HDR, and the pipeline tools that keep footage organised and searchable.</p>
+      <p>For four years at Qube Studios, in Chennai and Hyderabad, I've run capture, DIT and LED-volume operations for feature films, music videos and ad campaigns. I moved from Capture Artist to my current role in 2026. That covers multi-camera RED capture, stage operations on the Annapurna and Qube ANR volume, Unreal Engine lighting, colour and HDR, and the pipeline tools that keep footage organised and searchable.</p>
       <p>As a freelance photographer I've shot commercial, food, product, interiors and portrait work for Andhra and Amaravathi Home Foods, Surya Kutir, Goethe-Institut Chennai, Chekko Oil, DIA Lifestyle, FIKA, BUNS, Mean Fry and Eeebees, from concept and lighting to the shoot and post. I've also worked on the festival media teams for Indiearth Xchange 2017 and 2018, the Covelong Point Surf, Music and Yoga Festival 2017 and Covelong Classic 2022.</p>
       <p>I trained as an engineer and as a photographer, so I move easily between the set, the grading suite and code. I treat photography and Virtual Production as one practice.</p>
       <h3>Skills</h3>
@@ -700,8 +759,8 @@ header.top{border-bottom:0}
     <div>
       <h3>Experience</h3>
       <table class="timeline">
-        <tr><td>Technical Specialist, Capture and Volume Operations<br><span class="org">Qube Cinema, Qube Studios, Chennai and Hyderabad</span></td><td>2026 to now</td></tr>
-        <tr><td>Capture Artist, Virtual Production<br><span class="org">Qube Cinema, Qube Studios, Chennai and Hyderabad</span></td><td>2022 to 2026</td></tr>
+        <tr><td>Technical Specialist, Capture and Volume Operations<br><span class="org">Qube Studios, Chennai and Hyderabad</span></td><td>2026 to now</td></tr>
+        <tr><td>Capture Artist, Virtual Production<br><span class="org">Qube Studios, Chennai and Hyderabad</span></td><td>2022 to 2026</td></tr>
         <tr><td>Freelance photographer<br><span class="org">Chennai</span><span class="note">Commercial, food, product, interiors and portrait work, plus festival media teams.</span></td><td>2017 to now</td></tr>
         <tr><td>Photographer and Technical Associate<br><span class="org">Gayatri Nair Photography, Chennai</span><span class="note">Lead photo editor and colourist for the studio, technical lead on shoots for lighting, tethering and gear, and first assistant photographer on events.</span></td><td>2020 to 2023</td></tr>
         <tr><td>Photography Educator, Documentation Photographer, Editor and Colourist<br><span class="org">Chennai Photo Biennale</span><span class="note">Documentation lead for the third edition (2021 to 2022) in stills and video, and mentor for photography workshops. I edited and colour-corrected for print the student showcase presented with Apple at CPB 2021, and handled colour for Biennale publications and merchandise.</span></td><td>2019 to 2023</td></tr>
@@ -2074,6 +2133,11 @@ mq.addEventListener('change',renderSteps);
 renderSteps();
 if(!location.hash)history.replaceState(null,'','#/');
 route();
+
+(()=>{const r=document.querySelector('.bf');if(!r)return;const sc=r.querySelector('.bf-screen'),rg=r.querySelector('.bf-range'),bs=[...r.querySelectorAll('[data-pos]')];
+function set(p){const v=p===0?'stage':p===100?'final':'split';rg.value=p;rg.setAttribute('aria-valuetext',v==='stage'?'Stage view':v==='final'?'Final shot':p+' percent final shot');sc.style.setProperty('--wipe',p+'%');sc.dataset.view=v;bs.forEach(b=>{const n=+b.dataset.pos;b.setAttribute('aria-pressed',String(v==='split'?n===57:n===p))})}
+rg.addEventListener('pointerdown',()=>sc.classList.remove('anim'));rg.addEventListener('input',()=>{sc.classList.remove('anim');set(rg.valueAsNumber)});
+bs.forEach(b=>b.addEventListener('click',()=>{sc.classList.add('anim');set(+b.dataset.pos)}));set(57)})();
 </script>
 </body>
 </html>
